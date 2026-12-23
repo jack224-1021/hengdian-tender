@@ -1,0 +1,30 @@
+{
+  "name": "標案情報｜恒典",
+  "short_name": "標案情報",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f2a4a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "scope": ".",
+  "lang": "zh-Hant",
+  "description": "每日標案情報、適合度評分、截止提醒與競爭分析，免費試用7天。"
+}
