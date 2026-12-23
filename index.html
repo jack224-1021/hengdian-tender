@@ -979,6 +979,13 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
     <button type="submit" class="btn gold" style="width:100%;padding:14px;font-size:16px">寄出合作洽談信</button>
     <p id="coop-msg" style="font-size:13px;line-height:1.6;margin:10px 0 0"></p>
   </form>
+<div class="notice" id="install-card">
+    <b>安裝投標雷達 APP</b><br>
+    免商店下載，加入主畫面全螢幕開啟，每日看適合案件與截止提醒。
+    <button id="installBtn" class="btn gold" style="width:100%;padding:14px;font-size:16px;margin-top:10px" hidden>安裝投標雷達 APP</button>
+    <p id="iosHint" style="font-size:14px;line-height:1.7;margin:10px 0 0" hidden>iPhone／iPad 安裝：用 Safari 開本頁 → 點下方「分享」→「加入主畫面」→「新增」，主畫面就會出現「投標雷達」圖示。</p>
+    <p id="installDone" style="font-size:14px;line-height:1.7;margin:10px 0 0" hidden>已安裝完成，請從主畫面開啟投標雷達。</p>
+  </div>
 <div class="notice">
     <b>怎麼開始？</b>先免費看今日精選，覺得有用再開通。也可私訊官方 LINE
     <b>@144hombm</b>，確認方案後私下提供付款資訊（不公開銀行帳號）。正式上架後走 App 平台內購。
@@ -1548,6 +1555,28 @@ document.getElementById('coop-form').addEventListener('submit', async function(e
     msg.innerHTML='寄送失敗，請改私訊官方 LINE <b>@144hombm</b>，或稍後再試。';
   }
 });
+</script>
+<script>
+(function(){
+  var deferredPrompt=null;
+  var btn=document.getElementById('installBtn');
+  var ios=document.getElementById('iosHint');
+  var done=document.getElementById('installDone');
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(standalone){done.hidden=false;return;}
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferredPrompt=e;btn.hidden=false;
+  });
+  btn.addEventListener('click',async function(){
+    if(!deferredPrompt)return;
+    deferredPrompt.prompt();
+    var choice=await deferredPrompt.userChoice;
+    if(choice&&choice.outcome==='accepted'){btn.hidden=true;done.hidden=false;}
+    deferredPrompt=null;
+  });
+  window.addEventListener('appinstalled',function(){btn.hidden=true;ios.hidden=true;done.hidden=false;});
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent)){ios.hidden=false;}
+})();
 </script>
 </body>
 </html>
