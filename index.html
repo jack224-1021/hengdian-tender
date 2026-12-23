@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://jack224-1021.github.io/hengdian-tender/">
 <meta property="og:image" content="https://jack224-1021.github.io/hengdian-tender/icon-512.png">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="description" content="每日適合案件、適合度評分、截止提醒、競爭分析與大數據報價建議。免費看部分案件，付費開通完整情報。">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b2340">
@@ -41,8 +41,8 @@ header{background:linear-gradient(150deg,var(--navy) 55%,var(--navy2));color:#ff
 header::after{content:"";position:absolute;right:-70px;top:-70px;width:210px;height:210px;border-radius:50%;
   border:34px solid rgba(201,162,39,.16)}
 .brand{display:flex;align-items:center;gap:11px;position:relative;z-index:1}
-.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,var(--gold2),var(--gold));
-  color:var(--navy);font-weight:900;font-size:19px;display:grid;place-items:center;letter-spacing:1px}
+.logo{width:42px;height:42px;border-radius:12px;overflow:hidden;flex:0 0 auto;background:#0f2a4a}
+.logo img{width:100%;height:100%;display:block;object-fit:cover}
 .brand h1{margin:0;font-size:21px;letter-spacing:2px}
 .brand p{margin:2px 0 0;font-size:11.5px;color:#b9c9dc;letter-spacing:1.5px}
 .plan-badge{margin-left:auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
@@ -544,7 +544,7 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
 
 <header>
   <div class="brand">
-    <div class="logo">雷</div>
+    <div class="logo"><img src="logo.png" alt="投標雷達 LOGO" width="58" height="58"></div>
     <div><h1>投標雷達</h1><p>BID RADAR・標案情報與決標分析</p></div>
     <div class="plan-badge">目前方案 <b>免費版</b></div>
   </div>
