@@ -508,6 +508,17 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
   nav{max-width:1280px}
   .hero h2{font-size:46px}
 }
+
+.radar-tools{display:grid;gap:10px;margin:12px 0}
+.radar-tools input,.radar-tools select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
+.radar-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radar-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.radar-kpi{background:#f7f9fc;border-radius:12px;padding:10px;text-align:center}
+.radar-kpi b{display:block;font-size:19px;color:var(--navy)} .radar-kpi span{font-size:11px;color:var(--muted)}
+.radar-table{overflow-x:auto} .radar-table table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.radar-table th,.radar-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.radar-status{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0}
+@media(min-width:900px){.radar-tools{grid-template-columns:2fr 1fr 1fr}.radar-kpis{gap:14px}}
 </style>
 </head>
 <body>
@@ -628,22 +639,36 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
   </section>
 
 
-  <div class="sec-head" id="radar"><h3>決標雷達 Radar</h3><span>恒典自建・2 年大數據</span></div>
-  <section class="bd" aria-label="決標雷達 Radar 與投標分析">
+  <div class="sec-head" id="radar"><h3>決標雷達 Radar</h3><span>即時查詢・得標次數分析</span></div>
+  <section class="bd" aria-label="決標雷達 Radar 得標次數分析">
     <div class="bd-head"><h4>招標雷達・決標開發</h4><span class="bd-pro">Radar</span></div>
-    <p class="bd-sub">這是恒典先前自建的採購網整合戰情系統，現正式併入標案平台：
-      向政府電子採購網開放 API 讀取最新決標資料，彙整近 2 年大數據，
-      預設僅顯示工程類標案，可排除農業部農田水利署案件，並依日期區間與縣市篩選。</p>
-    <div class="bd-block">
-      <h5>雷達看得到什麼<span>決標明細</span></h5>
-      <div class="rank">
-        <div class="rank-row"><span class="rank-no">1</span><div class="rank-main"><b>得標案件與廠商明細</b><span>公告日／縣市、招標機關、標案名稱與類別</span></div><div class="rank-num"><b>2 年</b><span>決標大數據</span></div></div>
-        <div class="rank-row"><span class="rank-no">2</span><div class="rank-main"><b>參與廠商與決標金額</b><span>得標／投標廠商、決標金額，自動解析統編與名稱</span></div><div class="rank-num"><b>工程類</b><span>第一階段預設</span></div></div>
-        <div class="rank-row"><span class="rank-no">3</span><div class="rank-main"><b>縣市與廠商彙總</b><span>符合條件決標案件數、不重複得標廠商數、API 最新收錄日期</span></div><div class="rank-num"><b>全台灣</b><span>可切縣市</span></div></div>
-      </div>
+    <p class="bd-sub">整合恒典先前自建雷達：免採購網會員，直接查公開決標資料，彙總廠商過往得標次數、投標次數、得標率、常得標機關與最近案件。不公開廠商聯絡資訊。</p>
+    <div class="radar-tools">
+      <input id="radar-q" type="search" placeholder="輸入關鍵字或廠商名稱，例：排水工程" aria-label="雷達查詢關鍵字">
+      <select id="radar-mode" aria-label="查詢方式"><option value="title">依標案關鍵字</option><option value="company">依廠商名稱</option><option value="date">依日期（今日公告）</option></select>
+      <select id="radar-years" aria-label="分析期間"><option value="2">近 2 年</option><option value="1">近 1 年</option><option value="3">近 3 年</option><option value="0">全部期間</option></select>
     </div>
-    <a class="btn gold" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box" href="https://jack224-1021.github.io/hengdian-consulting/radar.html" target="_blank" rel="noopener">開啟決標雷達 Radar ›</a>
-    <p class="bd-note">雷達資料來自政府電子採購網開放資料，投標前仍須回原始公告確認資格、押標金與更正公告；本平台不保證得標。</p>
+    <div class="radar-row2">
+      <label style="font-size:13px"><input type="checkbox" id="radar-eng" checked> 僅工程相關</label>
+      <label style="font-size:13px"><input type="checkbox" id="radar-exclude" checked> 排除農田水利署</label>
+    </div>
+    <button class="btn gold" style="width:100%;margin-top:12px" onclick="runRadar()">查詢並分析得標次數</button>
+    <p class="radar-status" id="radar-status">輸入關鍵字後查詢；系統會逐頁彙總公開決標公告（最多 5 頁），算出得標次數排行。</p>
+    <div class="radar-kpis" id="radar-kpis" style="display:none">
+      <div class="radar-kpi"><b id="rk-cases">0</b><span>決標案件</span></div>
+      <div class="radar-kpi"><b id="rk-vendors">0</b><span>得標廠商</span></div>
+      <div class="radar-kpi"><b id="rk-agencies">0</b><span>招標機關</span></div>
+    </div>
+    <div class="bd-block" id="radar-rank-wrap" style="display:none">
+      <h5>得標次數排行<span>次數・得標率・常得標機關</span></h5>
+      <div class="rank" id="radar-rank"></div>
+    </div>
+    <div class="bd-block" id="radar-cases-wrap" style="display:none">
+      <h5>最近決標案件<span>公告日・機關・得標廠商</span></h5>
+      <div class="radar-table"><table><thead><tr><th>公告日</th><th>招標機關</th><th>標案名稱</th><th>得標廠商</th></tr></thead><tbody id="radar-cases"></tbody></table></div>
+    </div>
+    <a class="btn" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:12px" href="https://jack224-1021.github.io/hengdian-consulting/radar.html" target="_blank" rel="noopener">開啟原版完整雷達 ›</a>
+    <p class="bd-note">資料來源：政府電子採購網公開公告之 OpenFun 鏡像 API。公開查詢有速率限制；查不到或逾時請稍後再試。投標前仍須回原始公告確認資格、押標金與更正公告；本平台不保證得標。</p>
   </section>
 
   <div class="sec-head" id="bid-analysis"><h3>投標分析</h3><span>先判讀，再投入</span></div>
@@ -1320,6 +1345,117 @@ function submitVendor(){
   preview.innerHTML=`<b>自我推薦資料已建立（示範）</b><br>${company}・${role}<br>${specialty}・${region}<br>${intro}<br><span>正式版送出後由恒典審核並配對；目前為進階版功能示範，開通進階版後正式送出。</span>`;
   preview.classList.add("show");
   toast("資料已保存，開通進階版後正式配對");
+}
+
+
+// ── Radar: live award-count analysis (OpenFun PCC mirror, no PCC membership) ──
+const RADAR_API="https://pcc-api.openfun.app/api";
+function escH(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function radarRecords(payload){
+  if(Array.isArray(payload))return payload;
+  if(payload&&typeof payload==="object"){for(const k of["records","data","results","items","tenders"])if(Array.isArray(payload[k]))return payload[k];}
+  return[];
+}
+function radarCompanies(r){
+  const out=[];const seen=new Set();
+  const push=(name,field,id)=>{name=String(name||"").trim();if(!name||seen.has(name))return;seen.add(name);
+    const f=String(field||"");out.push({name,id:id||"",win:/得標廠商/.test(f)&&!/未得標/.test(f),bid:/投標廠商|未得標|得標廠商/.test(f)});};
+  const walk=(v,field)=>{
+    if(!v)return;
+    if(Array.isArray(v)){v.forEach(x=>walk(x,field));return;}
+    if(typeof v==="object"){
+      const name=v.name||v.company_name||v["廠商名稱"]||v["得標廠商"]||v["投標廠商"];
+      const f=[field,v.field,v.fields,v.type,v.role].filter(Boolean).join(" ");
+      if(name&&(f||v.id||v.company_id))push(name,f,v.id||v.company_id);
+      for(const[k,val]of Object.entries(v)){
+        if(/得標廠商|未得標廠商|投標廠商/.test(k)&&typeof val==="string")push(val,k);
+        else if(typeof val==="object")walk(val,k);
+      }
+    }
+  };
+  walk(r.companies||r.company||r.vendors||r.detail||r,"");
+  return out;
+}
+async function radarFetch(url){
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),25000);
+  try{const res=await fetch(url,{signal:ctl.signal,headers:{"Accept":"application/json"}});
+    if(res.status===429)throw new Error("查詢太頻繁（速率限制），請等一分鐘再試");
+    if(!res.ok)throw new Error("資料來源回應 "+res.status+"，請稍後再試或開啟原版雷達");
+    return await res.json();
+  }finally{clearTimeout(t)}
+}
+async function runRadar(){
+  const q=document.getElementById("radar-q").value.trim();
+  const mode=document.getElementById("radar-mode").value;
+  const years=+document.getElementById("radar-years").value;
+  const eng=document.getElementById("radar-eng").checked;
+  const excl=document.getElementById("radar-exclude").checked;
+  const st=document.getElementById("radar-status");
+  if(mode!=="date"&&!q){st.textContent="請先輸入關鍵字或廠商名稱。";return;}
+  st.textContent="查詢中，正在彙總決標公告與得標次數…";
+  const today=new Date();const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  let rows=[];
+  try{
+    if(mode==="date"){
+      for(let i=0;i<3;i++){const d=new Date(today-i*864e5);
+        rows=rows.concat(radarRecords(await radarFetch(RADAR_API+"/listbydate?date="+ymd(d))));
+        if(rows.length)break;}
+    }else{
+      const ep=mode==="company"?"searchbycompanyname":"searchbytitle";
+      for(let page=1;page<=5;page++){
+        const got=radarRecords(await radarFetch(RADAR_API+"/"+ep+"?query="+encodeURIComponent(q)+"&page="+page));
+        if(!got.length)break;rows=rows.concat(got);
+        st.textContent="已讀取 "+rows.length+" 筆，繼續彙總…";
+        if(got.length<20)break;
+        await new Promise(r=>setTimeout(r,600));
+      }
+    }
+  }catch(e){st.textContent="查詢失敗："+e.message+"。可改開下方原版完整雷達。";return;}
+  const cutoff=years?ymd(new Date(today.getFullYear()-years,today.getMonth(),today.getDate())):"00000000";
+  const engKw=["工程","施工","監造","設計","規劃","排水","水利","水土保持","測量","營造","土木","道路","橋梁","建築"];
+  const seen=new Set();const cases=[];
+  for(const r of rows){
+    const title=String(r.title||r["標案名稱"]||r.name||"");
+    const agency=String(r.unit_name||r.agency||r["機關名稱"]||"");
+    const type=String(r.brief_type||r.type||r["公告類型"]||"");
+    const date=String(r.date||r["公告日期"]||"").replace(/\D/g,"").slice(0,8);
+    if(!title)continue;
+    if(type&&!/決標/.test(type)&&mode!=="date")continue;
+    if(date&&date<cutoff)continue;
+    if(excl&&/農田水利署/.test(agency))continue;
+    if(eng&&!engKw.some(k=>title.includes(k)))continue;
+    const key=(r.unit_id||agency)+"|"+(r.job_number||title)+"|"+date;
+    if(seen.has(key))continue;seen.add(key);
+    cases.push({title,agency,type,date,companies:radarCompanies(r)});
+  }
+  cases.sort((a,b)=>b.date.localeCompare(a.date));
+  const vendors=new Map();
+  for(const c of cases)for(const v of c.companies){
+    if(!vendors.has(v.name))vendors.set(v.name,{name:v.name,wins:0,bids:0,agencies:new Map(),last:""});
+    const x=vendors.get(v.name);
+    if(v.win)x.wins++; if(v.bid||v.win)x.bids++;
+    if(v.win){x.agencies.set(c.agency,(x.agencies.get(c.agency)||0)+1);if(c.date>x.last)x.last=c.date;}
+  }
+  const ranked=[...vendors.values()].filter(v=>v.wins>0).sort((a,b)=>b.wins-a.wins||b.bids-a.bids).slice(0,10);
+  document.getElementById("radar-kpis").style.display="grid";
+  document.getElementById("rk-cases").textContent=cases.length;
+  document.getElementById("rk-vendors").textContent=ranked.length?[...vendors.values()].filter(v=>v.wins>0).length:0;
+  document.getElementById("rk-agencies").textContent=new Set(cases.map(c=>c.agency)).size;
+  const rw=document.getElementById("radar-rank-wrap");
+  if(ranked.length){rw.style.display="block";
+    document.getElementById("radar-rank").innerHTML=ranked.map((v,i)=>{
+      const top=[...v.agencies.entries()].sort((a,b)=>b[1]-a[1])[0];
+      const rate=v.bids?Math.round(v.wins/v.bids*100):0;
+      return `<div class="rank-row"><span class="rank-no">${i+1}</span><div class="rank-main"><b>${escH(v.name)}</b><span>常得標：${escH(top?top[0]:"—")}${top?"（"+top[1]+" 次）":""}・最近 ${escH(v.last)}</span></div><div class="rank-num"><b>${v.wins} 次</b><span>投標 ${v.bids}・得標率 ${rate}%</span></div></div>`;}).join("");
+  }else rw.style.display="none";
+  const cw=document.getElementById("radar-cases-wrap");
+  if(cases.length){cw.style.display="block";
+    document.getElementById("radar-cases").innerHTML=cases.slice(0,20).map(c=>{
+      const w=c.companies.filter(v=>v.win).map(v=>v.name).join("、")||"—";
+      return `<tr><td>${escH(c.date)}</td><td>${escH(c.agency)}</td><td>${escH(c.title)}</td><td>${escH(w)}</td></tr>`;}).join("");
+  }else cw.style.display="none";
+  st.textContent=cases.length?("完成：彙總 "+cases.length+" 件決標、"+ranked.length+" 家主要得標廠商。判讀：得標次數高代表對手在同類案經驗強，投標前先評估避開正面對決或用專長差異化。")
+    :"查無符合條件的決標案件，請放寬期間、取消工程篩選或換關鍵字。";
 }
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
