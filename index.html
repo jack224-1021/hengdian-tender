@@ -621,7 +621,7 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
 <tr><td>截止提醒・收藏追蹤</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
 <tr><td>決標雷達・得標次數</td><td class="lim">查詢</td><td class="yes">✓</td><td class="yes">完整分析</td></tr>
 <tr><td>投標判讀・報價建議</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-<tr><td>下包配對・範本庫</td><td class="no">—</td><td class="lim">範本庫</td><td class="yes">✓</td></tr>
+<tr><td>下包配對</td><td class="lim">免費登記・看匿名摘要</td><td class="yes">每月 1 次交換聯絡</td><td class="yes">每月 3 次・優先配對</td></tr>
 <tr><td>年訂閱贈建議書＋簡報</td><td class="no">—</td><td class="no">—</td><td class="yes">年繳贈 2 次</td></tr>
 </table></div>
 
@@ -867,14 +867,14 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
     </div>
   </section>
 
-  <div class="sec-head" id="matching"><h3>下包・分包配對區</h3><span>專業版限定</span></div>
+  <div class="sec-head" id="matching"><h3>下包・分包配對區</h3><span>免費登記・訂閱聯絡</span></div>
   <div class="tools">
     <section class="tool" aria-label="廠商自我推薦">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
-        <h4>廠商自我推薦</h4><span class="plan-tag pro">專業版</span></div>
+        <h4>廠商免費登記進池</h4><span class="plan-tag pro">免費登記</span></div>
       <div class="pro-lock-note">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        <span><b>專業版才能留下資料參與配對。</b>得標廠商找下包、分包或協力廠商時，由平台依專長、地區與實績媒合；聯絡資料不公開顯示。</span>
+        <span><b>免費登記進池、看匿名需求摘要；訂閱才能交換聯絡。</b>標準版 NT$499 每月 1 次、專業版 NT$1,999 每月 3 次優先配對，超過次數單次 NT$399 加購。平台先審查（統編查核），匿名先行、雙方同意才交換聯絡，聯絡資料不公開。</span>
       </div>
       <div class="form-grid">
         <div class="field"><label for="vendor-company">公司／廠商名稱</label>
@@ -889,18 +889,26 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
           <select id="vendor-specialty"><option>土木水利工程</option><option>建築裝修工程</option><option>機電消防工程</option><option>水土保持／出流管制</option><option>測量檢測</option><option>計畫書／文書協力</option><option>材料設備</option><option>其他專業</option></select></div>
         <div class="field"><label for="vendor-intro">實績與可承接規模</label>
           <textarea id="vendor-intro" placeholder="例：近 3 年完成 6 件排水工程，可承接 500 萬以下分包，自有挖土機與工班。"></textarea></div>
+        <div class="two-col">
+          <div class="field"><label for="vendor-taxid">公司統一編號（審查用）</label>
+            <input id="vendor-taxid" type="text" inputmode="numeric" maxlength="8" placeholder="8 碼統編"></div>
+          <div class="field"><label for="vendor-plan">配對方案</label>
+            <select id="vendor-plan"><option>免費登記（看匿名摘要）</option><option>標準版 499（每月1次聯絡）</option><option>專業版 1,999（每月3次優先）</option><option>單次加購 399（1次聯絡）</option></select></div>
+        </div>
+        <div class="field"><label for="vendor-interest">有興趣的需求（選填）</label>
+          <input id="vendor-interest" type="text" placeholder="點右側需求卡「我有興趣」自動帶入，或自行填寫"></div>
         <div class="field"><label for="vendor-contact">聯絡方式（僅配對時提供）</label>
           <input id="vendor-contact" type="text" placeholder="聯絡人、電話或 LINE ID"></div>
-        <button class="btn gold" style="width:100%" onclick="submitVendor()">送出自我推薦・申請配對</button>
+        <button class="btn gold" style="width:100%" onclick="submitVendor()">免費登記進池・送平台審查</button>
         <div class="profile-preview" id="vendor-preview" aria-live="polite"></div>
-        <p style="margin:0;font-size:12px;line-height:1.7;color:var(--muted)">送出後由平台審核資料完整性，再依案件需求配對；不保證媒合成功，承攬金額、工期與付款條件由雙方自行議定並簽約。</p>
+        <p style="margin:0;font-size:12px;line-height:1.7;color:var(--muted)">送出後由平台審查統編與資料完整性，通過才進配對池；不保證媒合成功。本平台不介入金流與契約、不談特定標案報價與投標意向；承攬金額、工期、付款與轉包法令限制由雙方自行確認、議定並簽約。</p>
       </div>
     </section>
 
     <section class="tool" aria-label="配對需求">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <h4>目前配對需求</h4><span class="plan-tag pro">專業版申請</span></div>
-      <p>以下為示範需求。專業版會員可針對適合的案子提出自我推薦，由平台轉介給需求廠商。</p>
+        <h4>目前配對需求（匿名摘要）</h4><span class="plan-tag pro">免費看摘要</span></div>
+      <p>以下為示範需求摘要（不顯示需求廠商名稱與聯絡）。免費登記可看摘要；訂閱會員按「我有興趣」後，由平台審查並在雙方同意下交換聯絡。</p>
       <div id="match-list"></div>
     </section>
   </div>
@@ -918,9 +926,9 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
 
   <div class="sec-head" id="plans"><h3>訂閱方案</h3><span>三層・簡單選</span></div>
 <div class="plans">
-<article class="plan"><h4>免費試用</h4><p class="sub">先看有沒有用</p><div class="price"><b>NT$0</b><span>/ 7 天</span></div><ul><li>每日精選 2 件</li><li>適合度評分</li><li>決標雷達查詢</li></ul><button class="btn primary" onclick="subscribe('免費試用')">免費試用 7 天</button></article>
-<article class="plan reco"><span class="reco-badge">推薦</span><h4>標準版</h4><p class="sub">每天不漏案</p><div class="price"><b>NT$499</b><span>/ 月</span></div><ul><li>全部適合案件</li><li>截止提醒・收藏追蹤</li><li>關鍵字・機關訂閱不限</li><li>文件範本庫</li></ul><button class="btn gold" onclick="subscribe('標準版')">免費試用 7 天</button></article>
-<article class="plan"><h4>專業版</h4><p class="sub">情報＋投標判斷</p><div class="price"><b>NT$1,999</b><span>/ 月</span></div><ul><li>標準版全部功能</li><li>投標判讀・報價建議</li><li>得標次數完整分析</li><li>下包・分包配對</li><li><b>年訂閱贈 2 次</b>：服務建議書＋評選簡報製作（一年內兌換，非每案贈送）</li><li>月繳不含贈送次數，超過 2 次以單件包加購</li></ul><button class="btn primary" onclick="subscribe('專業版')">免費試用 7 天</button></article>
+<article class="plan"><h4>免費試用</h4><p class="sub">先看有沒有用</p><div class="price"><b>NT$0</b><span>/ 7 天</span></div><ul><li>每日精選 2 件</li><li>適合度評分</li><li>決標雷達查詢</li><li>下包配對免費登記・看匿名摘要</li></ul><button class="btn primary" onclick="subscribe('免費試用')">免費試用 7 天</button></article>
+<article class="plan reco"><span class="reco-badge">推薦</span><h4>標準版</h4><p class="sub">每天不漏案</p><div class="price"><b>NT$499</b><span>/ 月</span></div><ul><li>全部適合案件</li><li>截止提醒・收藏追蹤</li><li>關鍵字・機關訂閱不限</li><li>文件範本庫</li><li>下包配對每月 1 次交換聯絡</li></ul><button class="btn gold" onclick="subscribe('標準版')">免費試用 7 天</button></article>
+<article class="plan"><h4>專業版</h4><p class="sub">情報＋投標判斷</p><div class="price"><b>NT$1,999</b><span>/ 月</span></div><ul><li>標準版全部功能</li><li>投標判讀・報價建議</li><li>得標次數完整分析</li><li>下包配對每月 3 次交換聯絡・優先排序</li><li>超過次數單次 NT$399 加購</li><li><b>年訂閱贈 2 次</b>：服務建議書＋評選簡報製作（一年內兌換，非每案贈送）</li><li>月繳不含贈送次數，超過 2 次以單件包加購</li></ul><button class="btn primary" onclick="subscribe('專業版')">免費試用 7 天</button></article>
 </div>
 <a class="btn primary coop-cta" href="#cooperate">公司合作洽談・寫信給我們 ›</a>
 <div class="sec-head" id="trial"><h3>免費試用 7 天申請</h3><span>不需先付款</span></div>
@@ -1379,35 +1387,47 @@ function copyQuote(){
 
 // ── Subcontractor matching (advanced) ──
 const MATCH_NEEDS=[
- ["排水工程分包廠商","高屏地區","土木水利","分包工程","得標廠商尋找排水溝與管線分包，自有工班與機具優先，工期約 3 個月。"],
- ["水保工程協力廠商","雲嘉南","水土保持","下包工程","尋找邊坡保護、截排水與植生協力廠商，需配合機關查驗與自主檢查表。"],
- ["機電消防分包廠商","全台皆可","機電消防","分包工程","廠房工程尋找機電消防分包，需具相關實績，能配合進度與工地職安規定。"]
+ ["排水工程分包廠商","高屏地區","土木水利","分包工程・金額帶 100–500萬","得標廠商尋找排水溝與管線分包，自有工班與機具優先，工期約 3 個月。"],
+ ["水保工程協力廠商","雲嘉南","水土保持","下包工程・金額帶 10–100萬","尋找邊坡保護、截排水與植生協力廠商，需配合機關查驗與自主檢查表。"],
+ ["機電消防分包廠商","全台皆可","機電消防","分包工程・金額帶 500萬以上","廠房工程尋找機電消防分包，需具相關實績，能配合進度與工地職安規定。"]
 ];
 document.getElementById("match-list").innerHTML=MATCH_NEEDS.map(m=>`
  <article class="match-need"><h5>${m[0]}</h5>
-  <div class="match-tags"><span class="gold">專業版申請</span><span>${m[1]}</span><span>${m[2]}</span><span>${m[3]}</span></div>
+  <div class="match-tags"><span class="gold">匿名摘要</span><span>${m[1]}</span><span>${m[2]}</span><span>${m[3]}</span></div>
   <p>${m[4]}</p>
-  <button class="btn" style="width:100%;margin-top:11px" onclick="applyMatch('${m[0]}')">我要自我推薦這個需求</button>
+  <button class="btn" style="width:100%;margin-top:11px" onclick="applyMatch('${m[0]}')">我有興趣（訂閱交換聯絡）</button>
  </article>`).join("");
 function applyMatch(name){
-  toast(`已選「${name}」，填寫上方資料即可申請配對`);
+  const it=document.getElementById("vendor-interest");if(it)it.value=name;
+  toast(`已選「${name}」，免費登記進池；訂閱後交換聯絡`);
   document.getElementById("matching").scrollIntoView({behavior:"smooth"});
   setTimeout(()=>document.getElementById("vendor-company").focus(),450);
 }
-function submitVendor(){
-  const company=document.getElementById("vendor-company").value.trim();
-  const role=document.getElementById("vendor-role").value;
-  const region=document.getElementById("vendor-region").value;
-  const specialty=document.getElementById("vendor-specialty").value;
-  const intro=document.getElementById("vendor-intro").value.trim();
-  const contact=document.getElementById("vendor-contact").value.trim();
+async function submitVendor(){
+  const v=id=>document.getElementById(id).value.trim();
+  const company=v("vendor-company"),role=v("vendor-role"),region=v("vendor-region"),
+        specialty=v("vendor-specialty"),intro=v("vendor-intro"),contact=v("vendor-contact"),
+        taxid=v("vendor-taxid"),plan=v("vendor-plan"),interest=v("vendor-interest");
   if(!company||!intro||!contact){toast("請填公司名稱、實績規模與聯絡方式");return}
-  const profile={company,role,region,specialty,intro,contact,savedAt:new Date().toISOString()};
+  if(taxid&&!/^\d{8}$/.test(taxid)){toast("統一編號請填 8 碼數字");return}
+  const profile={company,role,region,specialty,intro,contact,taxid,plan,interest,savedAt:new Date().toISOString()};
   localStorage.setItem("tender-vendor-profile",JSON.stringify(profile));
   const preview=document.getElementById("vendor-preview");
-  preview.innerHTML=`<b>自我推薦資料已建立（示範）</b><br>${company}・${role}<br>${specialty}・${region}<br>${intro}<br><span>正式版送出後由平台審核並配對；目前為專業版功能示範，開通專業版後正式送出。</span>`;
+  preview.innerHTML=`<b>登記資料已建立，送平台審查中…</b><br>${escH(company)}・${escH(role)}<br>${escH(specialty)}・${escH(region)}<br>${escH(intro)}<br><span>${escH(plan)}${interest?"｜有興趣："+escH(interest):""}</span>`;
   preview.classList.add("show");
-  toast("資料已保存，開通專業版後正式配對");
+  try{
+    const data={"公司名稱":company,"統一編號":taxid,"想承接角色":role,"服務地區":region,"專長類別":specialty,
+      "實績與規模":intro,"聯絡方式":contact,"配對方案":plan,"有興趣需求":interest,
+      "_subject":"投標雷達下包配對登記-"+company+"-"+plan,"_template":"table"};
+    const res=await fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    if(!res.ok)throw new Error('send failed');
+    preview.innerHTML=`<b>已收到登記，平台審查後進配對池。</b><br>${escH(company)}・${escH(role)}<br>${escH(specialty)}・${escH(region)}<br><span>${escH(plan)}；免費登記可看匿名摘要，訂閱會員由平台在雙方同意下交換聯絡。若 1 個工作天未收到確認，請私訊官方 LINE @144hombm。</span>`;
+    toast("登記已送出，審查後通知");
+  }catch(err){
+    preview.innerHTML+=`<br><span>線上送出失敗，資料已存在本機；請私訊官方 LINE @144hombm 並貼上公司名稱完成登記。</span>`;
+    toast("送出失敗，請私訊 LINE 完成登記");
+  }
 }
 
 
