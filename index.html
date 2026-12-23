@@ -777,7 +777,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
       <label style="font-size:13px"><input type="checkbox" id="radar-exclude" checked> 排除農田水利署</label>
     </div>
     <button class="btn gold" style="width:100%;margin-top:12px" onclick="runRadar()">查詢並分析得標次數</button>
-    <p class="radar-status" id="radar-status">輸入關鍵字後查詢；系統會逐頁彙總公開決標公告（最多 5 頁），算出得標次數排行。</p>
+    <p class="radar-status" id="radar-status">輸入關鍵字後查詢；系統彙總近 2 年工程相關公開決標資料庫，算出得標次數排行。</p>
     <div class="radar-kpis" id="radar-kpis" style="display:none">
       <div class="radar-kpi"><b id="rk-cases">0</b><span>決標案件</span></div>
       <div class="radar-kpi"><b id="rk-vendors">0</b><span>得標廠商</span></div>
@@ -792,7 +792,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
       <div class="radar-table"><table><thead><tr><th>公告日</th><th>招標機關</th><th>標案名稱</th><th>得標廠商</th></tr></thead><tbody id="radar-cases"></tbody></table></div>
     </div>
     <a class="btn" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:12px" href="#discount">看得標折數分析 ›</a>
-    <p class="bd-note">資料來源：政府電子採購網公開公告之 OpenFun 鏡像 API。公開查詢有速率限制；查不到或逾時請稍後再試。投標前仍須回原始公告確認資格、押標金與更正公告；本平台不保證得標。</p>
+    <p class="bd-note">資料來源：政府電子採購網公開決標彙總（工程相關，資料更新至 2026/12/23，每日同步更新）。投標前仍須回原始公告確認資格、押標金與更正公告；本平台不保證得標。</p>
   </section>
 
   <div class="sec-head" id="discount"><h3>得標折數分析（進階查詢）</h3><span>平常點案件卡「本案折數」即可</span></div>
@@ -1830,13 +1830,52 @@ function radarCompanies(r){
   walk(r.company||r.vendors||r.detail||"","");
   return out;
 }
+function friendlyErr(e){
+  const m=String((e&&e.message)||e||"");
+  if(/429|速率|太頻繁/.test(m))return "查詢太頻繁，請等一分鐘再試";
+  if(/abort|timeout|逾時/i.test(m)||(e&&e.name==="AbortError"))return "資料來源回應較慢，請稍後再試";
+  if(/failed to fetch|network|load failed/i.test(m))return "資料來源暫時忙碌，請稍後再試";
+  return m||"請稍後再試";
+}
 async function radarFetch(url){
-  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),25000);
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),15000);
   try{const res=await fetch(url,{signal:ctl.signal,headers:{"Accept":"application/json"}});
     if(res.status===429)throw new Error("查詢太頻繁（速率限制），請等一分鐘再試");
     if(!res.ok)throw new Error("資料來源回應 "+res.status+"，請稍後再試");
     return await res.json();
-  }finally{clearTimeout(t)}
+  }catch(e){throw new Error(friendlyErr(e))}finally{clearTimeout(t)}
+}
+/* 本站決標索引：工程相關公開決標彙總，避開公開 API 速率限制 */
+const RADAR_INDEX_CACHE={};
+function radarPeriods(years){
+  const now=new Date();const cutoffYear=years?now.getFullYear()-years:2024;
+  const periods=[];
+  for(let y=now.getFullYear();y>=cutoffYear;y--){
+    for(const h of["H2","H1"]){
+      if(y===now.getFullYear()&&h==="H2"&&now.getMonth()<6)continue;
+      periods.push(y+h);
+    }
+  }
+  return periods;
+}
+async function loadRadarIndex(years,onStatus){
+  const periods=radarPeriods(years);let rows=[];
+  for(const per of periods){
+    if(!RADAR_INDEX_CACHE[per]){
+      if(onStatus)onStatus("載入決標資料庫 "+per+"…");
+      RADAR_INDEX_CACHE[per]=fetch("radar-eng-"+per+".json").then(async r=>{
+        if(!r.ok)throw new Error("決標資料庫載入失敗，請重新整理再試");
+        const j=await r.json();return j.records||[];
+      }).catch(e=>{delete RADAR_INDEX_CACHE[per];throw new Error(friendlyErr(e))});
+    }
+    const recs=await RADAR_INDEX_CACHE[per];
+    for(const r of recs){
+      const winners=r[4]||[];const bidders=(r[3]&&r[3].length)?r[3]:winners;
+      const nameKey={};bidders.forEach(n=>nameKey[n]=winners.includes(n)?"得標廠商":"未得標廠商");
+      rows.push({date:r[0],unit_name:r[1],brief:{title:r[2],type:"決標公告",companies:{names:bidders,name_key:nameKey}}});
+    }
+  }
+  return rows;
 }
 async function runRadar(){if(!requireRegistration("查詢決標雷達"))return;
   const q=document.getElementById("radar-q").value.trim();
@@ -1854,17 +1893,25 @@ async function runRadar(){if(!requireRegistration("查詢決標雷達"))return;
       for(let i=0;i<3;i++){const d=new Date(today-i*864e5);
         rows=rows.concat(radarRecords(await radarFetch(RADAR_API+"/listbydate?date="+ymd(d))));
         if(rows.length)break;}
+    }else if(eng){
+      rows=await loadRadarIndex(years,m=>st.textContent=m);
+      st.textContent="已載入工程決標資料庫 "+rows.length.toLocaleString()+" 筆，彙總中…";
     }else{
-      const ep=mode==="company"?"searchbycompanyname":"searchbytitle";
-      for(let page=1;page<=5;page++){
-        const got=radarRecords(await radarFetch(RADAR_API+"/"+ep+"?query="+encodeURIComponent(q)+"&page="+page));
-        if(!got.length)break;rows=rows.concat(got);
-        st.textContent="已讀取 "+rows.length+" 筆，繼續彙總…";
-        if(got.length<20)break;
-        await new Promise(r=>setTimeout(r,600));
+      try{
+        const ep=mode==="company"?"searchbycompanyname":"searchbytitle";
+        for(let page=1;page<=2;page++){
+          const got=radarRecords(await radarFetch(RADAR_API+"/"+ep+"?query="+encodeURIComponent(q)+"&page="+page));
+          if(!got.length)break;rows=rows.concat(got);
+          if(got.length<20)break;
+          await new Promise(r=>setTimeout(r,800));
+        }
+        if(!rows.length)throw new Error("公開查詢暫無回應");
+      }catch(e){
+        st.textContent="公開查詢忙碌，改用本站工程決標資料庫彙總…";
+        rows=await loadRadarIndex(years,m=>st.textContent=m);
       }
     }
-  }catch(e){st.textContent="查詢失敗："+e.message+"。請稍後再試。";return;}
+  }catch(e){st.textContent="查詢未完成："+friendlyErr(e)+"。";return;}
   const cutoff=years?ymd(new Date(today.getFullYear()-years,today.getMonth(),today.getDate())):"00000000";
   const engKw=["工程","施工","監造","設計","規劃","排水","水利","水土保持","測量","營造","土木","道路","橋梁","建築"];
   const seen=new Set();const cases=[];
@@ -2019,10 +2066,10 @@ async function loadLiveCases(){
     st.innerHTML="<b>今日公告已更新：</b>"+usedDate.slice(0,4)+"/"+usedDate.slice(4,6)+"/"+usedDate.slice(6,8)
       +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告・OpenFun 鏡像），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"測試帳號：全部適合案件已解鎖":"免費試用測試帳號：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"試用每日精選前 2 件完整內容":"先註冊試用才能看精選案件")
       +(ADMIN?"，主席測試模式全部解鎖":"")+"。截止日以原始公告為準，本服務不保證得標。";
-    render(); enrichTopDetails(mapped.slice(0,8));
+    render(); enrichTopDetails(mapped.slice(0,3));
   }catch(e){
     st.style.background="#fdf3d7";st.style.borderColor="#e8c85a";st.style.color="#6b5200";
-    CASES=[];st.innerHTML="<b>公告資料暫時載入失敗</b>（"+escH(e.message)+"），請重新整理再試；載入成功前不顯示任何案件。";
+    CASES=[];st.innerHTML="<b>公告資料暫時載入未完成</b>（"+escH(friendlyErr(e))+"），請稍後重新整理；載入成功前不顯示任何案件。";
     document.getElementById("hero-count").textContent="— 件";
     render();
   }
@@ -2048,7 +2095,7 @@ async function enrichTopDetails(list){
       if(rec.source_url)c.sourceUrl=rec.source_url;
       render();
     }catch(e){}
-    await new Promise(r=>setTimeout(r,400));
+    await new Promise(r=>setTimeout(r,800));
   }
   const el=document.getElementById("stat-urgent");
   if(el)el.innerHTML=urgent+"<small> 件</small>";
@@ -2097,12 +2144,7 @@ async function caseRanking(c,panel){
   const orgBase=c.org.split("・")[0];
   panel.innerHTML="<h5>"+escH(orgBase)+" 得標廠商排名</h5>查詢該機關近2年決標中…";
   try{
-    let rows=[];
-    for(let page=1;page<=3;page++){
-      const got=radarRecords(await radarFetch(RADAR_API+"/searchbytitle?query="+encodeURIComponent(orgBase)+"&page="+page));
-      if(!got.length)break; rows=rows.concat(got); if(got.length<20)break;
-      await new Promise(r=>setTimeout(r,500));
-    }
+    const rows=await loadRadarIndex(2);
     const cases=[];
     for(const r of rows){
       const title=String((r.brief&&r.brief.title)||r.title||"");
@@ -2118,13 +2160,13 @@ async function caseRanking(c,panel){
       const y=vendors.get(v.name); if(v.win){y.wins++;if(x.date>y.last)y.last=x.date;} if(v.bid||v.win)y.bids++;
     }
     const ranked=[...vendors.values()].filter(v=>v.wins>0).sort((a,b)=>b.wins-a.wins).slice(0,10);
-    if(!ranked.length){panel.innerHTML="<h5>"+escH(orgBase)+" 得標廠商排名</h5>該機關近2年公開決標樣本不足或查詢受限，暫時排不出來；可到下方決標雷達用關鍵字再查，或稍後重試。";return;}
+    if(!ranked.length){panel.innerHTML="<h5>"+escH(orgBase)+" 得標廠商排名</h5>該機關近2年工程相關公開決標樣本不足，暫時排不出來；可到下方決標雷達用關鍵字再查。";return;}
     const top=ranked[0];
     panel.innerHTML="<h5>"+escH(orgBase)+"・得標次數排名（近2年彙總 "+cases.length+" 件決標）</h5>"
       +"<p style='margin:0 0 8px'>看這機關是不是被大公司常駐：第一名得標 "+top.wins+" 次"+(top.wins>=5?"，屬常駐強敵，投標要靠專長差異化或找協力。":"，競爭相對分散，值得評估投入。")+"</p>"
       +'<div class="rank">'+ranked.map((v,i)=>'<div class="rank-row"><span class="rank-no">'+(i+1)+'</span><div class="rank-main"><b>'+escH(v.name)+'</b><span>最近得標 '+escH(v.last||"—")+'</span></div><div class="rank-num"><b>'+v.wins+' 次</b><span>投標 '+v.bids+'・得標率 '+(v.bids?Math.round(v.wins/v.bids*100):0)+'%</span></div></div>').join("")+"</div>"
-      +"<p class='bd-note'>資料：政府電子採購網公開決標（OpenFun 鏡像）彙總，不公開廠商聯絡資訊；次數高代表同機關經驗強，不保證本案結果。</p>";
-  }catch(e){panel.innerHTML="<h5>該機關得標排名</h5>查詢失敗："+escH(e.message)+"，請稍後再點一次。";}
+      +"<p class='bd-note'>資料：政府電子採購網公開決標（工程相關）彙總，不公開廠商聯絡資訊；次數高代表同機關經驗強，不保證本案結果。</p>";
+  }catch(e){panel.innerHTML="<h5>該機關得標排名</h5>查詢未完成："+escH(friendlyErr(e))+"，請稍後再點一次。";}
 }
 document.getElementById("cards").addEventListener("click",e=>{if(e.target.closest("[data-case-act]")&&!requireRegistration("使用單案分析"))return;
   const btn=e.target.closest("[data-case-act]"); if(!btn)return;
