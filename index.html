@@ -366,14 +366,14 @@ main{padding:8px 16px 0}
 .foot{padding:20px 6px 6px;text-align:center;font-size:11.5px;color:#40536a;line-height:1.8}
 
 /* ── Bottom nav ─────────────────────────── */
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:20;
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:20;
   background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);
   display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-@media(min-width:560px){nav{bottom:22px;border-radius:0 0 36px 36px}}
-nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;
+@media(min-width:560px){.bottom-nav{bottom:22px;border-radius:0 0 36px 36px}}
+.bottom-nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;
   font-size:11px;font-weight:700;color:#40536a;padding:5px 0;position:relative}
-nav button.on{color:var(--navy)}
-nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);color:#fff;font-size:10px;
+.bottom-nav button.on{color:var(--navy)}
+.bottom-nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);color:#fff;font-size:10px;
   font-weight:800;border-radius:99px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);background:var(--navy);color:#fff;
   font-size:13.5px;font-weight:700;border-radius:999px;padding:11px 20px;opacity:0;pointer-events:none;
@@ -509,13 +509,13 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
   .match-need p{font-size:15px}
   .notice{font-size:16px;line-height:1.8;padding:21px 24px;border-radius:22px}
   .foot{font-size:14px;padding:26px 6px 8px}
-  nav{max-width:1180px;bottom:28px;border-radius:0 0 28px 28px;padding:12px 10px}
-  nav button{font-size:14.5px;gap:5px}
+  .bottom-nav{max-width:1180px;bottom:28px;border-radius:0 0 28px 28px;padding:12px 10px}
+  .bottom-nav button{font-size:14.5px;gap:5px}
   .toast{bottom:128px;font-size:16px;padding:14px 26px}
 }
 @media(min-width:1400px){
   .app{max-width:1280px}
-  nav{max-width:1280px}
+  .bottom-nav{max-width:1280px}
   .hero h2{font-size:46px}
 }
 
@@ -535,14 +535,23 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
 .bd .verdict{color:#eef4fb}.bd .bd-note{color:#c7d6e8}
 .search-summary{display:none;margin:0 2px 12px;padding:11px 13px;border-radius:12px;background:#eaf4ec;border:1px solid #7fb98f;color:#123d24;font-size:13.5px;line-height:1.65}
 .search-summary b{color:#0b3d1e}
-.view-hidden{display:none!important}
-.cat-tabs{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:rgba(238,241,245,.96);backdrop-filter:blur(12px);scrollbar-width:none;border-bottom:1px solid #dbe4ee}
-.cat-tabs::-webkit-scrollbar{display:none}
-.cat-tabs button{flex:none;border:1.5px solid #b9c9dc;background:#fff;color:#0b2340;border-radius:999px;padding:10px 16px;font-size:14.5px;font-weight:800}
-.cat-tabs button.on{background:#0b2340;color:#fff;border-color:#0b2340}
-.view-title{margin:16px 16px 0;padding:16px 18px;background:#fff;border:1px solid #dbe4ee;border-radius:18px}
-.view-title h3{margin:0;font-size:20px;color:#0b2340}.view-title p{margin:5px 0 0;color:#40536a;font-size:13.5px;line-height:1.65}
-@media(min-width:900px){.cat-tabs{padding:14px 52px}.view-title{margin:20px 52px 0}}
+/* ── 真正分類頁面：上方分類區塊切換整頁，不是一頁式捲動 ── */
+.page{display:none}
+.page.active{display:block;animation:pageIn .18s ease-out}
+@keyframes pageIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]) .stats{display:none}
+.cat-tabs{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 14px;background:rgba(238,241,245,.97);backdrop-filter:blur(12px);border-bottom:1px solid #dbe4ee;box-shadow:0 8px 22px rgba(11,35,64,.08)}
+.cat-tabs button{min-width:0;border:1.5px solid #b9c9dc;background:#fff;color:#0b2340;border-radius:16px;padding:11px 6px 9px;font:inherit;cursor:pointer;text-align:center;transition:.15s}
+.cat-tabs button b{display:block;font-size:14.5px;line-height:1.25;white-space:nowrap}
+.cat-tabs button span{display:block;margin-top:3px;font-size:11px;line-height:1.35;color:#52677d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-tabs button.on{background:#0b2340;color:#fff;border-color:#0b2340;box-shadow:0 8px 18px rgba(11,35,64,.22)}
+.cat-tabs button.on span{color:#f3d97b}
+.view-title{margin:16px 16px 0;padding:18px;background:#fff;border:1px solid #dbe4ee;border-left:6px solid var(--gold);border-radius:18px}
+.view-title .eyebrow{font-size:11.5px;font-weight:900;letter-spacing:2px;color:#a07c1f}
+.view-title h2{margin:4px 0 0;font-size:25px;line-height:1.25;color:#0b2340}
+.view-title p{margin:6px 0 0;color:#40536a;font-size:14px;line-height:1.65}
+@media(max-width:560px){.cat-tabs{grid-template-columns:repeat(3,1fr)}.cat-tabs button:nth-child(4),.cat-tabs button:nth-child(5){grid-column:span 1}.cat-tabs button b{font-size:14px}}
+@media(min-width:900px){.cat-tabs{padding:14px 52px;gap:12px}.cat-tabs button{padding:14px 10px 12px}.cat-tabs button b{font-size:17px}.cat-tabs button span{font-size:12.5px}.view-title{margin:20px 52px 0;padding:22px 24px}.view-title h2{font-size:31px}}
 .ce-oneclick{margin:12px 0;padding:14px;border-radius:14px;background:#eef3f9;border:1px solid #b9c9dc;color:#16222e;font-size:13.5px;line-height:1.75}
 .ce-oneclick b{color:#0b2340}.ce-oneclick .ce-actions{margin-top:10px}
 .promo-banner{margin:0 16px 14px;background:linear-gradient(145deg,var(--navy),var(--navy2));color:#fff;border-radius:18px;padding:18px}
@@ -574,9 +583,9 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
 .tag.rank{background:linear-gradient(145deg,var(--gold2),var(--gold));color:var(--navy);font-weight:900}
 .case-tools-head{margin-top:14px;font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:.5px}
 .case-tools button{min-height:46px}
-nav{grid-template-columns:repeat(5,1fr)}
-nav button.quick{color:var(--navy)}
-nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold));border-radius:12px;padding:5px;width:34px;height:34px;box-sizing:border-box}
+.bottom-nav{grid-template-columns:repeat(5,1fr)}
+.bottom-nav button.quick{color:var(--navy)}
+.bottom-nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold));border-radius:12px;padding:5px;width:34px;height:34px;box-sizing:border-box}
 .quick-sheet{position:fixed;inset:0;z-index:40;background:rgba(8,25,45,.55);display:none;align-items:flex-end;justify-content:center}
 .quick-sheet.show{display:flex}
 .quick-panel{background:#fff;width:100%;max-width:640px;max-height:86vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box}
@@ -626,7 +635,7 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
 
 </style>
 </head>
-<body>
+<body data-current-view="cases">
 <div class="app">
 
 <header>
@@ -645,15 +654,16 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
     <div class="stat"><b id="stat-urgent">…<small> 件</small></b><span>3 天內截止（已查詳情）</span></div>
   </div>
 </header>
-<nav class="cat-tabs" aria-label="功能分類">
-  <button data-view-btn="cases" class="on" onclick="showView('cases')">今日案件</button>
-  <button data-view-btn="analysis" onclick="showView('analysis')">分析・成本</button>
-  <button data-view-btn="matching" onclick="showView('matching')">廠商配對區</button>
-  <button data-view-btn="tools" onclick="showView('tools')">工具・書籍</button>
-  <button data-view-btn="plans" onclick="showView('plans')">訂閱・合作</button>
-</nav>
-<div class="view-title" id="view-title"><h3>今日案件</h3><p>先填配對條件，再看最適合排名；關鍵字只精準比對標案名稱與機關。</p></div>
+<div class="cat-tabs" role="navigation" aria-label="功能分類頁面">
+  <button type="button" data-view-btn="cases" class="on" aria-current="page" onclick="showView('cases')"><b>今日案件</b><span>配對・排名</span></button>
+  <button type="button" data-view-btn="analysis" onclick="showView('analysis')"><b>分析・成本</b><span>折數・估算</span></button>
+  <button type="button" data-view-btn="matching" onclick="showView('matching')"><b>廠商配對區</b><span>找下包・接案</span></button>
+  <button type="button" data-view-btn="tools" onclick="showView('tools')"><b>工具・書籍</b><span>盯案・購書</span></button>
+  <button type="button" data-view-btn="plans" onclick="showView('plans')"><b>訂閱・合作</b><span>方案・試用</span></button>
+</div>
+<div class="view-title" id="view-title"><div class="eyebrow">投標雷達｜分類頁面</div><h2>今日案件</h2><p>先填配對條件，再看最適合排名；關鍵字只精準比對標案名稱與機關。</p></div>
 
+<main class="page active" id="page-cases" data-page="cases" aria-label="今日案件頁面">
 <section class="match-panel" id="match" aria-label="客戶配對設定">
   <h3>先填你要標的，系統幫你配對</h3>
   <p>每天新公告好幾百件，不用全部看。選好條件，下面只顯示符合的案件，並依<b>配對適合度</b>排序。</p>
@@ -730,31 +740,16 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
   <button class="chip" data-f="fav">我的收藏</button>
 </div>
 
-<main>
   <div id="live-status" style="margin:14px 16px 0;padding:12px 14px;border-radius:14px;background:#eaf4ec;border:1px solid #9fd3ae;color:#14532d;font-size:13px;line-height:1.6"><b>真實資料串接中…</b>正在讀取政府電子採購網今日招標公告（OpenFun 公開鏡像），請稍候。</div>
 <div class="sec-head" id="cases"><h3>今日真實招標案件</h3><span id="cases-source">最適合排名・第1名先看</span><a href="#plans">開通完整版 ›</a></div>
   <div class="search-summary" id="search-summary"></div>
   <div id="cards"></div>
   <div class="empty" id="empty">找不到符合的案件<br>換個關鍵字或分類試試</div>
 
-  <section class="promo-banner" aria-label="廠商配對區入口">
-    <h4>廠商配對區｜找下包・接案・共同投標</h4>
-    <p>像 PRO360 那樣發需求、找廠商，但我們是<b>訂閱制、不抽案件費</b>：免費登記看匿名需求，訂閱會員交換聯絡。平台先審查統編，雙方同意才給聯絡方式。</p>
-    <div class="steps"><span><b>1 發需求</b>　得標後找下包／協力</span><span><b>2 免費登記</b>　廠商進池看摘要</span><span><b>3 訂閱聯絡</b>　499 每月1次・1,999 每月3次</span></div>
-    <a class="btn gold" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:12px" href="#/matching" onclick="showView('matching','matching');return false">進入配對區・發需求／登記 ›</a>
-  </section>
-  <div class="sec-head"><h3>免費 vs 付費</h3><span>先免費看，覺得有用再開通</span></div>
-  <div class="compare"><table>
-<tr><th>功能</th><th>免費試用</th><th>標準版 499</th><th>專業版 1,999</th><th class="pro">企業版 4,999</th></tr>
-<tr><td>每日適合案件</td><td class="lim">精選 2 件</td><td class="yes">全部</td><td class="yes">全部</td><td class="yes">全部・5席</td></tr>
-<tr><td>截止提醒・收藏追蹤</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ 團隊共用</td></tr>
-<tr><td>個案折數・投標分析・機關排名・成本估算</td><td class="lim">試用1案</td><td class="yes">✓</td><td class="yes">完整分析</td><td class="yes">完整＋對手預測</td></tr>
-<tr><td>AI決策報告</td><td class="no">—</td><td class="no">—</td><td class="yes">每月2份</td><td class="yes">每月10份</td></tr>
-<tr><td>廠商配對（找下包／接案）</td><td class="lim">免費登記・看摘要</td><td class="yes">每月1次聯絡</td><td class="yes">每月3次優先</td><td class="yes">每月10次・置頂</td></tr>
-<tr><td>訂閱送電子書《第一次投標就上手》</td><td class="no">—</td><td class="yes">送1本</td><td class="yes">送1本</td><td class="yes">送1本</td></tr>
-</table></div>
 
 
+</main>
+<main class="page" id="page-analysis" data-page="analysis" aria-label="分析與成本頁面">
   <div class="sec-head" id="bigdata"><h3>大數據分析</h3><span>判讀範例・真實數據在下方雷達與折數</span></div>
   <section class="bd" aria-label="專業版大數據分析示範">
     <div class="bd-head"><h4>競爭與報價大數據</h4><span class="bd-pro">專業版</span></div>
@@ -913,6 +908,8 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
     <p class="bd-note" style="color:var(--muted)"><b>估算邊界：</b>單價為工項類別市場區間粗估（Beta），未含特殊工法、夜間施工、運距異常與廠商既有庫存優勢；正式投標前請以協力廠商／材料商實際詢價校正高占比工項。估算不保證得標或獲利。</p>
   </section>
 
+</main>
+<main class="page" id="page-tools" data-page="tools" aria-label="工具與書籍頁面">
   <div class="sec-head" id="tools"><h3>廠商專屬工具</h3><span>固定盯案，不漏接</span></div>
   <div class="tools">
 
@@ -1058,6 +1055,25 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
     </div>
   </section>
 
+  <div class="sec-head"><h3>功能說明</h3><span>從找案到投標，一站完成</span></div>
+  <div class="features">
+    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h4>每日精選推播</h4><p>每天整理新公告，依地區、類別與關鍵字篩出值得看的案件，不用自己翻採購網。</p></div>
+    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-8M22 19H2"/></svg></div><h4>適合度評分</h4><p>地區、類別、關鍵字、預算帶四項拆解，一眼看出為什麼適合、值不值得投。</p></div>
+    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>截止倒數提醒</h4><p>收藏案件自動追蹤截止日，倒數提醒避免錯過投標與補件時間。</p></div>
+    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.2 3.4-4.8 6.5-4.8s5.5 1.6 6.5 4.8M16 5.5a3.5 3.5 0 0 1 0 6.4M18.5 15.5c1.7.7 2.7 2.1 3.2 4.5"/></svg></div><h4>競爭分析</h4><p>整理同類案件與可能競爭者線索；專業版再加大數據：過往得標廠商次數、競爭實力評估與報價範圍建議。</p></div>
+    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h4>投標建議（進階）</h4><p>值不值得投、資格風險、評選重點與建議書切入方向，先想清楚再投入。</p></div>
+    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></div><h4>收藏與偏好</h4><p>收藏有興趣的案件，設定地區、專長與預算帶，之後推播更精準。</p></div>
+    <div class="feature wide"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/></svg></div><h4>點案件就分析，不用另外輸入</h4><p>每張案件卡都有「本案折數」「本案投標分析」「該機關得標排名」：系統自動帶入機關與預算，馬上看這案幾折得標、值不值得投、這機關平常都哪幾家大公司在得標。</p></div>
+  </div>
+
+</main>
+<main class="page" id="page-matching" data-page="matching" aria-label="廠商配對區頁面">
+  <section class="promo-banner" aria-label="廠商配對區入口">
+    <h4>廠商配對區｜找下包・接案・共同投標</h4>
+    <p>像 PRO360 那樣發需求、找廠商，但我們是<b>訂閱制、不抽案件費</b>：免費登記看匿名需求，訂閱會員交換聯絡。平台先審查統編，雙方同意才給聯絡方式。</p>
+    <div class="steps"><span><b>1 發需求</b>　得標後找下包／協力</span><span><b>2 免費登記</b>　廠商進池看摘要</span><span><b>3 訂閱聯絡</b>　499 每月1次・1,999 每月3次</span></div>
+    <a class="btn gold" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:12px" href="#/matching" onclick="showView('matching','matching');return false">開始發需求／登記 ›</a>
+  </section>
   <div class="sec-head" id="matching"><h3>廠商配對區</h3><span>發需求・找下包・接案（訂閱制不抽案費）</span></div>
   <div class="tools">
     <section class="tool" aria-label="發需求找廠商">
@@ -1120,17 +1136,18 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
     </section>
   </div>
 
-  <div class="sec-head"><h3>功能說明</h3><span>從找案到投標，一站完成</span></div>
-  <div class="features">
-    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h4>每日精選推播</h4><p>每天整理新公告，依地區、類別與關鍵字篩出值得看的案件，不用自己翻採購網。</p></div>
-    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-8M22 19H2"/></svg></div><h4>適合度評分</h4><p>地區、類別、關鍵字、預算帶四項拆解，一眼看出為什麼適合、值不值得投。</p></div>
-    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>截止倒數提醒</h4><p>收藏案件自動追蹤截止日，倒數提醒避免錯過投標與補件時間。</p></div>
-    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.2 3.4-4.8 6.5-4.8s5.5 1.6 6.5 4.8M16 5.5a3.5 3.5 0 0 1 0 6.4M18.5 15.5c1.7.7 2.7 2.1 3.2 4.5"/></svg></div><h4>競爭分析</h4><p>整理同類案件與可能競爭者線索；專業版再加大數據：過往得標廠商次數、競爭實力評估與報價範圍建議。</p></div>
-    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h4>投標建議（進階）</h4><p>值不值得投、資格風險、評選重點與建議書切入方向，先想清楚再投入。</p></div>
-    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></div><h4>收藏與偏好</h4><p>收藏有興趣的案件，設定地區、專長與預算帶，之後推播更精準。</p></div>
-    <div class="feature wide"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/></svg></div><h4>點案件就分析，不用另外輸入</h4><p>每張案件卡都有「本案折數」「本案投標分析」「該機關得標排名」：系統自動帶入機關與預算，馬上看這案幾折得標、值不值得投、這機關平常都哪幾家大公司在得標。</p></div>
-  </div>
-
+</main>
+<main class="page" id="page-plans" data-page="plans" aria-label="訂閱與合作頁面">
+<div class="sec-head"><h3>免費 vs 付費</h3><span>先免費看，覺得有用再開通</span></div>
+  <div class="compare"><table>
+<tr><th>功能</th><th>免費試用</th><th>標準版 499</th><th>專業版 1,999</th><th class="pro">企業版 4,999</th></tr>
+<tr><td>每日適合案件</td><td class="lim">精選 2 件</td><td class="yes">全部</td><td class="yes">全部</td><td class="yes">全部・5席</td></tr>
+<tr><td>截止提醒・收藏追蹤</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ 團隊共用</td></tr>
+<tr><td>個案折數・投標分析・機關排名・成本估算</td><td class="lim">試用1案</td><td class="yes">✓</td><td class="yes">完整分析</td><td class="yes">完整＋對手預測</td></tr>
+<tr><td>AI決策報告</td><td class="no">—</td><td class="no">—</td><td class="yes">每月2份</td><td class="yes">每月10份</td></tr>
+<tr><td>廠商配對（找下包／接案）</td><td class="lim">免費登記・看摘要</td><td class="yes">每月1次聯絡</td><td class="yes">每月3次優先</td><td class="yes">每月10次・置頂</td></tr>
+<tr><td>訂閱送電子書《第一次投標就上手》</td><td class="no">—</td><td class="yes">送1本</td><td class="yes">送1本</td><td class="yes">送1本</td></tr>
+</table></div>
   <div class="sec-head" id="plans"><h3>訂閱方案</h3><span>免費／499／1,999／企業版4,999</span></div>
 <section class="promo-banner" aria-label="訂閱優惠集中說明">
   <h4>首波訂閱優惠（集中說明）</h4>
@@ -1213,6 +1230,7 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
     <b>@144hombm</b>，確認方案後私下提供付款資訊（不公開銀行帳號）。正式上架後走 App 平台內購。
   </div>
 
+</main>
   <p class="foot">
     案件為政府電子採購網公開公告即時串接（OpenFun 鏡像），適合度為系統依專長／地區／預算帶評分。<br>
     投標前請回政府電子採購網原始公告確認資格與更正公告。<br>
@@ -1220,12 +1238,11 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
     投標雷達・<a href="privacy.html">隱私政策</a>・<a href="terms.html">服務條款</a>・<a href="#radar">決標雷達 Radar</a>・官方 LINE @144hombm・<a href="#cooperate">公司合作洽談</a>・<a href="https://jack224-1021.github.io/hengdian-culture/?utm_source=bid-radar&utm_medium=referral&utm_campaign=professional-books" target="_blank" rel="noopener">恒典文化購書</a><br>
     © 2026 恒典管理顧問有限公司 版權所有
   </p>
-</main>
 
 <div class="quick-sheet" id="quick-sheet" role="dialog" aria-label="快速功能分類" onclick="if(event.target===this)toggleQuick(false)">
   <div class="quick-panel">
     <div class="quick-head"><h3>快速功能</h3><button class="quick-close" onclick="toggleQuick(false)" aria-label="關閉">✕</button></div>
-    <p>不用一長串往下滑，點分類直接跳到功能。</p>
+    <p>點選後直接切換到該分類頁面，不會在同一頁往下滑。</p>
     <div class="quick-grid">
       <div class="quick-cat">找案件</div>
       <button onclick="quickGo('cases')"><b>今日案件・最適合排名</b><span>依配對分排序，第1名先看</span></button>
@@ -1248,20 +1265,20 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
   </div>
 </div>
 
-<nav aria-label="主選單">
-  <button class="on" onclick="go(this,'top')">
+<nav class="bottom-nav" aria-label="主選單">
+  <button class="on" data-bottom-view="cases" onclick="go(this,'top')">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
     今日案件<span class="dot">3</span></button>
-  <button class="quick" onclick="go(this,'analysis')">
+  <button class="quick" data-bottom-view="analysis" onclick="go(this,'analysis')">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
     分析・成本</button>
-  <button onclick="go(this,'matching')">
+  <button data-bottom-view="matching" onclick="go(this,'matching')">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.2 3.4-4.8 6.5-4.8s5.5 1.6 6.5 4.8M16 5.5a3.5 3.5 0 0 1 0 6.4M18.5 15.5c1.7.7 2.7 2.1 3.2 4.5"/></svg>
     配對區</button>
-  <button onclick="go(this,'plans')">
+  <button data-bottom-view="plans" onclick="go(this,'plans')">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7z"/></svg>
     訂閱方案</button>
-  <button onclick="go(this,'fav')">
+  <button data-bottom-view="fav" onclick="go(this,'fav')">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
     收藏</button>
 </nav>
@@ -1464,7 +1481,7 @@ function subscribe(plan){
   toast('已選擇'+plan+'，付費開通送電子書1本，請填申請表');
 }
 function go(btn,where){
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("on"));
+  document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("on"));
   if(btn)btn.classList.add("on");
   if(where==="top")showView("cases");
   if(where==="analysis")showView("analysis");
@@ -1477,29 +1494,58 @@ function go(btn,where){
 }
 const VIEW_META={cases:["今日案件","先填配對條件，再看最適合排名；關鍵字只精準比對標案名稱與機關。"],analysis:["分析・成本","折數、投標分析、機關排名與一鍵成本估算集中在這一頁。"],matching:["廠商配對區","獨立頁面：發需求、找下包、接案與共同投標，不與案件混在一起。"],tools:["工具・書籍","盯機關、關鍵字訂閱、範本、檢查表與恒典文化購書。"],plans:["訂閱・合作","方案比較、免費試用與公司合作洽談。"]};
 const VIEW_OF_ID={match:"cases",cases:"cases",bigdata:"analysis",radar:"analysis",discount:"analysis","bid-analysis":"analysis","cost-estimate":"analysis",matching:"matching",tools:"tools",books:"tools","three-books":"tools",plans:"plans",trial:"plans",cooperate:"plans"};
-function assignViews(){
-  document.querySelectorAll("#match,.toolbar,.chips").forEach(el=>el.dataset.view="cases");
-  let cur="cases";
-  document.querySelectorAll("main > *").forEach(el=>{
-    const id=el.id||"";
-    if(VIEW_OF_ID[id])cur=VIEW_OF_ID[id];
-    else if(el.classList.contains("compare")||(el.classList.contains("sec-head")&&/免費 vs 付費/.test(el.textContent)))cur="plans";
-    else if(el.classList.contains("foot"))cur="plans";
-    el.dataset.view=cur;
-    if(id==="bigdata")cur="analysis";
+let currentView="cases";
+function showView(name,targetId,opts){
+  opts=opts||{};
+  if(!VIEW_META[name])name="cases";
+  currentView=name;
+  document.body.dataset.currentView=name;
+  document.querySelectorAll(".page[data-page]").forEach(el=>{
+    const active=el.dataset.page===name;
+    el.classList.toggle("active",active);
+    el.hidden=!active;
+    el.setAttribute("aria-hidden",active?"false":"true");
+  });
+  document.querySelectorAll("[data-view-btn]").forEach(b=>{
+    const active=b.dataset.viewBtn===name;
+    b.classList.toggle("on",active);
+    if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
+  document.querySelectorAll("[data-bottom-view]").forEach(b=>{
+    b.classList.toggle("on",name==="cases"&&filter==="fav"?b.dataset.bottomView==="fav":b.dataset.bottomView===name);
+  });
+  const vt=document.getElementById("view-title");
+  if(vt)vt.innerHTML='<div class="eyebrow">投標雷達｜分類頁面</div><h2>'+VIEW_META[name][0]+'</h2><p>'+VIEW_META[name][1]+'</p>';
+  document.title=VIEW_META[name][0]+"｜投標雷達";
+  if(!opts.skipHistory){
+    try{history.pushState({view:name,target:targetId||""},"","#/"+name+(targetId&&targetId!==name?"/"+targetId:""))}catch(e){}
+  }
+  // 切頁後回到頁面頂部（分類區塊下方），不做同頁平滑捲動，讓使用者明確知道已換頁。
+  requestAnimationFrame(()=>{
+    const tabs=document.querySelector(".cat-tabs");
+    const top=tabs?Math.max(0,tabs.offsetTop-2):0;
+    if(targetId&&targetId!==name){
+      const target=document.getElementById(targetId);
+      if(target){window.scrollTo({top:Math.max(top,target.getBoundingClientRect().top+window.scrollY-128),behavior:"auto"});return;}
+    }
+    window.scrollTo({top:opts.keepScroll?window.scrollY:top,behavior:"auto"});
   });
 }
-function showView(name,targetId){
-  if(!VIEW_META[name])name="cases";
-  document.querySelectorAll("[data-view]").forEach(el=>el.classList.toggle("view-hidden",el.dataset.view!==name));
-  document.querySelectorAll("[data-view-btn]").forEach(b=>b.classList.toggle("on",b.dataset.viewBtn===name));
-  const vt=document.getElementById("view-title");
-  if(vt)vt.innerHTML="<h3>"+VIEW_META[name][0]+"</h3><p>"+VIEW_META[name][1]+"</p>";
-  try{history.replaceState(null,"","#/"+name)}catch(e){}
-  const target=targetId&&document.getElementById(targetId);
-  if(target)setTimeout(()=>target.scrollIntoView({behavior:"smooth",block:"start"}),60);
-  else window.scrollTo({top:0,behavior:"smooth"});
+function viewFromHash(){
+  const raw=(location.hash||"").replace(/^#\/?/,"");
+  const parts=raw.split("/").filter(Boolean);
+  if(VIEW_META[parts[0]])return {view:parts[0],target:parts[1]||""};
+  if(VIEW_OF_ID[parts[0]])return {view:VIEW_OF_ID[parts[0]],target:parts[0]};
+  return {view:"cases",target:""};
 }
+window.addEventListener("popstate",()=>{const r=viewFromHash();showView(r.view,r.target,{skipHistory:true})});
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a||a.getAttribute("onclick"))return;
+  const id=a.getAttribute("href").slice(1).replace(/^\//,"");
+  if(VIEW_META[id]){e.preventDefault();showView(id);}
+  else if(VIEW_OF_ID[id]){e.preventDefault();showView(VIEW_OF_ID[id],id);}
+});
 function goToId(id){showView(VIEW_OF_ID[id]||"cases",id)}
 function toggleQuick(show){document.getElementById("quick-sheet").classList.toggle("show",!!show)}
 function quickGo(id){toggleQuick(false);goToId(id)}
@@ -2417,7 +2463,7 @@ if(ADMIN){
   const app=document.querySelector(".app"); if(app)app.prepend(bar);
 }
 document.getElementById("cards").innerHTML="<div class=\"empty\" style=\"display:block\">真實招標公告載入中…</div>";
-assignViews();showView((location.hash||"").replace("#/","")||"cases");loadLiveCases();
+{const r=viewFromHash();showView(r.view,r.target,{skipHistory:true});}loadLiveCases();
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
