@@ -573,6 +573,38 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
 .quick-cat{grid-column:1/-1;font-size:12px;font-weight:900;letter-spacing:2px;color:#a07c1f;margin:8px 2px 0}
 @media(min-width:900px){.quick-sheet{align-items:center}.quick-panel{border-radius:24px;max-width:760px}.quick-grid{grid-template-columns:repeat(3,1fr)}}
 [id]{scroll-margin-top:16px}
+/* ── AI 成本估算 ── */
+.case-tools{grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.case-tools{grid-template-columns:repeat(4,1fr)}}
+.ce-steps{display:grid;gap:8px;margin:12px 0}
+.ce-steps span{background:#f7f9fc;border-radius:11px;padding:10px 12px;font-size:13px;line-height:1.6}
+@media(min-width:900px){.ce-steps{grid-template-columns:repeat(3,1fr)}}
+.ce-grid{display:grid;gap:10px;margin:12px 0}
+.ce-grid label{font-size:12.5px;font-weight:800;color:var(--navy)}
+.ce-grid input,.ce-grid select{width:100%;margin-top:5px;padding:11px;border:1px solid var(--line);border-radius:11px;font-size:15px;background:#fff;box-sizing:border-box}
+@media(min-width:900px){.ce-grid{grid-template-columns:repeat(3,1fr)}}
+.ce-drop{border:2px dashed var(--gold);background:#fffdf4;border-radius:16px;padding:18px;text-align:center}
+.ce-drop b{color:var(--navy);font-size:16px}.ce-drop p{margin:6px 0 12px;color:var(--muted);font-size:13px;line-height:1.65}
+.ce-drop input[type=file]{max-width:100%;font-size:14px}
+#ce-paste{width:100%;min-height:92px;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;box-sizing:border-box;font-family:inherit}
+.ce-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.ce-actions .btn{flex:1 1 150px;cursor:pointer}
+.ce-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}
+.ce-kpi{background:#f7f9fc;border-radius:14px;padding:13px;text-align:center}
+.ce-kpi b{display:block;font-size:19px;color:var(--navy);line-height:1.35;word-break:break-all}
+.ce-kpi span{font-size:11.5px;color:var(--muted);line-height:1.5}
+.ce-kpi.good b{color:var(--green)}.ce-kpi.bad b{color:var(--red)}
+@media(min-width:900px){.ce-kpis{grid-template-columns:repeat(4,1fr)}}
+.ce-table{overflow-x:auto;margin-top:12px}
+.ce-table table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+.ce-table th,.ce-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ce-table th{background:#f7f9fc;color:var(--navy);white-space:nowrap}
+.ce-table input{width:104px;padding:7px 8px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;box-sizing:border-box}
+.ce-basis{color:var(--muted);font-size:12px;line-height:1.55}
+.ce-verdict{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#e8eff7;border-radius:16px;padding:16px;margin-top:14px;font-size:14px;line-height:1.8}
+.ce-verdict b{color:var(--gold2)}
+.ce-warn{background:#fff7e6;border:1px solid #f0d48a;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.7;margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -688,7 +720,7 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
 <tr><th>功能</th><th>免費試用</th><th>標準版 499</th><th>專業版 1,999</th><th class="pro">企業版 4,999</th></tr>
 <tr><td>每日適合案件</td><td class="lim">精選 2 件</td><td class="yes">全部</td><td class="yes">全部</td><td class="yes">全部・5席</td></tr>
 <tr><td>截止提醒・收藏追蹤</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ 團隊共用</td></tr>
-<tr><td>個案折數・投標分析・機關得標排名</td><td class="lim">試用1案</td><td class="yes">✓</td><td class="yes">完整分析</td><td class="yes">完整＋對手預測</td></tr>
+<tr><td>個案折數・投標分析・機關排名・成本估算</td><td class="lim">試用1案</td><td class="yes">✓</td><td class="yes">完整分析</td><td class="yes">完整＋對手預測</td></tr>
 <tr><td>AI決策報告</td><td class="no">—</td><td class="no">—</td><td class="yes">每月2份</td><td class="yes">每月10份</td></tr>
 <tr><td>廠商配對（找下包／接案）</td><td class="lim">免費登記・看摘要</td><td class="yes">每月1次聯絡</td><td class="yes">每月3次優先</td><td class="yes">每月10次・置頂</td></tr>
 <tr><td>訂閱送電子書《第一次投標就上手》</td><td class="no">—</td><td class="yes">送1本</td><td class="yes">送1本</td><td class="yes">送1本</td></tr>
@@ -812,6 +844,45 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
   </section>
 
   <div class="direct-note" style="margin-top:12px"><b>想把投標判讀學成自己的能力？</b>恒典文化服務建議書、計畫書與水保專書，可先看精華試讀再決定；《第一次投標就上手》可於下方本頁直接選書。 <a href="https://jack224-1021.github.io/hengdian-culture/?utm_source=bid-radar&utm_medium=referral&utm_campaign=professional-books" target="_blank" rel="noopener"><b>前往恒典文化購書 ›</b></a></div>
+
+  <div class="sec-head" id="cost-estimate"><h3>AI 成本估算・空白標單判讀</h3><span>上傳標單・算總成本・看利潤</span></div>
+  <section class="tool" aria-label="AI成本估算">
+    <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></div>
+      <h4>下載空白標單後，丟進來算成本</h4><span class="plan-tag pro">專業版完整版・試用可體驗</span></div>
+    <p>從政府電子採購網下載招標文件裡的<b>空白標單／詳細價目表</b>後上傳，系統自動判讀工項、數量與單位，依工項類別市場單價區間估算各工項成本與總成本，再跟預算比差多少、粗估利潤與損益兩平折數。檔案只在你的瀏覽器內解析，不上傳伺服器。</p>
+    <div class="ce-steps">
+      <span><b>1. 下載空白標單</b><br>原始公告下載招標文件，找詳細價目表／空白標單（Excel 最佳）。</span>
+      <span><b>2. 上傳或貼上</b><br>支援 Excel、CSV、TSV、TXT，也可從 Excel 複製整表貼上。</span>
+      <span><b>3. 看成本與利潤</b><br>逐工項估價可手動改，馬上重算總成本、預算差與利潤。</span>
+    </div>
+    <div class="ce-grid">
+      <label>案件名稱<input id="ce-title" type="text" placeholder="例：排水改善工程"></label>
+      <label>預算金額（元）<input id="ce-budget" type="number" min="0" step="10000" placeholder="例：9800000"></label>
+      <label>預計投標折數（% 預算）<input id="ce-discount" type="number" min="1" max="100" step="0.5" value="95"></label>
+      <label>施工地區（單價係數）<select id="ce-region"><option value="1.05">北部 ×1.05</option><option value="1" selected>中部 ×1.00</option><option value="0.97">南部 ×0.97</option><option value="1.12">東部／離島 ×1.12</option></select></label>
+      <label>間接費率 %（管理・保險・品管職安）<input id="ce-indirect" type="number" min="0" max="40" step="0.5" value="8"></label>
+      <label>目標利潤率 %（建議投標價）<input id="ce-target" type="number" min="0" max="60" step="1" value="10"></label>
+      <label>營業稅<select id="ce-tax"><option value="0.05" selected>加 5%（含稅報價）</option><option value="0">不加（未稅估算）</option></select></label>
+    </div>
+    <div class="ce-drop">
+      <b>上傳空白標單／詳細價目表</b>
+      <p>Excel（.xlsx／.xls）、CSV、TSV、TXT 都可；若標單已有預算單價，系統會以預算單價×類別成本率估算，更貼近本案。</p>
+      <input id="ce-file" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt">
+    </div>
+    <textarea id="ce-paste" placeholder="或從 Excel 複製工項表貼在這裡（需含工項名稱、單位、數量欄）"></textarea>
+    <div class="ce-actions">
+      <button class="btn gold" onclick="runCostEstimate()">AI 分析估算</button>
+      <button class="btn" onclick="loadCostSample()">載入範例標單試算</button>
+      <button class="btn" onclick="addCostItem()">＋ 新增工項</button>
+    </div>
+    <p class="radar-status" id="ce-status">還沒上傳標單。可先點「載入範例標單試算」看怎麼算，或點任一案件卡的「成本估算」自動帶入預算。</p>
+    <div id="ce-result"></div>
+    <div class="ce-actions" id="ce-export" style="display:none">
+      <button class="btn primary" onclick="downloadCostCsv()">下載估算表 CSV</button>
+      <button class="btn" onclick="copyCostSummary()">複製估算摘要</button>
+    </div>
+    <p class="bd-note" style="color:var(--muted)"><b>估算邊界：</b>單價為工項類別市場區間粗估（Beta），未含特殊工法、夜間施工、運距異常與廠商既有庫存優勢；正式投標前請以協力廠商／材料商實際詢價校正高占比工項。估算不保證得標或獲利。</p>
+  </section>
 
   <div class="sec-head" id="tools"><h3>廠商專屬工具</h3><span>固定盯案，不漏接</span></div>
   <div class="tools">
@@ -1040,7 +1111,7 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
 <div class="plans">
 <article class="plan"><h4>免費試用</h4><p class="sub">先看有沒有用</p><div class="price"><b>NT$0</b><span>/ 7 天</span></div><ul><li>每日精選 2 件</li><li>適合度評分</li><li>決標雷達查詢</li><li>下包配對免費登記・看匿名摘要</li></ul><button class="btn primary" onclick="subscribe('免費試用')">免費試用 7 天</button></article>
 <article class="plan reco"><span class="reco-badge">推薦</span><h4>標準版</h4><p class="sub">每天不漏案</p><div class="price"><b>NT$499</b><span>/ 月</span></div><ul><li>全部適合案件</li><li>截止提醒・收藏追蹤</li><li>關鍵字・機關訂閱不限</li><li>文件範本庫</li><li>廠商配對每月 1 次交換聯絡</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn gold" onclick="subscribe('標準版')">免費試用 7 天</button></article>
-<article class="plan"><h4>專業版</h4><p class="sub">情報＋投標判斷</p><div class="price"><b>NT$1,999</b><span>/ 月</span></div><ul><li>標準版全部功能</li><li>投標判讀・報價建議</li><li>得標次數完整分析</li><li>下包配對每月 3 次交換聯絡・優先排序</li><li>超過次數單次 NT$399 加購</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn primary" onclick="subscribe('專業版')">免費試用 7 天</button></article>
+<article class="plan"><h4>專業版</h4><p class="sub">情報＋投標判斷</p><div class="price"><b>NT$1,999</b><span>/ 月</span></div><ul><li>標準版全部功能</li><li>投標判讀・報價建議</li><li>空白標單 AI 成本估算・利潤粗估</li><li>得標次數完整分析</li><li>下包配對每月 3 次交換聯絡・優先排序</li><li>超過次數單次 NT$399 加購</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn primary" onclick="subscribe('專業版')">免費試用 7 天</button></article>
 <article class="plan enterprise"><span class="reco-badge">VIP</span><h4>企業版</h4><p class="sub">大數據全解鎖・團隊使用</p><div class="price"><b>NT$4,999</b><span>/ 月</span></div><ul><li>專業版全部功能</li><li>對手情報與可能投標對手預測</li><li>得標折數完整版（分布・家數情境・報價錨點）</li><li>機關商機預測・AI 決策報告每月 10 份</li><li>5 席團隊帳號・下包交換每月 10 次</li><li><b>年繳 NT$49,999</b>（約83折）</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn gold" onclick="subscribe('企業版')">免費試用 7 天</button></article>
 </div>
 <a class="btn primary coop-cta" href="#cooperate">公司合作洽談・寫信給我們 ›</a>
@@ -1134,6 +1205,7 @@ nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold))
       <div class="quick-cat">分析判斷</div>
       <button onclick="quickGo('discount')"><b>得標折數分析</b><span>歷史幾折得標・報價錨點</span></button>
       <button onclick="quickGo('bid-analysis')"><b>投標分析</b><span>最低標／最有利標判讀方法</span></button>
+      <button onclick="quickGo('cost-estimate')"><b>AI 成本估算</b><span>上傳空白標單・算總成本與利潤</span></button>
       <button onclick="quickGo('bigdata')"><b>大數據分析</b><span>競爭廠商與報價範圍</span></button>
       <div class="quick-cat">配對與工具</div>
       <button onclick="quickGo('matching')"><b>廠商配對區</b><span>發需求・找下包・接案</span></button>
@@ -1274,6 +1346,7 @@ function cardHTML(c,rank){
         <button data-case-act="analysis" data-case-id="${escH(c.id)}">投標分析</button>
         <button data-case-act="discount" data-case-id="${escH(c.id)}">本案折數</button>
         <button data-case-act="ranking" data-case-id="${escH(c.id)}">機關得標排名</button>
+        <button data-case-act="cost" data-case-id="${escH(c.id)}">成本估算</button>
       </div>
       <div class="case-panel" id="panel-${escH(c.id)}"></div>
       <div class="card-actions">
@@ -1966,6 +2039,7 @@ document.getElementById("cards").addEventListener("click",e=>{
   const mode=btn.dataset.caseAct;
   if(panel.classList.contains("show")&&panel.dataset.mode===mode){panel.classList.remove("show");return;}
   panel.classList.add("show"); panel.dataset.mode=mode;
+  if(mode==="cost"){goCost(c);return}
   if(mode==="discount")caseDiscount(c,panel);
   else if(mode==="analysis")caseAnalysis(c,panel);
   else caseRanking(c,panel);
@@ -1985,6 +2059,240 @@ async function submitDemand(){
     preview.innerHTML="<b>需求已送出，平台審查後上配對池（匿名摘要）。</b><br>"+escH(title)+"・"+escH(region)+"・"+escH(budget)+"<br><span>訂閱會員交換聯絡，不抽案件費；聯絡方式不公開。</span>";
   }catch(e){preview.innerHTML="<b>送出失敗，請私訊官方 LINE @144hombm 發需求。</b>";}
 }
+/* ── AI 成本估算：空白標單判讀＋工項市場單價區間＋利潤粗估（前端 Beta） ── */
+/*COST-ENGINE-START*/
+const COST_RULES=[
+ {k:/鋼筋|鋼材|型鋼|鋼構/,cat:"鋼筋鋼構",ratio:.86,prices:{"T":[27000,35000],"KG":[27,35],"M2":[2600,4200]}},
+ {k:/預拌混凝土|混凝土|澆置|PC|RC/,cat:"混凝土",ratio:.85,prices:{"M3":[3400,4600],"M2":[900,1500]}},
+ {k:/模板|模版/,cat:"模板",ratio:.82,prices:{"M2":[700,1050]}},
+ {k:/開挖|挖方|土方|整地|浚挖/,cat:"土方開挖",ratio:.80,prices:{"M3":[250,420],"M2":[180,350]}},
+ {k:/回填|夯實|壓實/,cat:"回填夯實",ratio:.80,prices:{"M3":[300,520],"M2":[200,380]}},
+ {k:/排水溝|側溝|U型溝|明溝|暗溝|溝蓋/,cat:"排水溝",ratio:.84,prices:{"M":[5200,9500],"座":[18000,45000]}},
+ {k:/管線|PVC|HDPE|涵管|排水管|給水管|污水管/,cat:"管線工程",ratio:.83,prices:{"M":[900,2400]}},
+ {k:/瀝青|柏油|AC鋪面|鋪面|道路鋪設/,cat:"瀝青鋪面",ratio:.84,prices:{"M2":[600,950],"T":[4500,6500],"M3":[5200,7600]}},
+ {k:/級配|碎石|粒料/,cat:"級配粒料",ratio:.82,prices:{"M3":[900,1400],"M2":[250,450],"T":[650,1000]}},
+ {k:/圍籬|圍牆|施工圍/,cat:"施工圍籬",ratio:.80,prices:{"M":[1200,2200],"M2":[600,1000]}},
+ {k:/鷹架|施工架/,cat:"鷹架",ratio:.78,prices:{"M2":[350,650]}},
+ {k:/防水|止漏/,cat:"防水工程",ratio:.80,prices:{"M2":[650,1200]}},
+ {k:/油漆|塗裝|粉刷/,cat:"油漆塗裝",ratio:.76,prices:{"M2":[180,380]}},
+ {k:/磁磚|地磚|壁磚|石材|抿石/,cat:"磁磚石材",ratio:.82,prices:{"M2":[1400,2600]}},
+ {k:/拆除|打除|敲除/,cat:"拆除工程",ratio:.78,prices:{"M2":[500,1100],"M3":[800,1500],"式":[30000,150000]}},
+ {k:/植栽|植生|綠化|喬木|灌木|草皮/,cat:"植栽綠化",ratio:.80,prices:{"株":[800,3500],"M2":[600,1500]}},
+ {k:/測量|放樣|鑽探|試驗|檢測|調查/,cat:"測量檢測",ratio:.78,prices:{"式":[30000,120000],"次":[8000,30000],"M2":[25,70]}},
+ {k:/設計|監造|規劃|顧問|PCM|專案管理/,cat:"設計監造顧問",ratio:.80,prices:{"式":[80000,600000],"月":[60000,150000]}},
+ {k:/電纜|電線|配電|電氣|照明|燈具|路燈/,cat:"機電照明",ratio:.82,prices:{"M":[180,650],"盞":[4500,15000],"組":[4500,15000],"式":[50000,300000]}},
+ {k:/空調|冷氣|通風|消防|給排水設備/,cat:"空調消防設備",ratio:.84,prices:{"台":[45000,120000],"組":[45000,120000],"式":[80000,400000]}},
+ {k:/人力|人工|技工|工資|作業員/,cat:"人力",ratio:.85,prices:{"工":[2800,4200],"人日":[2800,4200],"月":[45000,75000]}},
+ {k:/機具|怪手|挖土機|吊車|運輸|清運|廢棄物/,cat:"機具清運",ratio:.82,prices:{"天":[8000,18000],"台":[8000,18000],"車":[4500,9000],"M3":[450,850],"T":[900,1600]}},
+ {k:/清潔|保全|維護管理|物業/,cat:"清潔保全維護",ratio:.82,prices:{"月":[45000,90000],"M2":[60,150],"式":[30000,150000]}},
+ {k:/資訊|軟體|系統|網站|平台|資安/,cat:"資訊系統",ratio:.78,prices:{"式":[80000,600000],"月":[20000,80000]}},
+ {k:/保險|品管|職安|安全衛生|管理費|利潤|稅捐|營業稅/,cat:"間接費用項",ratio:.92,prices:{}},
+ {k:/假設工程|臨時|交通維持|交維/,cat:"假設交維",ratio:.80,prices:{"式":[40000,250000],"M":[800,1800],"月":[30000,90000]}}
+];
+function ceNum(x){if(x==null)return 0;const n=parseFloat(String(x).replace(/,/g,"").replace(/[^\d.\-]/g,""));return isFinite(n)?n:0}
+function ceUnit(u){return String(u||"式").trim().toUpperCase().replace(/㎡|M²/g,"M2").replace(/㎥|M³/g,"M3").replace(/公尺/g,"M").replace(/平方公尺/g,"M2").replace(/立方公尺/g,"M3").replace(/噸/g,"T")}
+function ceRule(name){return COST_RULES.find(r=>r.k.test(name))||null}
+function ceEstimateItem(it,regionFactor){
+  const rule=ceRule(it.name),unit=ceUnit(it.unit),f=regionFactor||1;
+  it.unit=unit;it.cat=rule?rule.cat:"未分類";
+  if(it.budgetPrice>0){
+    const ratio=rule?rule.ratio:.84;
+    it.est=Math.round(it.budgetPrice*ratio);it.estLow=Math.round(it.budgetPrice*Math.max(.6,ratio-.07));it.estHigh=Math.round(it.budgetPrice*Math.min(.97,ratio+.06));
+    it.basis="標單預算單價 × "+it.cat+"成本率 "+Math.round(ratio*100)+"%";it.conf="高";
+  }else if(rule&&rule.prices[unit]){
+    const p=rule.prices[unit];
+    it.estLow=Math.round(p[0]*f);it.estHigh=Math.round(p[1]*f);it.est=Math.round((p[0]+p[1])/2*f);
+    it.basis=it.cat+"市場單價區間 "+p[0].toLocaleString()+"–"+p[1].toLocaleString()+"／"+unit+(f!==1?" ×地區係數 "+f:"");it.conf="中";
+  }else if(rule&&Object.keys(rule.prices).length){
+    const first=Object.entries(rule.prices)[0];
+    it.estLow=Math.round(first[1][0]*f);it.estHigh=Math.round(first[1][1]*f);it.est=Math.round((first[1][0]+first[1][1])/2*f);
+    it.basis=it.cat+"以 "+first[0]+" 單價區間推估（單位不同，請校正）";it.conf="低";
+  }else{
+    it.est=0;it.estLow=0;it.estHigh=0;it.basis="無對應市場單價，請人工詢價後填入估算單價";it.conf="待詢價";
+  }
+  return it;
+}
+function ceSplitRows(text){
+  const rows=[];let row=[],cell="",q=false;
+  const delim=text.includes("\t")?"\t":(text.split("\n")[0].includes(";")&&!text.split("\n")[0].includes(",")?";":",");
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=ch}
+    else if(ch==='"')q=true;
+    else if(ch===delim){row.push(cell.trim());cell=""}
+    else if(ch==="\n"){row.push(cell.trim());rows.push(row);row=[];cell=""}
+    else if(ch!=="\r")cell+=ch;
+  }
+  if(cell||row.length){row.push(cell.trim());rows.push(row)}
+  return rows.filter(r=>r.some(c=>c!==""));
+}
+function ceParseItems(text){
+  const rows=ceSplitRows(String(text||""));
+  let hi=-1,map={};
+  for(let i=0;i<Math.min(rows.length,20);i++){
+    const r=rows[i].join("|");
+    if(/(項目|工項|名稱|品名)/.test(r)&&/(數量|數 量)/.test(r)){hi=i;
+      rows[i].forEach((c,j)=>{const s=c.replace(/\s/g,"");
+        if(/(項目|工項|名稱|品名)/.test(s)&&map.name==null)map.name=j;
+        else if(/單位/.test(s))map.unit=j;
+        else if(/數量/.test(s))map.qty=j;
+        else if(/(單價)/.test(s))map.price=j;
+        else if(/(複價|金額|總價)/.test(s))map.amount=j;
+      });break}
+  }
+  const items=[];
+  const start=hi>=0?hi+1:0;
+  for(let i=start;i<rows.length;i++){
+    const r=rows[i];let name="",unit="式",qty=0,price=0;
+    if(hi>=0){name=r[map.name]||"";unit=r[map.unit]||"式";qty=ceNum(r[map.qty]);price=map.price!=null?ceNum(r[map.price]):0;
+      if(!price&&map.amount!=null&&qty>0)price=ceNum(r[map.amount])/qty;
+    }else{
+      const nameIdx=r.findIndex(c=>/[一-龥A-Za-z]{2,}/.test(c)&&ceNum(c)===0);
+      if(nameIdx<0)continue;name=r[nameIdx];
+      const unitIdx=r.findIndex(c=>/^(M|M2|M3|㎡|㎥|式|座|組|台|株|工|月|天|次|T|KG|車|盞|人日|公尺|平方公尺|立方公尺)$/i.test(c.trim()));
+      if(unitIdx>=0)unit=r[unitIdx];
+      const nums=r.map((c,j)=>({j,v:ceNum(c)})).filter(x=>x.v>0&&x.j!==nameIdx);
+      if(nums.length)qty=nums[0].v; if(nums.length>1)price=nums[1].v;
+    }
+    name=String(name).trim();
+    if(!name||name.length<2||qty<=0)continue;
+    if(/^(合計|總計|小計|總價|預算總額|項目|工項)/.test(name))continue;
+    items.push({name,unit:ceUnit(unit),qty,budgetPrice:Math.round(price)});
+    if(items.length>=300)break;
+  }
+  return items;
+}
+function ceTotals(items,opt){
+  const direct=items.reduce((s,x)=>s+x.qty*(x.est||0),0);
+  const directLow=items.reduce((s,x)=>s+x.qty*(x.estLow||x.est||0),0);
+  const directHigh=items.reduce((s,x)=>s+x.qty*(x.estHigh||x.est||0),0);
+  const wrap=d=>{const ind=d*(opt.indirect||0);const sub=d+ind;return{direct:d,indirect:ind,tax:sub*(opt.tax||0),total:sub*(1+(opt.tax||0))}};
+  const mid=wrap(direct),low=wrap(directLow),high=wrap(directHigh);
+  const budget=opt.budget||0,bid=budget*(opt.discount||.95);
+  return{...mid,lowTotal:low.total,highTotal:high.total,budget,bid,
+    budgetDiff:budget-mid.total,budgetDiffPct:budget?(budget-mid.total)/budget*100:0,
+    profit:bid-mid.total,margin:bid?(bid-mid.total)/bid*100:0,
+    breakEvenDiscount:budget?mid.total/budget*100:0,
+    suggestedBid:opt.target<1?mid.total/(1-opt.target):mid.total,
+    suggestedLow:opt.target<1?low.total/(1-opt.target):low.total,
+    suggestedHigh:opt.target<1?high.total/(1-opt.target):high.total,
+    unknown:items.filter(x=>!x.est).length};
+}
+/*COST-ENGINE-END*/
+let CE_ITEMS=[],CE_LAST=null;
+const ceFmt=n=>"NT$"+Math.round(n||0).toLocaleString("zh-TW");
+function ceOpt(){return{budget:ceNum(document.getElementById("ce-budget").value),
+  discount:(ceNum(document.getElementById("ce-discount").value)||95)/100,
+  indirect:(ceNum(document.getElementById("ce-indirect").value)||0)/100,
+  target:(ceNum(document.getElementById("ce-target").value)||0)/100,
+  tax:parseFloat(document.getElementById("ce-tax").value)||0,
+  region:parseFloat(document.getElementById("ce-region").value)||1}}
+function ceRender(){
+  const box=document.getElementById("ce-result"),st=document.getElementById("ce-status");
+  if(!CE_ITEMS.length){box.innerHTML="";return}
+  const opt=ceOpt(),t=ceTotals(CE_ITEMS,opt);CE_LAST=t;
+  const sorted=[...CE_ITEMS].map(x=>({...x,sub:x.qty*(x.est||0)})).sort((a,b)=>b.sub-a.sub);
+  const top=sorted.slice(0,5).filter(x=>x.sub>0);
+  const verdict=t.margin>=10?"利潤空間健康，值得投：先校正高占比工項詢價，再定投標折數。":
+    t.margin>=5?"可投但要控成本：利潤偏薄，高占比工項務必先詢價鎖價。":
+    t.margin>=0?"利潤很薄：除非有庫存／協力優勢或想養機關關係，否則謹慎。":
+    "照目前估算會虧：建議不投，或先找到降成本方法（協力、自有機具、材料直購）再重算。";
+  const rows=CE_ITEMS.map((x,i)=>{const sub=x.qty*(x.est||0),share=t.direct?sub/t.direct*100:0;
+    return "<tr><td><b>"+escH(x.name)+"</b><div class='ce-basis'>"+escH(x.cat)+"・信心 "+escH(x.conf)+"<br>"+escH(x.basis)+"</div></td>"+
+    "<td>"+escH(x.unit)+"</td><td>"+x.qty.toLocaleString()+"</td>"+
+    "<td>"+(x.budgetPrice?ceFmt(x.budgetPrice):"—")+"</td>"+
+    "<td><input type='number' min='0' value='"+Math.round(x.est||0)+"' onchange='ceEditPrice("+i+",this.value)' aria-label='估算單價'><div class='ce-basis'>區間 "+ceFmt(x.estLow)+"–"+ceFmt(x.estHigh)+"</div></td>"+
+    "<td><b>"+ceFmt(sub)+"</b><div class='ce-basis'>占直接成本 "+share.toFixed(1)+"%</div></td></tr>"}).join("");
+  box.innerHTML=
+    "<div class='ce-kpis'>"+
+    "<div class='ce-kpi'><b>"+ceFmt(t.total)+"</b><span>估算總成本（含間接費"+Math.round(opt.indirect*100)+"%"+(opt.tax?"・稅5%":"")+"）<br>區間 "+ceFmt(t.lowTotal)+"–"+ceFmt(t.highTotal)+"</span></div>"+
+    "<div class='ce-kpi "+(t.budgetDiff>=0?"good":"bad")+"'><b>"+(t.budget?ceFmt(t.budgetDiff):"未填預算")+"</b><span>與預算差額（預算－總成本）"+(t.budget?"<br>"+t.budgetDiffPct.toFixed(1)+"% 預算空間":"")+"</span></div>"+
+    "<div class='ce-kpi "+(t.profit>=0?"good":"bad")+"'><b>"+(t.budget?ceFmt(t.profit):"—")+"</b><span>粗估利潤（投標價 "+ceFmt(t.bid)+"）<br>利潤率 "+t.margin.toFixed(1)+"%</span></div>"+
+    "<div class='ce-kpi'><b>"+(t.budget?t.breakEvenDiscount.toFixed(1)+"%":"—")+"</b><span>損益兩平折數（低於此折虧）<br>建議投標價 "+ceFmt(t.suggestedBid)+"</span></div></div>"+
+    "<div class='ce-verdict'><b>AI 判讀：</b>"+verdict+"<br>直接成本 "+ceFmt(t.direct)+"＋間接費 "+ceFmt(t.indirect)+(opt.tax?"＋營業稅 "+ceFmt(t.tax):"")+"＝總成本 "+ceFmt(t.total)+"。"+
+    (t.budget?"預算 "+ceFmt(t.budget)+"，總成本約占預算 "+(t.total/t.budget*100).toFixed(1)+"%，差額 "+ceFmt(t.budgetDiff)+"。":"")+
+    "<br><b>最適合成本落點：</b>中性估算 "+ceFmt(t.total)+"；想達目標利潤率 "+Math.round(opt.target*100)+"%，投標價建議落在 "+ceFmt(t.suggestedLow)+"–"+ceFmt(t.suggestedHigh)+"（中性 "+ceFmt(t.suggestedBid)+"）。"+(t.budget&&t.suggestedBid>t.budget?"<b>注意：建議價已高於預算</b>，在預算內達不到目標利潤，需降成本或降低利潤目標。":"")+
+    (top.length?"<br><b>先盯這幾項（占成本最高）：</b>"+top.map(x=>escH(x.name)+" "+ceFmt(x.sub)).join("、")+"。":"")+"</div>"+
+    (t.unknown?"<div class='ce-warn'><b>有 "+t.unknown+" 個工項無市場單價、暫以 0 計</b>，總成本會低估。請在下方表格人工填入詢價單價後再看利潤。</div>":"")+
+    "<div class='ce-table'><table><thead><tr><th>工項／AI 判讀依據</th><th>單位</th><th>數量</th><th>標單預算單價</th><th>估算單價（可改）</th><th>工項成本</th></tr></thead><tbody>"+rows+"</tbody></table></div>";
+  document.getElementById("ce-export").style.display="flex";
+  st.innerHTML="已判讀 <b>"+CE_ITEMS.length+" 個工項</b>。改任一估算單價、預算或折數後，點「AI 分析估算」或改單價即重算。";
+}
+function ceEditPrice(i,v){const x=CE_ITEMS[i];if(!x)return;x.est=ceNum(v);x.estLow=Math.min(x.estLow||x.est,x.est);x.estHigh=Math.max(x.estHigh||x.est,x.est);x.basis="人工校正單價";x.conf="人工";ceRender()}
+function ceApply(items,source){
+  const st=document.getElementById("ce-status");
+  if(!items.length){st.innerHTML="<b>判讀不到工項。</b>請確認標單含工項名稱、單位、數量欄，或改用 Excel 複製整表貼上。";return}
+  CE_ITEMS=items.map(x=>ceEstimateItem(x,ceOpt().region));
+  st.innerHTML="已從"+escH(source)+"判讀 <b>"+CE_ITEMS.length+" 個工項</b>，AI 估算中…";
+  ceRender();
+  document.getElementById("ce-result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function ceReadFile(file){
+  const st=document.getElementById("ce-status");st.textContent="讀取標單中："+file.name;
+  try{
+    if(/\.(xlsx|xls)$/i.test(file.name)){
+      if(!window.XLSX)await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+      const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});
+      let best=null,bestScore=-1;
+      for(const sn of wb.SheetNames){const csv=XLSX.utils.sheet_to_csv(wb.Sheets[sn]);
+        const score=(csv.match(/項目|工項/g)||[]).length*3+(csv.match(/數量/g)||[]).length*3+ceParseItems(csv).length;
+        if(score>bestScore){bestScore=score;best=csv}}
+      ceApply(ceParseItems(best||""),"Excel 標單「"+file.name+"」");
+    }else{
+      const buf=await file.arrayBuffer();let text=new TextDecoder("utf-8").decode(buf);
+      if((text.match(/�/g)||[]).length>5){try{text=new TextDecoder("big5").decode(buf)}catch(e){}}
+      ceApply(ceParseItems(text),"標單檔「"+file.name+"」");
+    }
+  }catch(e){st.innerHTML="<b>讀取失敗：</b>"+escH(e.message||e)+"。Excel 若讀不到，請另存 CSV 再上傳，或複製整表貼上。"}
+}
+function runCostEstimate(){
+  const paste=document.getElementById("ce-paste").value.trim();
+  if(paste){ceApply(ceParseItems(paste),"貼上內容");return}
+  if(CE_ITEMS.length){const f=ceOpt().region;CE_ITEMS.forEach(x=>{if(x.conf!=="人工")ceEstimateItem(x,f)});ceRender();return}
+  document.getElementById("ce-status").innerHTML="<b>先上傳空白標單或貼上工項表</b>，或點「載入範例標單試算」。";
+}
+function loadCostSample(){
+  document.getElementById("ce-title").value="範例：排水改善工程";
+  document.getElementById("ce-budget").value=9800000;
+  document.getElementById("ce-paste").value="";
+  ceApply([
+    {name:"施工圍籬",unit:"M",qty:180,budgetPrice:0},{name:"土方開挖",unit:"M3",qty:850,budgetPrice:0},
+    {name:"回填夯實",unit:"M3",qty:620,budgetPrice:0},{name:"預拌混凝土澆置",unit:"M3",qty:210,budgetPrice:0},
+    {name:"鋼筋加工組立",unit:"T",qty:18,budgetPrice:0},{name:"模板組立",unit:"M2",qty:980,budgetPrice:0},
+    {name:"排水溝新設",unit:"M",qty:320,budgetPrice:0},{name:"PVC管線埋設",unit:"M",qty:450,budgetPrice:0},
+    {name:"瀝青鋪面復舊",unit:"M2",qty:1200,budgetPrice:0},{name:"測量放樣",unit:"式",qty:1,budgetPrice:0}
+  ],"範例標單");
+}
+function addCostItem(){
+  const name=prompt("工項名稱（例：混凝土澆置）");if(!name)return;
+  const unit=prompt("單位（例：M3、M2、M、式）","式")||"式";
+  const qty=ceNum(prompt("數量","1"))||1;
+  CE_ITEMS.push(ceEstimateItem({name,unit,qty,budgetPrice:0},ceOpt().region));ceRender();
+}
+function ceSummaryText(){
+  if(!CE_LAST)return"";const t=CE_LAST,title=document.getElementById("ce-title").value||"未命名案件";
+  return "【投標雷達 AI 成本估算】"+title+"\n工項 "+CE_ITEMS.length+" 項｜直接成本 "+ceFmt(t.direct)+"｜間接費 "+ceFmt(t.indirect)+"｜稅 "+ceFmt(t.tax)+"\n估算總成本 "+ceFmt(t.total)+"（區間 "+ceFmt(t.lowTotal)+"–"+ceFmt(t.highTotal)+"）\n預算 "+ceFmt(t.budget)+"｜與預算差額 "+ceFmt(t.budgetDiff)+"（"+t.budgetDiffPct.toFixed(1)+"%）\n預計投標價 "+ceFmt(t.bid)+"｜粗估利潤 "+ceFmt(t.profit)+"（利潤率 "+t.margin.toFixed(1)+"%）\n損益兩平折數 "+t.breakEvenDiscount.toFixed(1)+"%｜建議投標價 "+ceFmt(t.suggestedBid)+"\n※ 市場單價區間粗估，正式投標前請以實際詢價校正。";
+}
+function copyCostSummary(){const s=ceSummaryText();if(!s)return;
+  if(navigator.clipboard)navigator.clipboard.writeText(s).then(()=>toast("估算摘要已複製"));else toast("請手動複製摘要")}
+function downloadCostCsv(){
+  if(!CE_ITEMS.length)return;
+  const lines=[["工項","類別","單位","數量","標單預算單價","估算單價","估算區間低","估算區間高","工項成本","判讀依據","信心"]];
+  CE_ITEMS.forEach(x=>lines.push([x.name,x.cat,x.unit,x.qty,x.budgetPrice||"",Math.round(x.est||0),Math.round(x.estLow||0),Math.round(x.estHigh||0),Math.round(x.qty*(x.est||0)),x.basis,x.conf]));
+  if(CE_LAST)lines.push([],["估算總成本",Math.round(CE_LAST.total)],["預算",Math.round(CE_LAST.budget)],["與預算差額",Math.round(CE_LAST.budgetDiff)],["預計投標價",Math.round(CE_LAST.bid)],["粗估利潤",Math.round(CE_LAST.profit)],["損益兩平折數%",CE_LAST.breakEvenDiscount.toFixed(1)]);
+  const csv="\ufeff"+lines.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="投標雷達-成本估算表.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function goCost(c){
+  if(c){document.getElementById("ce-title").value=c.title||"";
+    if(c.amount)document.getElementById("ce-budget").value=c.amount;
+    document.getElementById("ce-status").innerHTML="已帶入本案「<b>"+escH(c.title)+"</b>」預算 "+escH(c.budget)+"。下一步：從原始公告下載空白標單／詳細價目表，上傳到這裡即可算各工項成本與利潤。";}
+  document.getElementById("cost-estimate").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("ce-file").addEventListener("change",e=>{const f=e.target.files[0];if(f)ceReadFile(f)});
+["ce-budget","ce-discount","ce-indirect","ce-target","ce-tax"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{if(CE_ITEMS.length)ceRender()}));
+
+
 /* ── 主席測試模式 UI ── */
 if(ADMIN){
   const badge=document.getElementById("plan-badge");
