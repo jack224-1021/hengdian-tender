@@ -1395,9 +1395,9 @@ document.getElementById("match-list").innerHTML=MATCH_NEEDS.map(m=>`
  <article class="match-need"><h5>${m[0]}</h5>
   <div class="match-tags"><span class="gold">匿名摘要</span><span>${m[1]}</span><span>${m[2]}</span><span>${m[3]}</span></div>
   <p>${m[4]}</p>
-  <button class="btn" style="width:100%;margin-top:11px" onclick="applyMatch('${m[0]}')">我有興趣（訂閱交換聯絡）</button>
+  <button class="btn" style="width:100%;margin-top:11px" onclick="interestMatch('${m[0]}')">我有興趣（訂閱交換聯絡）</button>
  </article>`).join("");
-function applyMatch(name){
+function interestMatch(name){
   const it=document.getElementById("vendor-interest");if(it)it.value=name;
   toast(`已選「${name}」，免費登記進池；訂閱後交換聯絡`);
   document.getElementById("matching").scrollIntoView({behavior:"smooth"});
