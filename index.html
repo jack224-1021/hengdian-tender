@@ -649,7 +649,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
     <p>每天公告好幾百件，先填你要的類型、金額與地區，系統只配對適合你的，不用自己翻採購網。<b>分數是「這案跟你的條件有多合」</b>，不是案件好壞。</p>
   </div>
   <div class="stats">
-    <div class="stat"><b id="stat-pool">…<small> 件</small></b><span>今日真實招標公告</span></div>
+    <div class="stat"><b id="stat-pool">…<small> 件</small></b><span>今日招標公告</span></div>
     <div class="stat"><b id="stat-score">…<small> 分</small></b><span>最高配對適合度</span></div>
     <div class="stat"><b id="stat-urgent">…<small> 件</small></b><span>3 天內截止（已查詳情）</span></div>
   </div>
@@ -740,8 +740,8 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
   <button class="chip" data-f="fav">我的收藏</button>
 </div>
 
-  <div id="live-status" style="margin:14px 16px 0;padding:12px 14px;border-radius:14px;background:#eaf4ec;border:1px solid #9fd3ae;color:#14532d;font-size:13px;line-height:1.6"><b>真實資料串接中…</b>正在讀取政府電子採購網今日招標公告（OpenFun 公開鏡像），請稍候。</div>
-<div class="sec-head" id="cases"><h3>今日真實招標案件</h3><span id="cases-source">最適合排名・第1名先看</span><a href="#plans">開通完整版 ›</a></div>
+  <div id="live-status" style="margin:14px 16px 0;padding:12px 14px;border-radius:14px;background:#eaf4ec;border:1px solid #9fd3ae;color:#14532d;font-size:13px;line-height:1.6"><b>資料載入中…</b>正在讀取政府電子採購網今日招標公告，請稍候。</div>
+<div class="sec-head" id="cases"><h3>今日招標案件</h3><span id="cases-source">最適合排名・第1名先看</span><a href="#plans">開通完整版 ›</a></div>
   <div class="search-summary" id="search-summary"></div>
   <div id="cards"></div>
   <div class="empty" id="empty">找不到符合的案件<br>換個關鍵字或分類試試</div>
@@ -750,56 +750,15 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 
 </main>
 <main class="page" id="page-analysis" data-page="analysis" aria-label="分析與成本頁面">
-  <div class="sec-head" id="bigdata"><h3>大數據分析</h3><span>判讀範例・真實數據在下方雷達與折數</span></div>
-  <section class="bd" aria-label="專業版大數據分析示範">
+  <div class="sec-head" id="bigdata"><h3>大數據分析</h3><span>依下方決標資料即時查詢</span></div>
+  <section class="bd" aria-label="大數據分析">
     <div class="bd-head"><h4>競爭與報價大數據</h4><span class="bd-pro">專業版</span></div>
-    <p class="bd-sub">彙整政府電子採購網近 3 年同類案件決標公告，依類別、地區與預算帶比對，
-      算出誰最常得標、對手有多強、報價大概落在哪個範圍，投標前先有底。</p>
-    <p class="bd-case">示範案件：<b>古坑鄉水利排水改善設計監造</b><br>
-      同類樣本 128 件（水利・設計監造・預算 100 萬內・近 3 年）・資料為示範</p>
-
-    <div class="bd-block">
-      <h5>過往得標次數最多的廠商<span>近 3 年同類案件</span></h5>
-      <div class="rank">
-        <div class="rank-row"><span class="rank-no">1</span>
-          <div class="rank-main"><b>示範廠商 A（水利顧問）</b><span>雲嘉南在地・平均決標比 88%</span></div>
-          <div class="rank-num"><b>23 次</b><span>得標率 41%</span></div></div>
-        <div class="rank-row"><span class="rank-no">2</span>
-          <div class="rank-main"><b>示範廠商 B（工程顧問）</b><span>全台投標・平均決標比 84%</span></div>
-          <div class="rank-num"><b>17 次</b><span>得標率 29%</span></div></div>
-        <div class="rank-row"><span class="rank-no">3</span>
-          <div class="rank-main"><b>示範廠商 C（設計監造）</b><span>中部為主・平均決標比 91%</span></div>
-          <div class="rank-num"><b>12 次</b><span>得標率 35%</span></div></div>
-      </div>
+    <p class="bd-sub">所有分析都來自政府電子採購網公開決標公告：點任一案件卡的「機關得標排名」看該機關得標次數排行，點「本案折數」看歷史決標折數，或用下方決標雷達輸入關鍵字／廠商即時查詢。沒有查詢就不顯示數字，不放預先寫好的案例。</p>
+    <div class="quote-actions">
+      <a class="btn gold" style="text-align:center;text-decoration:none;box-sizing:border-box" href="#radar">用決標雷達查詢</a>
+      <a class="btn primary" style="text-align:center;text-decoration:none;box-sizing:border-box" href="#discount">看得標折數分析</a>
     </div>
-
-    <div class="bd-block">
-      <h5>競爭實力評估<span>對手強度 0–100</span></h5>
-      <div class="strength">
-        <div class="srow"><span>價格競爭力</span><div class="bar"><i style="width:82%"></i></div><b>82</b></div>
-        <div class="srow"><span>同類實績</span><div class="bar"><i style="width:76%"></i></div><b>76</b></div>
-        <div class="srow"><span>在地優勢</span><div class="bar"><i style="width:64%"></i></div><b>64</b></div>
-        <div class="srow"><span>文件品質</span><div class="bar"><i style="width:71%"></i></div><b>71</b></div>
-        <div class="srow"><span>投標積極度</span><div class="bar"><i style="width:88%"></i></div><b>88</b></div>
-      </div>
-      <p class="verdict">判讀：<b>競爭強度中高</b>。前兩名廠商投標積極、價格壓得低；
-        你的切入點是水利專長與在地服務，建議用服務建議書品質拉開差距，不要只拚最低價。</p>
-    </div>
-
-    <div class="bd-block">
-      <h5>報價範圍建議<span>依歷史決標比推估</span></h5>
-      <div class="price-range">
-        <div class="pr"><span>積極價</span><b>NT$21–22 萬</b><small>預算約 80–84%<br>拚價格、利潤薄</small></div>
-        <div class="pr mid"><span>建議範圍 ★</span><b>NT$22.5–24 萬</b><small>預算約 86–91%<br>勝算與利潤平衡</small></div>
-        <div class="pr"><span>保守價</span><b>NT$24.5 萬+</b><small>預算約 93% 以上<br>利潤好、勝算降</small></div>
-      </div>
-      <p class="bd-note">推估方式：同類案件歷史決標金額 ÷ 預算金額的分布（中位數約 88%），
-        再依本案競爭強度調整。最低標與最有利標的報價策略不同，實際報價仍須依成本、
-        底價與評選方式自行決定，本分析不保證得標。</p>
-    </div>
-    <button class="btn gold" onclick="goToId('plans')">開通專業版看大數據分析</button>
   </section>
-
 
   <div class="sec-head" id="radar"><h3>決標雷達 Radar</h3><span>即時查詢・得標次數分析</span></div>
   <section class="bd" aria-label="決標雷達 Radar 得標次數分析">
@@ -859,7 +818,6 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
     <div class="check-item"><input type="checkbox" aria-label="報價錨點"><span><b>3. 報價錨點</b><small>歷史決標金額 ÷ 預算的折扣率區間，給積極價／建議範圍／保守價，不只拚最低價。</small></span></div>
     <div class="check-item"><input type="checkbox" aria-label="風險檢查"><span><b>4. 風險檢查</b><small>截止與補件期限、更正公告、履約與付款條件、現場人力與簽證需求逐項標示。</small></span></div>
     <div class="check-item"><input type="checkbox" aria-label="投入決策"><span><b>5. 投入決策</b><small>結論只有三種：投（排建議書與簡報）、不投（省下白忙）、找協力（下包／分包／共同投標配對）。</small></span></div>
-    <div class="direct-note"><b>分析範例怎麼看：</b>上方大數據分析以水利設計監造示範案示範判讀——競爭強度中高時，切入點是專長與在地服務，用服務建議書品質拉開差距；報價落在歷史決標比的建議範圍，勝算與利潤較平衡。正式訂閱情報會依您關注的地區、類別與關鍵字逐案附上判讀理由。</div>
     <div class="quote-actions">
       <a class="btn primary" style="text-align:center;text-decoration:none;box-sizing:border-box" href="#radar">用雷達查決標</a>
       <a class="btn gold" style="text-align:center;text-decoration:none;box-sizing:border-box" href="#trial">免費試用 7 天</a>
@@ -896,10 +854,9 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
     <textarea id="ce-paste" placeholder="或從 Excel 複製工項表貼在這裡（需含工項名稱、單位、數量欄）"></textarea>
     <div class="ce-actions">
       <button class="btn gold" onclick="runCostEstimate()">AI 分析估算</button>
-      <button class="btn" onclick="loadCostSample()">載入範例標單試算</button>
       <button class="btn" onclick="addCostItem()">＋ 新增工項</button>
     </div>
-    <p class="radar-status" id="ce-status">還沒上傳標單。可先點「載入範例標單試算」看怎麼算，或點任一案件卡的「成本估算」自動帶入預算。</p>
+    <p class="radar-status" id="ce-status">還沒上傳標單。點任一案件卡的「成本估算」自動帶入該案預算，或上傳領標取得的空白標單。</p>
     <div id="ce-result"></div>
     <div class="ce-actions" id="ce-export" style="display:none">
       <button class="btn primary" onclick="downloadCostCsv()">下載估算表 CSV</button>
@@ -972,14 +929,14 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
     <section class="tool" aria-label="得標廠商追蹤">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v3l2 2"/></svg></div>
         <h4>競爭廠商追蹤</h4><span class="plan-tag paid">標準版起</span></div>
-      <p>這是「盯對手」功能：把常跟你搶案的廠商加入追蹤，他們新得標就通知你。想先知道某機關都誰在得標，直接點案件卡的「該機關得標排名」。（下方為示範名單）</p>
+      <p>這是「盯對手」功能：把常跟你搶案的廠商加入追蹤，他們新得標就通知你。想先知道某機關都誰在得標，直接點案件卡的「該機關得標排名」，或用決標雷達依廠商名稱查詢後加入追蹤。</p>
       <div class="agency-grid" id="rival-list"></div>
     </section>
 
     <section class="tool" aria-label="機關預算分析">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 20V9M10 20V4M16 20v-8M21 20H3"/></svg></div>
         <h4>機關預算分析</h4><span class="plan-tag pro">專業版</span></div>
-      <p>最愛機關近 3 年招標預算分布：哪個機關案子多、金額帶落在哪，幫你決定業務開發先攻誰。（示範資料）</p>
+      <p>用決標雷達查詢機關或關鍵字，依公開決標公告彙總案件數與得標廠商，幫你決定業務開發先攻誰。</p>
       <div class="mini-bars" id="budget-bars"></div>
     </section>
 
@@ -1044,7 +1001,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
       </div>
       <button class="btn gold" style="width:100%" onclick="calcQuote()">查詢估算報價</button>
       <div class="quote-result" id="quote-result" aria-live="polite">
-        <span>估算區間（未稅，示範試算）</span><b id="quote-price"></b>
+        <span>估算區間（未稅）</span><b id="quote-price"></b>
         <p id="quote-detail"></p>
         <div class="quote-actions">
           <button class="btn" onclick="copyQuote()">複製詢價內容</button>
@@ -1131,7 +1088,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
     <section class="tool" aria-label="配對需求">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="9"/></svg></div>
         <h4>目前配對需求（匿名摘要）</h4><span class="plan-tag pro">免費看摘要</span></div>
-      <p>以下為示範需求摘要（不顯示需求廠商名稱與聯絡）。免費登記可看摘要；訂閱會員按「我有興趣」後，由平台審查並在雙方同意下交換聯絡。</p>
+      <p>需求經平台審查後以匿名摘要刊登（不顯示需求廠商名稱與聯絡）。免費登記可看摘要；訂閱會員按「我有興趣」後，由平台審查並在雙方同意下交換聯絡。</p>
       <div id="match-list"></div>
     </section>
   </div>
@@ -1291,25 +1248,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
   if(a==="chairman")localStorage.setItem("bid-radar-admin","1");
   if(a==="0")localStorage.removeItem("bid-radar-admin");}catch(e){}})();
 const ADMIN=(()=>{try{return localStorage.getItem("bid-radar-admin")==="1"}catch(e){return false}})();
-let CASES=[
- {id:1,type:"勞務",amount:262938,region:"雲林縣",area:"中部",leftDays:11,score:80,cat:"水利",free:true,title:"古坑鄉水利排水改善設計監造",org:"雲林縣古坑鄉公所",
-  budget:"NT$262,938",deadline:"12/30 截止",left:"剩 11 天",urgent:false,
-  why:"<b>為什麼適合你：</b>水利排水正是你的核心專長，預算帶適中、競爭者少，先查工程顧問資格即可評估投標。",
-  parts:[["地區",22,30],["類別",20,20],["關鍵字",24,30],["預算帶",14,20]]},
- {id:2,type:"勞務",amount:1660000,region:"高雄市",area:"南部",leftDays:9,score:79,cat:"文書",free:true,title:"臺灣客家文化館環境教育推展",org:"客家委員會客家文化發展中心",
-  budget:"NT$1,660,000",deadline:"12/28 截止",left:"剩 9 天",urgent:false,
-  why:"<b>為什麼適合你：</b>資格門檻寬，教材與文書是你的強項，金額帶漂亮，適合用服務建議書品質取勝。",
-  parts:[["地區",18,30],["類別",19,20],["關鍵字",25,30],["預算帶",17,20]]},
- {id:3,type:"勞務",amount:429306,region:"高雄市",area:"南部",leftDays:10,score:76,cat:"設計監造",free:false,title:"中芸國小教室廁所整修設計監造",org:"高雄市林園區中芸國小",
-  budget:"NT$429,306",deadline:"12/29 截止",left:"剩 10 天",urgent:false,
-  why:"高雄在地案件，現勘成本低。完整評分拆解、競爭分析與投標建議，開通後查看。"},
- {id:4,type:"勞務",amount:1600000,region:"新北市",area:"北部",leftDays:10,score:72,cat:"水利",free:false,title:"新北市透水保水設施已完工檢查",org:"新北市政府水利局",
-  budget:"NT$1,600,000",deadline:"12/29 截止",left:"剩 10 天",urgent:false,
-  why:"透水保水與你的水保專業對版。完整評分拆解、競爭分析與投標建議，開通後查看。"},
- {id:5,type:"勞務",amount:1200000,region:"高雄市",area:"南部",leftDays:4,score:68,cat:"文書",free:false,title:"臺灣客家文化館志願服務推動",org:"客家委員會客家文化發展中心",
-  budget:"NT$1,200,000",deadline:"12/23 截止",left:"剩 4 天",urgent:true,
-  why:"截止較近，需快速決定。完整評分拆解、競爭分析與投標建議，開通後查看。"}
-];
+let CASES=[];
 const favs=new Set(JSON.parse(localStorage.getItem("tender-favs")||"[]"));
 let filter="all";
 let matchCriteria=null;
@@ -1418,7 +1357,7 @@ function cardHTML(c,rank){
     </div></article>`;
 }
 
-function render(){
+function render(){ if(typeof renderCal==='function')try{renderCal()}catch(e){}
   const q=$("#q").value.trim();
   const list=CASES.filter(c=>{
     if(filter==="high"&&c.score<75)return false;
@@ -1460,7 +1399,7 @@ function applyMatch(){
   const n=document.querySelectorAll("#cards .card").length;
   const box=document.getElementById("match-result");box.style.display="block";
   const terms=skillTerms(matchCriteria.skill,matchCriteria.skillExtra);
-  box.innerHTML=`<b>配對完成，分數已依你的條件重算：</b>${types.join("、")||"不限類型"}｜${document.getElementById("m-amount").selectedOptions[0].text}｜${matchCriteria.region||"全台灣"}${matchCriteria.skill?"｜專長「"+escH(matchCriteria.skill)+"」（同義詞自動分辨："+escH(terms.slice(0,8).join("、"))+"…）":""}${matchCriteria.keyword?"｜關鍵字「"+escH(matchCriteria.keyword)+"」":""}<br>今日真實公告符合 <b>${n} 件</b>（依配對分排序，顯示前 30 件）；85+優先看、75–84很值得看。訂閱後每日依此條件寄送。`;
+  box.innerHTML=`<b>配對完成，分數已依你的條件重算：</b>${types.join("、")||"不限類型"}｜${document.getElementById("m-amount").selectedOptions[0].text}｜${matchCriteria.region||"全台灣"}${matchCriteria.skill?"｜專長「"+escH(matchCriteria.skill)+"」（同義詞自動分辨："+escH(terms.slice(0,8).join("、"))+"…）":""}${matchCriteria.keyword?"｜關鍵字「"+escH(matchCriteria.keyword)+"」":""}<br>今日公告符合 <b>${n} 件</b>（依配對分排序，顯示前 30 件）；85+優先看、75–84很值得看。訂閱後每日依此條件寄送。`;
   showView("cases","cases");
 }
 function clearMatch(){matchCriteria=null;localStorage.removeItem("tender-match");
@@ -1624,30 +1563,32 @@ function togglePush(id){
   renderPush();toast(pushState[id]?"推播已開啟":"推播已關閉");
 }
 
-const CAL=[
- ["12","30","古坑鄉水利排水改善設計監造","投標截止・雲林縣古坑鄉公所","20261230"],
- ["12","28","臺灣客家文化館環境教育推展","投標截止・客家文化發展中心","20261228"],
- ["12","23","臺灣客家文化館志願服務推動","投標截止・客家文化發展中心","20261223"]];
 let calAdded=new Set(JSON.parse(localStorage.getItem("tender-cal")||"[]"));
+let CAL=[];
 function renderCal(){
-  $("#cal-list").innerHTML=CAL.map(([m,d,t,sub,dt],i)=>{
-    const done=calAdded.has(i);
+  CAL=CASES.filter(c=>favs.has(c.id)&&c.deadlineFull).map(c=>{
+    const dt=rocToDate(c.deadlineFull); if(!dt)return null;
+    const ymd=dt.getFullYear()+String(dt.getMonth()+1).padStart(2,"0")+String(dt.getDate()).padStart(2,"0");
+    return [String(dt.getMonth()+1),String(dt.getDate()),c.title,"投標截止・"+c.org,ymd,String(c.id)];
+  }).filter(Boolean);
+  $("#cal-list").innerHTML=CAL.length?CAL.map(([m,d,t,sub,dt,id],i)=>{
+    const done=calAdded.has(id);
     return `<div class="cal-row"><div class="cal-date"><span>${m} 月</span><b>${d}</b></div>
-      <div class="cal-main"><b>${t}</b><span>${sub}</span></div>
+      <div class="cal-main"><b>${escH(t)}</b><span>${escH(sub)}</span></div>
       <button class="cal-add ${done?"done":""}" onclick="addCal(${i})">${done?"✓ 已加入":"＋ 行事曆"}</button></div>`;
-  }).join("");
+  }).join(""):'<p style="margin:0;font-size:13px;color:var(--muted)">尚無已收藏且已查到截止日的案件。在「今日案件」收藏案件後，這裡會依公告截止日列出，可一鍵加入行事曆。</p>';
 }
 function addCal(i){
-  const [m,d,t,sub,dt]=CAL[i];
+  const [m,d,t,sub,dt,id]=CAL[i];
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//HengDian//TenderIntel//TW","BEGIN:VEVENT",
-    "UID:tender-"+i+"@hengdian","DTSTAMP:"+dt+"T000000Z","DTSTART;VALUE=DATE:"+dt,
+    "UID:tender-"+id+"@hengdian","DTSTAMP:"+dt+"T000000Z","DTSTART;VALUE=DATE:"+dt,
     "SUMMARY:投標截止："+t,"DESCRIPTION:"+sub+"（投標前請回政府電子採購網原始公告確認）",
     "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:明天投標截止："+t,"END:VALARM",
     "END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
   a.download="投標截止-"+t+".ics";a.click();URL.revokeObjectURL(a.href);
-  calAdded.add(i);localStorage.setItem("tender-cal",JSON.stringify([...calAdded]));
+  calAdded.add(id);localStorage.setItem("tender-cal",JSON.stringify([...calAdded]));
   renderCal();toast("已下載行事曆檔，開啟即可加入手機行事曆");
 }
 
@@ -1666,11 +1607,11 @@ function renderTemplates(){
 function downloadTpl(t,free){
   if(!free){toast("付費版開通後可下載全部範本");
     goToId("plans");return}
-  const body=t+"\n投標雷達・標案情報範本（示範版）\n\n正式版將提供完整可編輯檔案。\n投標前請回政府電子採購網原始公告確認資格與更正公告。";
+  const body=t+"\n投標雷達・標案情報範本\n\n投標前請回政府電子採購網原始公告確認資格與更正公告。";
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([body],{type:"text/plain;charset=utf-8"}));
   a.download=t+".txt";a.click();URL.revokeObjectURL(a.href);
-  toast("範本下載中（示範版）");
+  toast("範本下載中");
 }
 renderAgencies();renderKeywords();renderPush();renderCal();renderTemplates();
 
@@ -1695,20 +1636,16 @@ function orderBook(name){
   toast("書名已複製，私訊 LINE @144hombm 貼上即可");
 }
 const rivals=new Set(JSON.parse(localStorage.getItem("tender-rivals")||"[]"));
-const RIVALS=[["示範廠商 A","近3年得標 18 次"],["示範廠商 B","近3年得標 12 次"],["示範廠商 C","近3年得標 9 次"],["在地顧問公司","同區活躍"],["全台大型顧問","跨區投標"]];
 function renderRivals(){
- document.getElementById("rival-list").innerHTML=RIVALS.map(r=>`
-  <button class="agency ${rivals.has(r[0])?"on":""}" onclick="toggleRival('${r[0]}')">
-   <span class="star">${rivals.has(r[0])?"★":"☆"}</span>${r[0]}<small>${r[1]}</small></button>`).join("");
+ const el=document.getElementById("rival-list");
+ el.innerHTML=rivals.size?[...rivals].map(n=>'<button class="agency on" onclick="toggleRival(\''+n.replace(/'/g,"")+'\')"><span class="star">★</span>'+n+'<small>追蹤中・點按取消</small></button>').join("")
+  :'<p style="margin:0;font-size:13px;color:var(--muted)">尚未追蹤任何廠商。用決標雷達查到常跟你搶案的廠商後，在此加入追蹤。</p>';
 }
 function toggleRival(n){rivals.has(n)?rivals.delete(n):rivals.add(n);
  localStorage.setItem("tender-rivals",JSON.stringify([...rivals]));renderRivals();
  toast(rivals.has(n)?"已追蹤，得標時通知你":"已取消追蹤")}
 renderRivals();
-const BUDGETS=[["高雄市水利局",86,"NT$4,280萬"],["水利署",72,"NT$3,650萬"],["高雄市工務局",64,"NT$3,120萬"],["屏東縣政府",41,"NT$1,980萬"],["雲林縣政府",33,"NT$1,540萬"]];
-document.getElementById("budget-bars").innerHTML=BUDGETS.map(b=>`
- <div class="mini-bar"><span>${b[0]}</span><span class="track"><i style="width:${b[1]}%"></i></span><b>${b[2]}</b></div>`).join("")
- +'<p style="margin:2px 0 0;font-size:12px;color:var(--muted)">近 3 年同類案件招標預算合計（示範）；正式版依採購網決標公告統計。</p>';
+document.getElementById("budget-bars").innerHTML='<p style="margin:0;font-size:13px;color:var(--muted)">尚未查詢。請至「分析・成本」頁用決標雷達輸入機關或關鍵字，結果依公開決標公告即時彙總。</p>';
 const CHECKS=[
  ["投標廠商資格文件","公司登記、納稅證明、技師證照是否在有效期"],
  ["押標金／保證金","金額、繳納方式與截止時間確認"],
@@ -1768,7 +1705,7 @@ function calcQuote(){
   document.getElementById("quote-detail").innerHTML=
     `${type}・工程規模 ${scaleText}<br>書別：${names.join("、")}<br>${urgencyText}・${revisionText}`+
     (hasThree?"<br>已套用三書套裝優惠試算":"")+
-    "<br>此為示範估算，正式報價依圖說、契約規範與機關要求確認。";
+    "<br>此為初步估算，正式報價依圖說、契約規範與機關要求確認。";
   document.getElementById("quote-result").classList.add("show");
   lastQuoteText=`三書報價詢價\n工程類型：${type}\n工程規模：${scaleText}\n書別：${names.join("、")}\n交期：${urgencyText}\n修改：${revisionText}\nApp 估算區間：${fmt(low)} ～ ${fmt(high)}（未稅）\n請客服確認正式報價，案件公告／圖說如下：`;
   toast("估算完成，可複製傳給客服確認");
@@ -1780,17 +1717,7 @@ function copyQuote(){
 }
 
 // ── Subcontractor matching (advanced) ──
-const MATCH_NEEDS=[
- ["排水工程分包廠商","高屏地區","土木水利","分包工程・金額帶 100–500萬","得標廠商尋找排水溝與管線分包，自有工班與機具優先，工期約 3 個月。"],
- ["水保工程協力廠商","雲嘉南","水土保持","下包工程・金額帶 10–100萬","尋找邊坡保護、截排水與植生協力廠商，需配合機關查驗與自主檢查表。"],
- ["機電消防分包廠商","全台皆可","機電消防","分包工程・金額帶 500萬以上","廠房工程尋找機電消防分包，需具相關實績，能配合進度與工地職安規定。"]
-];
-document.getElementById("match-list").innerHTML=MATCH_NEEDS.map(m=>`
- <article class="match-need"><h5>${m[0]}</h5>
-  <div class="match-tags"><span class="gold">匿名摘要</span><span>${m[1]}</span><span>${m[2]}</span><span>${m[3]}</span></div>
-  <p>${m[4]}</p>
-  <button class="btn" style="width:100%;margin-top:11px" onclick="interestMatch('${m[0]}')">我有興趣（訂閱交換聯絡）</button>
- </article>`).join("");
+document.getElementById("match-list").innerHTML='<p style="margin:0;font-size:13.5px;line-height:1.7;color:var(--muted)">目前尚無已審查刊登的配對需求。先免費登記進池，有新需求刊登時依你的專長與地區通知；也可以直接發需求找下包。</p>';
 function interestMatch(name){
   const it=document.getElementById("vendor-interest");if(it)it.value=name;
   toast(`已選「${name}」，免費登記進池；訂閱後交換聯絡`);
@@ -1977,7 +1904,7 @@ async function runDiscount(){
 loadDiscount().catch(()=>{});
 
 
-/* ── 真實標案串接：OpenFun 政府採購公開鏡像（免採購網會員） ── */
+/* ── 標案串接：政府電子採購網公開公告（OpenFun 鏡像，免採購網會員） ── */
 const COUNTIES=["台北市","新北市","桃園市","台中市","台南市","高雄市","基隆市","新竹市","嘉義市","新竹縣","苗栗縣","彰化縣","南投縣","雲林縣","嘉義縣","屏東縣","宜蘭縣","花蓮縣","台東縣","澎湖縣","金門縣","連江縣"];
 const AREA_OF={"台北市":"北部","新北市":"北部","桃園市":"北部","基隆市":"北部","新竹市":"北部","新竹縣":"北部","宜蘭縣":"北部","苗栗縣":"中部","台中市":"中部","彰化縣":"中部","南投縣":"中部","雲林縣":"中部","嘉義市":"南部","嘉義縣":"南部","台南市":"南部","高雄市":"南部","屏東縣":"南部","花蓮縣":"東部離島","台東縣":"東部離島","澎湖縣":"東部離島","金門縣":"東部離島","連江縣":"東部離島"};
 function inferRegion(text){for(const c of COUNTIES)if(text.includes(c))return c;
@@ -2041,14 +1968,14 @@ async function loadLiveCases(){
     document.getElementById("stat-pool").innerHTML=mapped.length+"<small> 件</small>";
     document.getElementById("stat-score").innerHTML=(mapped[0]?mapped[0].score:0)+"<small> 分</small>";
     document.getElementById("stat-urgent").innerHTML="—<small> 件</small>";
-    st.innerHTML="<b>真實資料已串接：</b>"+usedDate.slice(0,4)+"/"+usedDate.slice(4,6)+"/"+usedDate.slice(6,8)
+    st.innerHTML="<b>今日公告已更新：</b>"+usedDate.slice(0,4)+"/"+usedDate.slice(4,6)+"/"+usedDate.slice(6,8)
       +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告・OpenFun 鏡像），依適合度排序；免費看前 2 件完整內容"
       +(ADMIN?"，主席測試模式全部解鎖":"")+"。截止日以原始公告為準，本服務不保證得標。";
     render(); enrichTopDetails(mapped.slice(0,8));
   }catch(e){
     st.style.background="#fdf3d7";st.style.borderColor="#e8c85a";st.style.color="#6b5200";
-    st.innerHTML="<b>真實資料暫時載入失敗</b>（"+escH(e.message)+"），目前顯示備援示範案件；請重新整理再試。";
-    document.getElementById("hero-count").textContent="3 件";
+    CASES=[];st.innerHTML="<b>公告資料暫時載入失敗</b>（"+escH(e.message)+"），請重新整理再試；載入成功前不顯示任何案件。";
+    document.getElementById("hero-count").textContent="— 件";
     render();
   }
 }
@@ -2382,19 +2309,7 @@ function runCostEstimate(){
   const paste=document.getElementById("ce-paste").value.trim();
   if(paste){ceApply(ceParseItems(paste),"貼上內容");return}
   if(CE_ITEMS.length){const f=ceOpt().region;CE_ITEMS.forEach(x=>{if(x.conf!=="人工")ceEstimateItem(x,f)});ceRender();return}
-  document.getElementById("ce-status").innerHTML="<b>先上傳空白標單或貼上工項表</b>，或點「載入範例標單試算」。";
-}
-function loadCostSample(){
-  document.getElementById("ce-title").value="範例：排水改善工程";
-  document.getElementById("ce-budget").value=9800000;
-  document.getElementById("ce-paste").value="";
-  ceApply([
-    {name:"施工圍籬",unit:"M",qty:180,budgetPrice:0},{name:"土方開挖",unit:"M3",qty:850,budgetPrice:0},
-    {name:"回填夯實",unit:"M3",qty:620,budgetPrice:0},{name:"預拌混凝土澆置",unit:"M3",qty:210,budgetPrice:0},
-    {name:"鋼筋加工組立",unit:"T",qty:18,budgetPrice:0},{name:"模板組立",unit:"M2",qty:980,budgetPrice:0},
-    {name:"排水溝新設",unit:"M",qty:320,budgetPrice:0},{name:"PVC管線埋設",unit:"M",qty:450,budgetPrice:0},
-    {name:"瀝青鋪面復舊",unit:"M2",qty:1200,budgetPrice:0},{name:"測量放樣",unit:"式",qty:1,budgetPrice:0}
-  ],"範例標單");
+  document.getElementById("ce-status").innerHTML="<b>先上傳空白標單或貼上工項表</b>，或點案件卡「成本估算」帶入預算。";
 }
 function addCostItem(){
   const name=prompt("工項名稱（例：混凝土澆置）");if(!name)return;
@@ -2459,10 +2374,10 @@ if(ADMIN){
   if(badge)badge.innerHTML="目前方案 <b>企業版 VIP・主席測試全解鎖</b>";
   const bar=document.createElement("div");
   bar.style.cssText="background:#7c2d12;color:#fff;padding:10px 16px;font-size:13.5px;line-height:1.6;text-align:center";
-  bar.innerHTML="<b>主席最高權限測試模式</b>：企業版全解鎖・真實標案資料・折數／雷達／配對全部可用　<a href='?admin=0' style='color:#fde68a;font-weight:700'>退出測試模式</a>";
+  bar.innerHTML="<b>主席最高權限測試模式</b>：企業版全解鎖・標案資料・折數／雷達／配對全部可用　<a href='?admin=0' style='color:#fde68a;font-weight:700'>退出測試模式</a>";
   const app=document.querySelector(".app"); if(app)app.prepend(bar);
 }
-document.getElementById("cards").innerHTML="<div class=\"empty\" style=\"display:block\">真實招標公告載入中…</div>";
+document.getElementById("cards").innerHTML="<div class=\"empty\" style=\"display:block\">招標公告載入中…</div>";
 {const r=viewFromHash();showView(r.view,r.target,{skipHistory:true});}loadLiveCases();
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
