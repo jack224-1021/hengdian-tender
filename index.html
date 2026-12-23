@@ -519,6 +519,14 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
   .hero h2{font-size:46px}
 }
 
+.match-panel{margin:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.match-panel h3{margin:0 0 6px;font-size:19px}.match-panel p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.7}
+.match-grid{display:grid;gap:12px}.match-grid label{font-size:13px;font-weight:700;color:var(--ink)}
+.match-grid select,.match-grid input{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;box-sizing:border-box}
+.match-types{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.match-types label{border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:600}
+.match-types input{width:auto;margin:0 6px 0 0;padding:0}
+.match-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.match-result{margin-top:12px;font-size:14px;line-height:1.7;background:#f7f9fc;border-radius:12px;padding:12px 14px;display:none}
+@media(min-width:900px){.match-grid{grid-template-columns:1fr 1fr 1fr}.match-panel{margin:24px 52px 0;padding:24px}.match-panel h3{font-size:24px}}
 .radar-tools{display:grid;gap:10px;margin:12px 0}
 .radar-tools input,.radar-tools select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
 .radar-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -542,14 +550,48 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
   </div>
   <div class="hero">
     <h2>今天有 <em>3 件</em> 值得你<br>先看的標案</h2>
-    <p>依你的地區、專長與預算帶評分排序，不用再自己翻採購網。</p>
+    <p>每天公告好幾百件，先填你要的類型、金額與地區，系統只配對適合你的，不用自己翻採購網。</p>
   </div>
   <div class="stats">
-    <div class="stat"><b>12<small> 件</small></b><span>今日新案件</span></div>
+    <div class="stat"><b>12<small> 件</small></b><span>配對後精選（示範）</span></div>
     <div class="stat"><b>80<small> 分</small></b><span>最高適合度</span></div>
     <div class="stat"><b>2<small> 件</small></b><span>3 天內截止</span></div>
   </div>
 </header>
+
+<section class="match-panel" id="match" aria-label="客戶配對設定">
+  <h3>先填你要標的，系統幫你配對</h3>
+  <p>每天新公告好幾百件，不用全部看。選好標案類型、金額區間與地區，下面只顯示符合條件的案件；正式訂閱後每日依此條件寄送。</p>
+  <div class="match-grid">
+    <div><label>標案類型（可複選）</label><div class="match-types">
+      <label><input type="checkbox" class="m-type" value="工程" checked>工程標</label>
+      <label><input type="checkbox" class="m-type" value="勞務" checked>勞務標</label>
+      <label><input type="checkbox" class="m-type" value="財物">財物標</label>
+    </div></div>
+    <label>金額區間<select id="m-amount">
+      <option value="0-999999999">不限金額</option>
+      <option value="0-100000">10 萬以下</option>
+      <option value="100000-1000000">10 萬–100 萬</option>
+      <option value="1000000-5000000">100 萬–500 萬</option>
+      <option value="5000000-20000000">500 萬–2,000 萬</option>
+      <option value="20000000-999999999">2,000 萬以上</option>
+    </select></label>
+    <label>地區<select id="m-region">
+      <option value="">全台灣</option><option>北部</option><option>中部</option><option>南部</option><option>東部離島</option>
+      <option>台北市</option><option>新北市</option><option>桃園市</option><option>台中市</option><option>台南市</option><option>高雄市</option>
+      <option>雲林縣</option><option>嘉義縣市</option><option>屏東縣</option><option>宜蘭縣</option><option>花蓮縣</option><option>台東縣</option>
+    </select></label>
+    <label>想標的項目關鍵字<input id="m-keyword" type="search" placeholder="例：排水、水保、設計監造、清潔、設備"></label>
+    <label>公司專長／資格<input id="m-skill" type="text" placeholder="例：土木包工業、工程顧問、資訊服務"></label>
+    <label>截止時間<select id="m-deadline"><option value="0">不限</option><option value="3">3 天內截止</option><option value="7">7 天內截止</option><option value="14">14 天內截止</option></select></label>
+  </div>
+  <div class="match-actions">
+    <button class="btn gold" onclick="applyMatch()">開始配對</button>
+    <button class="btn" onclick="clearMatch()">清除條件</button>
+    <button class="btn primary" onclick="document.getElementById('trial').scrollIntoView({behavior:'smooth'})">用此條件免費試用</button>
+  </div>
+  <div class="match-result" id="match-result"></div>
+</section>
 
 <div class="toolbar">
   <label class="search">
@@ -970,26 +1012,27 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
 
 <script>
 const CASES=[
- {id:1,score:80,cat:"水利",free:true,title:"古坑鄉水利排水改善設計監造",org:"雲林縣古坑鄉公所",
+ {id:1,type:"勞務",amount:262938,region:"雲林縣",area:"中部",leftDays:11,score:80,cat:"水利",free:true,title:"古坑鄉水利排水改善設計監造",org:"雲林縣古坑鄉公所",
   budget:"NT$262,938",deadline:"12/30 截止",left:"剩 11 天",urgent:false,
   why:"<b>為什麼適合你：</b>水利排水正是你的核心專長，預算帶適中、競爭者少，先查工程顧問資格即可評估投標。",
   parts:[["地區",22,30],["類別",20,20],["關鍵字",24,30],["預算帶",14,20]]},
- {id:2,score:79,cat:"文書",free:true,title:"臺灣客家文化館環境教育推展",org:"客家委員會客家文化發展中心",
+ {id:2,type:"勞務",amount:1660000,region:"高雄市",area:"南部",leftDays:9,score:79,cat:"文書",free:true,title:"臺灣客家文化館環境教育推展",org:"客家委員會客家文化發展中心",
   budget:"NT$1,660,000",deadline:"12/28 截止",left:"剩 9 天",urgent:false,
   why:"<b>為什麼適合你：</b>資格門檻寬，教材與文書是你的強項，金額帶漂亮，適合用服務建議書品質取勝。",
   parts:[["地區",18,30],["類別",19,20],["關鍵字",25,30],["預算帶",17,20]]},
- {id:3,score:76,cat:"設計監造",free:false,title:"中芸國小教室廁所整修設計監造",org:"高雄市林園區中芸國小",
+ {id:3,type:"勞務",amount:429306,region:"高雄市",area:"南部",leftDays:10,score:76,cat:"設計監造",free:false,title:"中芸國小教室廁所整修設計監造",org:"高雄市林園區中芸國小",
   budget:"NT$429,306",deadline:"12/29 截止",left:"剩 10 天",urgent:false,
   why:"高雄在地案件，現勘成本低。完整評分拆解、競爭分析與投標建議，開通後查看。"},
- {id:4,score:72,cat:"水利",free:false,title:"新北市透水保水設施已完工檢查",org:"新北市政府水利局",
+ {id:4,type:"勞務",amount:1600000,region:"新北市",area:"北部",leftDays:10,score:72,cat:"水利",free:false,title:"新北市透水保水設施已完工檢查",org:"新北市政府水利局",
   budget:"NT$1,600,000",deadline:"12/29 截止",left:"剩 10 天",urgent:false,
   why:"透水保水與你的水保專業對版。完整評分拆解、競爭分析與投標建議，開通後查看。"},
- {id:5,score:68,cat:"文書",free:false,title:"臺灣客家文化館志願服務推動",org:"客家委員會客家文化發展中心",
+ {id:5,type:"勞務",amount:1200000,region:"高雄市",area:"南部",leftDays:4,score:68,cat:"文書",free:false,title:"臺灣客家文化館志願服務推動",org:"客家委員會客家文化發展中心",
   budget:"NT$1,200,000",deadline:"12/23 截止",left:"剩 4 天",urgent:true,
   why:"截止較近，需快速決定。完整評分拆解、競爭分析與投標建議，開通後查看。"}
 ];
 const favs=new Set(JSON.parse(localStorage.getItem("tender-favs")||"[]"));
 let filter="all";
+let matchCriteria=null;
 const $=s=>document.querySelector(s);
 
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");
@@ -1003,7 +1046,7 @@ function cardHTML(c){
      <div class="card-main">
        <div class="tags">
          <span class="tag ${c.free?"free":"paid"}">${c.free?"免費可看":"付費完整版"}</span>
-         <span class="tag">${c.cat}</span>
+         <span class="tag">${c.type}標</span><span class="tag">${c.cat}</span><span class="tag">${c.region}</span>
          ${c.urgent?'<span class="tag hot">即將截止</span>':""}
        </div>
        <h4>${c.title}</h4><p class="org">${c.org}</p>
@@ -1045,12 +1088,36 @@ function render(){
     if(filter==="fav"&&!favs.has(c.id))return false;
     if(!["all","high","fav"].includes(filter)&&c.cat!==filter)return false;
     if(q&&!(c.title+c.org+c.cat).includes(q))return false;
+    if(matchCriteria){
+      if(matchCriteria.types.length&&!matchCriteria.types.includes(c.type))return false;
+      if(c.amount<matchCriteria.min||c.amount>matchCriteria.max)return false;
+      if(matchCriteria.region&&c.region!==matchCriteria.region&&c.area!==matchCriteria.region)return false;
+      if(matchCriteria.keyword&&!(c.title+c.org+c.cat+c.type).includes(matchCriteria.keyword))return false;
+      if(matchCriteria.deadline&&c.leftDays>matchCriteria.deadline)return false;
+    }
     return true;
   });
   $("#cards").innerHTML=list.map(cardHTML).join("");
   $("#empty").style.display=list.length?"none":"block";
   $("#empty").innerHTML=filter==="fav"&&!q?"還沒有收藏的案件<br>點案件右上角書籤即可收藏":"找不到符合的案件<br>換個關鍵字或分類試試";
 }
+
+function applyMatch(){
+  const types=[...document.querySelectorAll(".m-type:checked")].map(x=>x.value);
+  const [min,max]=document.getElementById("m-amount").value.split("-").map(Number);
+  matchCriteria={types,min,max,region:document.getElementById("m-region").value,
+    keyword:document.getElementById("m-keyword").value.trim(),
+    skill:document.getElementById("m-skill").value.trim(),
+    deadline:+document.getElementById("m-deadline").value};
+  localStorage.setItem("tender-match",JSON.stringify(matchCriteria));
+  render();
+  const n=document.querySelectorAll("#cards .card").length;
+  const box=document.getElementById("match-result");box.style.display="block";
+  box.innerHTML=`<b>配對完成：</b>${types.join("、")||"不限類型"}｜${document.getElementById("m-amount").selectedOptions[0].text}｜${matchCriteria.region||"全台灣"}${matchCriteria.keyword?"｜關鍵字「"+matchCriteria.keyword+"」":""}<br>示範案件符合 <b>${n} 件</b>；正式版將從每日數百件新公告中依此條件篩選寄送。`;
+  document.getElementById("cards").scrollIntoView({behavior:"smooth"});
+}
+function clearMatch(){matchCriteria=null;localStorage.removeItem("tender-match");
+  document.getElementById("match-result").style.display="none";render();toast("已清除配對條件")}
 function toggleFav(id,btn){
   if(favs.has(id)){favs.delete(id);toast("已取消收藏")}else{favs.add(id);toast("已加入收藏，截止前提醒你")}
   localStorage.setItem("tender-favs",JSON.stringify([...favs]));
