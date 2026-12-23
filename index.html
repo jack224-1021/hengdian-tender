@@ -551,6 +551,28 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
 .radar-table th,.radar-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .radar-status{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0}
 @media(min-width:900px){.radar-tools{grid-template-columns:2fr 1fr 1fr}.radar-kpis{gap:14px}}
+
+.tag.rank{background:linear-gradient(145deg,var(--gold2),var(--gold));color:var(--navy);font-weight:900}
+.case-tools-head{margin-top:14px;font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:.5px}
+.case-tools button{min-height:46px}
+nav{grid-template-columns:repeat(5,1fr)}
+nav button.quick{color:var(--navy)}
+nav button.quick svg{background:linear-gradient(145deg,var(--gold2),var(--gold));border-radius:12px;padding:5px;width:34px;height:34px;box-sizing:border-box}
+.quick-sheet{position:fixed;inset:0;z-index:40;background:rgba(8,25,45,.55);display:none;align-items:flex-end;justify-content:center}
+.quick-sheet.show{display:flex}
+.quick-panel{background:#fff;width:100%;max-width:640px;max-height:86vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box}
+.quick-panel h3{margin:0;font-size:20px;color:var(--navy)}
+.quick-panel>p{margin:6px 0 14px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.quick-head{display:flex;align-items:center;justify-content:space-between}
+.quick-close{border:1px solid var(--line);background:#fff;border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer;color:var(--navy)}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick-grid button{text-align:left;border:1.5px solid var(--line);background:#fbfcfe;border-radius:16px;padding:14px;cursor:pointer;color:var(--ink)}
+.quick-grid button:active{border-color:var(--gold);background:#fffdf4}
+.quick-grid b{display:block;font-size:15.5px;color:var(--navy);margin-bottom:4px}
+.quick-grid span{font-size:12.5px;color:var(--muted);line-height:1.5}
+.quick-cat{grid-column:1/-1;font-size:12px;font-weight:900;letter-spacing:2px;color:#a07c1f;margin:8px 2px 0}
+@media(min-width:900px){.quick-sheet{align-items:center}.quick-panel{border-radius:24px;max-width:760px}.quick-grid{grid-template-columns:repeat(3,1fr)}}
+[id]{scroll-margin-top:16px}
 </style>
 </head>
 <body>
@@ -651,7 +673,7 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
 
 <main>
   <div id="live-status" style="margin:14px 16px 0;padding:12px 14px;border-radius:14px;background:#eaf4ec;border:1px solid #9fd3ae;color:#14532d;font-size:13px;line-height:1.6"><b>真實資料串接中…</b>正在讀取政府電子採購網今日招標公告（OpenFun 公開鏡像），請稍候。</div>
-<div class="sec-head"><h3>今日真實招標案件</h3><span id="cases-source">即時公告・依適合度排序</span><a href="#plans">開通完整版 ›</a></div>
+<div class="sec-head" id="cases"><h3>今日真實招標案件</h3><span id="cases-source">最適合排名・第1名先看</span><a href="#plans">開通完整版 ›</a></div>
   <div id="cards"></div>
   <div class="empty" id="empty">找不到符合的案件<br>換個關鍵字或分類試試</div>
 
@@ -1100,22 +1122,47 @@ nav .dot{position:absolute;top:2px;right:calc(50% - 17px);background:var(--red);
   </p>
 </main>
 
+<div class="quick-sheet" id="quick-sheet" role="dialog" aria-label="快速功能分類" onclick="if(event.target===this)toggleQuick(false)">
+  <div class="quick-panel">
+    <div class="quick-head"><h3>快速功能</h3><button class="quick-close" onclick="toggleQuick(false)" aria-label="關閉">✕</button></div>
+    <p>不用一長串往下滑，點分類直接跳到功能。</p>
+    <div class="quick-grid">
+      <div class="quick-cat">找案件</div>
+      <button onclick="quickGo('cases')"><b>今日案件・最適合排名</b><span>依配對分排序，第1名先看</span></button>
+      <button onclick="quickGo('match')"><b>配對設定</b><span>填類型・金額・地區・專長</span></button>
+      <button onclick="quickGo('radar')"><b>決標雷達</b><span>查機關・廠商得標次數</span></button>
+      <div class="quick-cat">分析判斷</div>
+      <button onclick="quickGo('discount')"><b>得標折數分析</b><span>歷史幾折得標・報價錨點</span></button>
+      <button onclick="quickGo('bid-analysis')"><b>投標分析</b><span>最低標／最有利標判讀方法</span></button>
+      <button onclick="quickGo('bigdata')"><b>大數據分析</b><span>競爭廠商與報價範圍</span></button>
+      <div class="quick-cat">配對與工具</div>
+      <button onclick="quickGo('matching')"><b>廠商配對區</b><span>發需求・找下包・接案</span></button>
+      <button onclick="quickGo('tools')"><b>廠商專屬工具</b><span>盯機關・盯對手・截止提醒</span></button>
+      <button onclick="quickGo('books')"><b>專業書籍</b><span>恒典文化購書・看試讀</span></button>
+      <div class="quick-cat">訂閱與合作</div>
+      <button onclick="quickGo('plans')"><b>訂閱方案</b><span>免費／499／1,999／企業版</span></button>
+      <button onclick="quickGo('trial')"><b>免費試用 7 天</b><span>不需先付款</span></button>
+      <button onclick="quickGo('cooperate')"><b>公司合作洽談</b><span>寫信進來討論合作</span></button>
+    </div>
+  </div>
+</div>
+
 <nav aria-label="主選單">
   <button class="on" onclick="go(this,'top')">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
     今日案件<span class="dot">3</span></button>
-  <button onclick="go(this,'fav')">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
-    收藏</button>
-  <button onclick="go(this,'plans')">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7z"/></svg>
-    訂閱方案</button>
+  <button class="quick" onclick="toggleQuick(true)" aria-haspopup="dialog">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+    快速功能</button>
   <button onclick="go(this,'matching')">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.2 3.4-4.8 6.5-4.8s5.5 1.6 6.5 4.8M16 5.5a3.5 3.5 0 0 1 0 6.4M18.5 15.5c1.7.7 2.7 2.1 3.2 4.5"/></svg>
     配對區</button>
-  <button onclick="go(this,'mine')">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
-    我的</button>
+  <button onclick="go(this,'plans')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7z"/></svg>
+    訂閱方案</button>
+  <button onclick="go(this,'fav')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+    收藏</button>
 </nav>
 </div>
 <div class="toast" id="toast"></div>
@@ -1192,13 +1239,14 @@ function rescore(c,criteria){
   c.skillHits=hits;
   return c;
 }
-function cardHTML(c){
+function cardHTML(c,rank){
   const fav=favs.has(c.id);
   const head=`
    <div class="card-top">
      <div class="ring" style="--s:${c.score}"><div><b>${c.score}</b><small>配對分</small></div></div>
      <div class="card-main">
        <div class="tags">
+         ${rank?`<span class="tag rank">${rank<=3?"最適合 第"+rank+"名":"適合排名 #"+rank}</span>`:""}
          <span class="tag ${c.free||ADMIN?"free":"paid"}">${ADMIN?"企業版全解鎖":c.free?"免費可看":"付費完整版"}</span>
          <span class="tag">${c.type}標</span><span class="tag">${c.cat}</span><span class="tag">${c.region}</span>
          ${c.urgent?'<span class="tag hot">即將截止</span>':""}
@@ -1221,15 +1269,15 @@ function cardHTML(c){
       <div class="brow"><span>${n}</span><div class="bar"><i style="width:${v/m*100}%"></i></div><b>${v}/${m}</b></div>`).join("");
     return `<article class="card" data-id="${c.id}">${head}${meta}
       <div class="breakdown"><p style="margin:0;font-size:12.5px;color:var(--muted)"><b>${c.score} 分＝${scoreBand(c.score)}</b>：這案跟你條件的配對分（專長40＋類型20＋預算20＋地區20），不是得標保證。${c.skillHits&&c.skillHits.length?"命中專長詞："+escH(c.skillHits.join("、"))+"。":""}</p>${bars}</div>
+      <div class="case-tools-head">單案分析・點了直接看，不用另外輸入</div>
       <div class="case-tools">
+        <button data-case-act="analysis" data-case-id="${escH(c.id)}">投標分析</button>
         <button data-case-act="discount" data-case-id="${escH(c.id)}">本案折數</button>
-        <button data-case-act="analysis" data-case-id="${escH(c.id)}">本案投標分析</button>
-        <button data-case-act="ranking" data-case-id="${escH(c.id)}">該機關得標排名</button>
+        <button data-case-act="ranking" data-case-id="${escH(c.id)}">機關得標排名</button>
       </div>
       <div class="case-panel" id="panel-${escH(c.id)}"></div>
       <div class="card-actions">
         ${c.sourceUrl?`<a class="btn" style="text-align:center;text-decoration:none;box-sizing:border-box" href="${escH(c.sourceUrl)}" target="_blank" rel="noopener">看原始公告</a>`:`<button class="btn" onclick="toast('此案無原始公告連結')">看原始公告</button>`}
-        <button class="btn primary" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">訂閱送電子書・看方案</button>
       </div></article>`;
   }
   return `<article class="card locked" data-id="${c.id}">${head}
@@ -1257,8 +1305,9 @@ function render(){
     }
     return true;
   });
+  list.sort((a,b)=>b.score-a.score||b.amount-a.amount);
   const shown=list.slice(0,30);
-  $("#cards").innerHTML=shown.map(cardHTML).join("")+(list.length>30?`<div class="empty" style="display:block">符合 ${list.length} 件，先顯示適合度最高 30 件；加關鍵字或金額條件可縮小範圍。</div>`:"");
+  $("#cards").innerHTML=shown.map((c,i)=>cardHTML(c,i+1)).join("")+(list.length>30?`<div class="empty" style="display:block">符合 ${list.length} 件，先顯示最適合前 30 件（已依排名排序）；加關鍵字或金額條件可縮小範圍。</div>`:"");
   $("#empty").style.display=list.length?"none":"block";
   $("#empty").innerHTML=filter==="fav"&&!q?"還沒有收藏的案件<br>點案件右上角書籤即可收藏":"找不到符合的案件<br>換個關鍵字或分類試試";
 }
@@ -1305,10 +1354,12 @@ function go(btn,where){
   if(where==="plans")document.getElementById("plans").scrollIntoView({behavior:"smooth"});
   if(where==="fav"){filter="fav";
     document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f==="fav"));
-    render();window.scrollTo({top:330,behavior:"smooth"});}
+    render();document.getElementById("cases").scrollIntoView({behavior:"smooth"});}
   if(where==="matching")document.getElementById("matching").scrollIntoView({behavior:"smooth"});
   if(where==="mine")toast(ADMIN?"主席測試模式・企業版 VIP 全解鎖":"目前免費版・開通後可設定地區與專長偏好");
 }
+function toggleQuick(show){document.getElementById("quick-sheet").classList.toggle("show",!!show)}
+function quickGo(id){toggleQuick(false);const el=document.getElementById(id);if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),60)}
 $("#chips").addEventListener("click",e=>{
   const chip=e.target.closest(".chip");if(!chip)return;
   document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
