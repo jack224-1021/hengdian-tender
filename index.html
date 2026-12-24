@@ -550,7 +550,7 @@ main{padding:8px 16px 0}
 .page.active{display:block;animation:pageIn .18s ease-out}
 @keyframes pageIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
 body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]) .stats{display:none}
-.cat-tabs{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px 14px;background:rgba(238,241,245,.97);backdrop-filter:blur(12px);border-bottom:1px solid #dbe4ee;box-shadow:0 8px 22px rgba(11,35,64,.08)}
+.cat-tabs{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:12px 14px;background:rgba(238,241,245,.97);backdrop-filter:blur(12px);border-bottom:1px solid #dbe4ee;box-shadow:0 8px 22px rgba(11,35,64,.08)}
 .cat-tabs button{min-width:0;border:1.5px solid #b9c9dc;background:#fff;color:#0b2340;border-radius:16px;padding:11px 6px 9px;font:inherit;cursor:pointer;text-align:center;transition:.15s}
 .cat-tabs button b{display:block;font-size:14.5px;line-height:1.25;white-space:nowrap}
 .cat-tabs button span{display:block;margin-top:3px;font-size:11px;line-height:1.35;color:#52677d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -560,7 +560,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 .view-title .eyebrow{font-size:11.5px;font-weight:900;letter-spacing:2px;color:#a07c1f}
 .view-title h2{margin:4px 0 0;font-size:25px;line-height:1.25;color:#0b2340}
 .view-title p{margin:6px 0 0;color:#40536a;font-size:14px;line-height:1.65}
-@media(max-width:560px){.cat-tabs{grid-template-columns:repeat(3,1fr)}.cat-tabs button b{font-size:14px}}
+@media(max-width:560px){.cat-tabs{grid-template-columns:repeat(4,1fr);gap:6px;padding:10px}.cat-tabs button{padding:9px 2px;border-radius:12px}.cat-tabs button b{font-size:13px}.cat-tabs button span{display:none}}
 @media(min-width:900px){.cat-tabs{padding:14px 52px;gap:12px}.cat-tabs button{padding:14px 10px 12px}.cat-tabs button b{font-size:17px}.cat-tabs button span{font-size:12.5px}.view-title{margin:20px 52px 0;padding:22px 24px}.view-title h2{font-size:31px}}
 .ce-oneclick{margin:12px 0;padding:14px;border-radius:14px;background:#eef3f9;border:1px solid #b9c9dc;color:#16222e;font-size:13.5px;line-height:1.75}
 .ce-oneclick b{color:#0b2340}.ce-oneclick .ce-actions{margin-top:10px}
@@ -813,22 +813,25 @@ header::after{border-color:rgba(201,162,39,.18)}
   </div>
 </header>
 <div class="cat-tabs" role="navigation" aria-label="功能分類頁面">
-  <button type="button" data-view-btn="cases" class="on" aria-current="page" onclick="showView('cases')"><b>今日案件</b><span>配對・排名</span></button>
+  <button type="button" data-view-btn="cases" class="on" aria-current="page" onclick="showView('cases')"><b>案件區</b><span>縣市・今日案件</span></button>
+  <button type="button" data-view-btn="match" onclick="showView('match')"><b>配對區</b><span>填條件・排名</span></button>
   <button type="button" data-view-btn="analysis" onclick="showView('analysis')"><b>分析・成本</b><span>折數・估算</span></button>
   <button type="button" data-view-btn="matching" onclick="showView('matching')"><b>廠商配對區</b><span>找下包・接案</span></button>
   <button type="button" data-view-btn="tools" onclick="showView('tools')"><b>工具・書籍</b><span>盯案・購書</span></button>
   <button type="button" data-view-btn="plans" onclick="showView('plans')"><b>訂閱・合作</b><span>註冊・方案</span></button>
   <button type="button" id="top-fav-btn" onclick="goFav()"><b>我的收藏</b><span>盯案・倒數</span></button>
 </div>
-<div class="view-title" id="view-title"><div class="eyebrow">投標雷達｜分類頁面</div><h2>今日案件</h2><p>先填配對條件，再看最適合排名；關鍵字只精準比對標案名稱與機關。</p></div>
+<div class="view-title" id="view-title"><div class="eyebrow">投標雷達｜分類頁面</div><h2>案件區</h2><p>依縣市瀏覽今日招標案件與得標廠商排行。</p></div>
 
-<main class="page active" id="page-cases" data-page="cases" aria-label="今日案件頁面">
+<main class="page active" id="page-cases" data-page="cases" aria-label="案件區頁面">
 <section class="county-browse" id="county-browse" aria-label="縣市瀏覽">
-  <h3>📍 不用配對，先逛縣市</h3>
-  <p>點縣市直接看今日案件＋得標排行，不用先註冊配對。</p>
+  <h3>📍 案件區｜縣市瀏覽</h3>
+  <p>點選縣市，查看今日案件與得標廠商排行。</p>
   <div id="county-list">今日公告載入後顯示各縣市件數…</div>
   <div class="county-result" id="county-result" style="display:none"></div>
 </section>
+</main>
+<main class="page" id="page-match" data-page="match" aria-label="配對區頁面">
 <section class="match-panel" id="match" aria-label="客戶配對設定">
   <h3>先填你要標的，系統幫你配對</h3>
   <p>每天新公告上千件，不用全部看。註冊試用後選好條件，下面只顯示符合的案件，並依<b>配對適合度</b>排序。</p>
@@ -1369,7 +1372,7 @@ header::after{border-color:rgba(201,162,39,.18)}
     <p>點選後直接切換到該分類頁面，不會在同一頁往下滑。</p>
     <div class="quick-grid">
       <div class="quick-cat">找案件</div>
-      <button onclick="quickGo('cases')"><b>今日案件・最適合排名</b><span>依配對分排序，第1名先看</span></button>
+      <button onclick="quickGo('match')"><b>配對區・最適合排名</b><span>依配對分排序，第1名先看</span></button>
       <button onclick="quickGo('match')"><b>配對設定</b><span>填類型・金額・地區・專長</span></button>
       <button onclick="quickGo('radar')"><b>決標雷達</b><span>查機關・廠商得標次數</span></button>
       <div class="quick-cat">分析判斷</div>
@@ -1674,7 +1677,7 @@ async function browseCounty(name){
 function render(){ if(typeof renderCountyBrowse==='function')try{renderCountyBrowse()}catch(e){} if(typeof renderCal==='function')try{renderCal()}catch(e){}
   if(!trialActive()){
     const r=getRegistration();
-    $("#cards").innerHTML='<div class="reg-gate"><h4>'+(r?"7 天試用已到期":"先註冊，才能開始試用")+'</h4><p>'+(r?"試用期間已結束。選擇付費方案後由客服確認開通，不會自動扣款。":"註冊不用先付款，送出後立即開通 7 天：每日精選 2 件完整內容、配對排名、折數與成本估算體驗。未註冊可先逛上方縣市瀏覽（今日案件預覽＋得標排行前3名），註冊再看配對排名。")+'</p><button class="btn gold" onclick="goToId(\'trial\')">'+(r?"看付費方案":"免費註冊試用 7 天")+'</button></div>';
+    $("#cards").innerHTML='<div class="reg-gate"><h4>'+(r?"7 天試用已到期":"先註冊，才能開始試用")+'</h4><p>'+(r?"試用期間已結束。選擇付費方案後由客服確認開通，不會自動扣款。":"註冊不用先付款，送出後立即開通 7 天：每日精選 2 件完整內容、配對排名、折數與成本估算體驗。未註冊可先到案件區瀏覽（今日案件預覽＋得標排行前3名），註冊再到配對區看排名。")+'</p><button class="btn gold" onclick="goToId(\'trial\')">'+(r?"看付費方案":"免費註冊試用 7 天")+'</button></div>';
     $("#empty").style.display="none";const sum0=$("#search-summary");if(sum0)sum0.style.display="none";return matchCount(matchCriteria);
   }
   const q=$("#q").value.trim();
@@ -1762,7 +1765,7 @@ function applyMatch(){
   const shown=render()||0;
   box.innerHTML=`<b>配對完成，分數已依你的條件重算：</b>${matchSummaryText(matchCriteria)}<br>今日公告符合 <b>${n} 件</b>（依配對分排序，顯示前 30 件）；85+優先看、75–84很值得看。試用期間進站即依此條件配對；付費開通後可看全部符合案件。`;
   toast(n?("配對完成：符合 "+n+" 件，已依適合度排序"):"配對完成：今日公告無符合案件，請放寬條件");
-  showView("cases","cases");
+  showView("match","cases");
   }catch(err){console.error("applyMatch",err);toast("配對發生錯誤，請重新整理後再試一次")}
 }
 function clearMatch(){matchCriteria=null;pendingMatch=false;try{localStorage.removeItem("tender-match")}catch(e){}
@@ -1787,9 +1790,9 @@ function subscribe(plan){
 }
 function goFav(){filter="fav";
   document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f==="fav"));
-  render();showView("cases","cases");}
-const VIEW_META={cases:["今日案件","先填配對條件，再看最適合排名；關鍵字只精準比對標案名稱與機關。"],analysis:["分析・成本","註冊試用後使用折數、投標分析、機關排名與成本估算。"],matching:["廠商配對區","獨立頁面：發需求、找下包、接案與共同投標，不與案件混在一起。"],tools:["工具・書籍","盯機關、關鍵字訂閱、範本、檢查表與恒典文化購書。"],plans:["訂閱・合作","先註冊試用 7 天，再比較付費方案與公司合作。"]};
-const VIEW_OF_ID={match:"cases",cases:"cases",bigdata:"analysis",radar:"analysis",discount:"analysis","bid-analysis":"analysis","cost-estimate":"analysis",matching:"matching",tools:"tools",books:"tools","three-books":"tools",plans:"plans",trial:"plans",cooperate:"plans"};
+  render();showView("match","cases");}
+const VIEW_META={cases:["案件區","依縣市瀏覽今日招標案件與得標廠商排行。"],match:["配對區","填好條件，系統依適合度排名最值得投的案件。"],analysis:["分析・成本","註冊試用後使用折數、投標分析、機關排名與成本估算。"],matching:["廠商配對區","獨立頁面：發需求、找下包、接案與共同投標，不與案件混在一起。"],tools:["工具・書籍","盯機關、關鍵字訂閱、範本、檢查表與恒典文化購書。"],plans:["訂閱・合作","先註冊試用 7 天，再比較付費方案與公司合作。"]};
+const VIEW_OF_ID={match:"match",cases:"match","county-browse":"cases",bigdata:"analysis",radar:"analysis",discount:"analysis","bid-analysis":"analysis","cost-estimate":"analysis",matching:"matching",tools:"tools",books:"tools","three-books":"tools",plans:"plans",trial:"plans",cooperate:"plans"};
 let currentView="cases";
 function showView(name,targetId,opts){
   opts=opts||{};
@@ -1807,7 +1810,7 @@ function showView(name,targetId,opts){
     b.classList.toggle("on",active);
     if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
-  const fb=document.getElementById("top-fav-btn");if(fb)fb.classList.toggle("on",name==="cases"&&filter==="fav");
+  const fb=document.getElementById("top-fav-btn");if(fb)fb.classList.toggle("on",name==="match"&&filter==="fav");
   const vt=document.getElementById("view-title");
   if(vt)vt.innerHTML='<div class="eyebrow">投標雷達｜分類頁面</div><h2>'+VIEW_META[name][0]+'</h2><p>'+VIEW_META[name][1]+'</p>';
   document.title=VIEW_META[name][0]+"｜投標雷達";
@@ -1931,7 +1934,7 @@ function renderCal(){
     return `<div class="cal-row"><div class="cal-date"><span>${m} 月</span><b>${d}</b></div>
       <div class="cal-main"><b>${escH(t)}</b><span>${escH(sub)}</span></div>
       <button class="cal-add ${done?"done":""}" onclick="addCal(${i})">${done?"✓ 已加入":"＋ 行事曆"}</button></div>`;
-  }).join(""):'<p style="margin:0;font-size:13px;color:var(--muted)">尚無已收藏且已查到截止日的案件。在「今日案件」收藏案件後，這裡會依公告截止日列出，可一鍵加入行事曆。</p>';
+  }).join(""):'<p style="margin:0;font-size:13px;color:var(--muted)">尚無已收藏且已查到截止日的案件。在「配對區」收藏案件後，這裡會依公告截止日列出，可一鍵加入行事曆。</p>';
 }
 function addCal(i){if(!requireRegistration("加入行事曆"))return;
   const [m,d,t,sub,dt,id]=CAL[i];
@@ -2922,9 +2925,9 @@ document.getElementById('trial-form').addEventListener('submit', async function(
       trialEndsAt:(sameEmail&&existing.trialEndsAt&&existing.trialEndsAt>now)?existing.trialEndsAt:now+7*864e5};
     localStorage.setItem("bid-radar-registration",JSON.stringify(reg));
     updateRegistrationUI();render();if(matchCriteria)applyMatch();
-    msg.innerHTML='<b>註冊完成，7 天免費試用已開通。</b>現在可到「今日案件」看每日精選 2 件完整內容；客服將以 email 確認 '+escH(reg.email)+'。試用期滿不自動扣款，付費方案需另外確認。';
+    msg.innerHTML='<b>註冊完成，7 天免費試用已開通。</b>現在可到「配對區」看每日精選 2 件完整內容；客服將以 email 確認 '+escH(reg.email)+'。試用期滿不自動扣款，付費方案需另外確認。';
     toast("註冊完成，試用已開通");
-    setTimeout(()=>showView("cases","cases"),900);
+    setTimeout(()=>showView("match","cases"),900);
   }catch(err){
     msg.innerHTML='註冊送出失敗，尚未開通試用。請稍後再試，或私訊官方 LINE <b>@144hombm</b> 協助註冊。';
   }
