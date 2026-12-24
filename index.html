@@ -645,6 +645,16 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 .reg-gate{margin:16px;background:linear-gradient(150deg,var(--navy),var(--navy2));color:#e8eff7;border-radius:18px;padding:22px 18px;text-align:center;box-shadow:var(--shadow)}
 .reg-gate h4{margin:0 0 8px;font-size:20px;color:#fff}.reg-gate p{margin:0 auto 14px;max-width:560px;font-size:14px;line-height:1.75}
 .reg-gate .btn{cursor:pointer}.reg-status{margin:0 16px 12px;background:#eaf4ec;border:1px solid #9fd3ae;color:#14532d;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.7;display:none}
+
+.county-browse{margin:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.county-browse h3{margin:0 0 6px;font-size:19px}.county-browse p{margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.county-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.county-row>b{width:76px;font-size:12.5px;color:var(--muted)}
+.county-btn{border:1px solid var(--line);background:#f7f9fb;border-radius:999px;padding:8px 13px;font-size:13.5px;cursor:pointer;color:#16222e}
+.county-btn.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.county-result{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.county-result h4{margin:0 0 8px;font-size:16px}.county-case{padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.65}
+.county-case a{color:var(--navy);font-weight:700;text-decoration:none}
+@media(max-width:640px){.county-row>b{width:100%}}
 </style>
 </head>
 <body data-current-view="cases">
@@ -677,6 +687,12 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 <div class="view-title" id="view-title"><div class="eyebrow">投標雷達｜分類頁面</div><h2>今日案件</h2><p>先填配對條件，再看最適合排名；關鍵字只精準比對標案名稱與機關。</p></div>
 
 <main class="page active" id="page-cases" data-page="cases" aria-label="今日案件頁面">
+<section class="county-browse" id="county-browse" aria-label="縣市瀏覽">
+  <h3>📍 不用配對，先逛縣市</h3>
+  <p><b>結論先行：</b>直接點縣市就能看該縣市今日招標案件與近半年得標廠商排行前幾名，不用先註冊、不用先配對。完整排名、建議報價與配對適合度再註冊／訂閱解鎖。</p>
+  <div id="county-list">今日公告載入後顯示各縣市件數…</div>
+  <div class="county-result" id="county-result" style="display:none"></div>
+</section>
 <section class="match-panel" id="match" aria-label="客戶配對設定">
   <h3>先填你要標的，系統幫你配對</h3>
   <p>每天新公告上千件，不用全部看。註冊試用後選好條件，下面只顯示符合的案件，並依<b>配對適合度</b>排序。</p>
@@ -1461,10 +1477,65 @@ function cardHTML(c,rank){
     </div></article>`;
 }
 
-function render(){ if(typeof renderCal==='function')try{renderCal()}catch(e){}
+
+/* ── 縣市瀏覽：不配對/未註冊也可逛，免費預覽、完整鎖方案 ── */
+let countySel="";
+const COUNTY_GROUPS=[["北部地區",["基隆市","台北市","新北市","桃園市","新竹市","新竹縣"]],["中部地區",["苗栗縣","台中市","彰化縣","南投縣","雲林縣"]],["南部地區",["嘉義市","嘉義縣","台南市","高雄市","屏東縣"]],["東部與離島",["宜蘭縣","花蓮縣","台東縣","澎湖縣","金門縣","連江縣"]]];
+function countyCounts(){const m={};CASES.forEach(c=>m[c.region]=(m[c.region]||0)+1);return m}
+function renderCountyBrowse(){
+  const el=document.getElementById("county-list");if(!el)return;
+  /* 公告未載入也先顯示縣市按鈕：得標排行不依賴今日公告，不讓使用者等 */
+  const m=countyCounts();
+  const btn=(name,label)=>`<button type="button" class="county-btn${countySel===name?" on":""}" data-county="${escH(name)}" onclick="browseCounty('${name}')">${escH(label)} (${CASES.length?(name==="全台灣"?CASES.length:(m[name]||0)).toLocaleString():"…"})</button>`;
+  el.innerHTML=`<div class="county-row">${btn("全台灣","全台灣")}${btn("其他","其他／未標明縣市・中央機關")}</div>`
+    +COUNTY_GROUPS.map(([g,cs])=>`<div class="county-row"><b>${g}</b>${cs.map(c=>btn(c,c)).join("")}</div>`).join("");
+}
+setTimeout(()=>{try{renderCountyBrowse()}catch(e){}},0);
+async function browseCounty(name){
+  countySel=name;renderCountyBrowse();
+  const box=document.getElementById("county-result");box.style.display="block";
+  const list=name==="全台灣"?CASES.slice():name==="其他"?CASES.filter(c=>c.region==="全台灣"):CASES.filter(c=>c.region===name);
+  const previewN=trialActive()?10:5;
+  const top=list.slice().sort((a,b)=>b.amount-a.amount).slice(0,previewN);
+  const totalBudget=list.reduce((a,c)=>a+(c.amount||0),0);
+  box.innerHTML=`<h4>${escH(name==="其他"?"其他／未標明縣市・中央機關":name)}：今日 ${list.length.toLocaleString()} 件${totalBudget?"・公開預算合計約 NT$"+totalBudget.toLocaleString():""}</h4>
+  <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">先看預算大的案子判斷值不值得投入；${trialActive()?"試用預覽前 "+previewN+" 件，配對排名在下方":"免費預覽前 "+previewN+" 件，註冊試用看配對排名與建議報價"}。</p>`
+  +(top.length?top.map(c=>`<div class="county-case"><b>${escH(c.type)}標</b>｜${c.sourceUrl?`<a href="${escH(c.sourceUrl)}" target="_blank" rel="noopener">${escH(c.title)}</a>`:escH(c.title)}<br><span style="color:var(--muted)">${escH(c.org)}・${escH(c.budget)}・${escH(c.left)}</span></div>`).join(""):`<p>今日此縣市沒有招標公告，換鄰近縣市看看。</p>`)
+  +`<div id="county-winners" style="margin-top:14px"><h4>近半年得標廠商排行（載入中…）</h4><p style="font-size:13px;color:var(--muted)">彙總公開決標公告，幫你先知道這縣市平常誰在得標、競爭強不強。</p></div>`
+  +(trialActive()?"":`<button class="btn gold" style="margin-top:12px" onclick="goToId('trial')">免費註冊試用，看完整排名與建議報價</button>`);
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+  try{
+    const rows=await radarPeriodRows("2026H2");
+    const key=name==="全台灣"?"":name==="其他"?null:name.replace("台","臺");
+    const alt=name.replace("臺","台");
+    const vendors=new Map();let hits=0;
+    for(const r of rows){
+      const agency=r.unit_name||"",title=(r.brief&&r.brief.title)||"";
+      if(key!==null&&key!==""&&!(agency.includes(key)||agency.includes(alt)||title.includes(key)||title.includes(alt)))continue;
+      if(key===null&&COUNTIES.some(c=>agency.includes(c)||agency.includes(c.replace("台","臺"))))continue;
+      hits++;
+      radarCompanies(r).filter(v=>v.win).forEach(v=>{
+        if(!vendors.has(v.name))vendors.set(v.name,{name:v.name,wins:0,agencies:new Map()});
+        const x=vendors.get(v.name);x.wins++;x.agencies.set(agency,(x.agencies.get(agency)||0)+1);
+      });
+    }
+    const ranked=[...vendors.values()].sort((a,b)=>b.wins-a.wins);
+    const showN=planLevel()>=2?10:trialActive()?5:3;
+    const w=document.getElementById("county-winners");if(!w||countySel!==name)return;
+    w.innerHTML=`<h4>近半年得標廠商排行（${escH(name)}・決標 ${hits.toLocaleString()} 件）</h4>`
+      +(ranked.length?ranked.slice(0,showN).map((v,i)=>{const t=[...v.agencies.entries()].sort((a,b)=>b[1]-a[1])[0];
+        return `<div class="county-case"><b>${i+1}. ${escH(v.name)}</b>・得標 ${v.wins} 次<br><span style="color:var(--muted)">常得標：${escH(t?t[0]:"—")}${t?"（"+t[1]+" 次）":""}</span></div>`}).join("")
+        +`<p style="font-size:13px;color:var(--muted)">${planLevel()>=2?"專業版顯示前 10 名。":"免費預覽前 "+showN+" 名（共 "+ranked.length.toLocaleString()+" 家得標廠商）；完整排行、得標率與對手分析為專業版功能。"}判讀：次數高代表對手在地經驗強，投標前評估避開正面對決或用專長差異化。</p>`
+        :`<p>近半年此範圍公開決標樣本不足，暫時排不出來。</p>`);
+  }catch(e){
+    const w=document.getElementById("county-winners");if(w)w.innerHTML=`<h4>近半年得標廠商排行</h4><p style="font-size:13px">決標資料載入未完成，請稍後再點一次此縣市（今日案件預覽不受影響）。</p>`;
+  }
+}
+
+function render(){ if(typeof renderCountyBrowse==='function')try{renderCountyBrowse()}catch(e){} if(typeof renderCal==='function')try{renderCal()}catch(e){}
   if(!trialActive()){
     const r=getRegistration();
-    $("#cards").innerHTML='<div class="reg-gate"><h4>'+(r?"7 天試用已到期":"先註冊，才能開始試用")+'</h4><p>'+(r?"試用期間已結束。選擇付費方案後由客服確認開通，不會自動扣款。":"註冊不用先付款，送出後立即開通 7 天：每日精選 2 件完整內容、配對排名、折數與成本估算體驗。未註冊只能看方案、書籍與合作說明。")+'</p><button class="btn gold" onclick="goToId(\'trial\')">'+(r?"看付費方案":"免費註冊試用 7 天")+'</button></div>';
+    $("#cards").innerHTML='<div class="reg-gate"><h4>'+(r?"7 天試用已到期":"先註冊，才能開始試用")+'</h4><p>'+(r?"試用期間已結束。選擇付費方案後由客服確認開通，不會自動扣款。":"註冊不用先付款，送出後立即開通 7 天：每日精選 2 件完整內容、配對排名、折數與成本估算體驗。未註冊可先逛上方縣市瀏覽（今日案件預覽＋得標排行前3名），註冊再看配對排名。")+'</p><button class="btn gold" onclick="goToId(\'trial\')">'+(r?"看付費方案":"免費註冊試用 7 天")+'</button></div>';
     $("#empty").style.display="none";const sum0=$("#search-summary");if(sum0)sum0.style.display="none";return matchCount(matchCriteria);
   }
   const q=$("#q").value.trim();
@@ -2236,7 +2307,7 @@ async function loadLiveCases(){
     document.getElementById("stat-score").innerHTML=(mapped[0]?mapped[0].score:0)+"<small> 分</small>";
     document.getElementById("stat-urgent").innerHTML="—<small> 件</small>";
     st.innerHTML="<b>今日公告已更新：</b>"+usedDate.slice(0,4)+"/"+usedDate.slice(4,6)+"/"+usedDate.slice(6,8)
-      +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"測試帳號：全部適合案件已解鎖":"免費試用測試帳號：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"試用每日精選前 2 件完整內容":"註冊才能看精選案件")
+      +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"測試帳號：全部適合案件已解鎖":"免費試用測試帳號：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"試用每日精選前 2 件完整內容":"縣市可直接瀏覽，註冊看配對排名")
       +(ADMIN?"，主席測試模式全部解鎖":"")+"。截止日以原始公告為準。";
     render(); if(pendingMatch){pendingMatch=false;applyMatch();} enrichTopDetails(mapped.slice(0,3));
   }catch(e){
