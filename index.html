@@ -163,9 +163,9 @@ main{padding:8px 16px 0}
 .lim{color:var(--amber);font-weight:700;font-size:12.5px}
 
 /* ── Pricing ────────────────────────────── */
-.plans{display:grid;gap:13px}
+.plans{display:grid;gap:13px;align-items:stretch}
 .plan{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;
-  border:1.5px solid var(--line);position:relative}
+  border:1.5px solid var(--line);position:relative;display:flex;flex-direction:column;height:100%}
 .plan.reco{border-color:var(--gold);background:linear-gradient(180deg,#fffdf4,#fff)}
 .reco-badge{position:absolute;top:-11px;right:16px;background:linear-gradient(145deg,var(--gold2),var(--gold));
   color:var(--navy);font-size:11.5px;font-weight:900;border-radius:999px;padding:4px 12px;letter-spacing:1px}
@@ -178,7 +178,7 @@ main{padding:8px 16px 0}
 .plan li{display:flex;gap:8px;line-height:1.5}
 .plan li::before{content:"✓";color:var(--green);font-weight:900;flex:none}
 .plan li b{color:var(--navy)}
-.plan .btn{width:100%;padding:14px;font-size:15.5px}
+.plan .btn{width:100%;padding:14px;font-size:15.5px;margin-top:auto}
 .toggle{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;
   width:fit-content;margin:0 auto 14px;box-shadow:var(--shadow)}
 .toggle button{border:0;background:none;border-radius:999px;padding:8px 20px;font-size:13.5px;font-weight:700;color:var(--muted)}
@@ -374,13 +374,13 @@ main{padding:8px 16px 0}
 .notice b{color:var(--navy)}
 
 /* ── Company cooperation form ── */
-.coop-form{margin:0 16px 16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.coop-form{margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
 .coop-form p{margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--muted)}
 .coop-form label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
 .coop-form input,.coop-form select,.coop-form textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;box-sizing:border-box;background:#fff}
 .coop-form .consent{display:flex;gap:8px;font-size:13px;font-weight:400;line-height:1.6;margin:12px 0}
 .coop-form .consent input{width:auto;margin-top:3px;flex:none}
-.coop-cta{display:block;margin:14px 16px 0;text-align:center;text-decoration:none;box-sizing:border-box}
+.coop-cta{display:block;margin:14px 0 0;text-align:center;text-decoration:none;box-sizing:border-box}
 @media(min-width:900px){.coop-form{max-width:860px;margin:0 auto 20px;padding:28px}.coop-form p{font-size:16px}.coop-form label{font-size:15px}.coop-form input,.coop-form select,.coop-form textarea{font-size:16px;padding:13px}.coop-cta{max-width:860px;margin:18px auto 0}}
 .foot{padding:20px 6px 6px;text-align:center;font-size:11.5px;color:#40536a;line-height:1.8}
 
@@ -444,7 +444,7 @@ main{padding:8px 16px 0}
   .compare th{font-size:16px}
   .compare td:first-child,.compare th:first-child{padding-left:24px}
   .lim{font-size:15px}
-  .plans{grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+  .plans{grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
   .plan{padding:26px;border-radius:22px}
   .plan h4{font-size:20px}
   .plan .sub{font-size:15px}
@@ -569,7 +569,46 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 .promo-banner .steps{display:grid;gap:8px;margin-top:12px}
 .promo-banner .steps span{background:rgba(255,255,255,.1);border-radius:11px;padding:9px 12px;font-size:13px}
 @media(min-width:900px){.promo-banner{margin:0 52px 18px}.promo-banner .steps{grid-template-columns:repeat(3,1fr)}.plans{grid-template-columns:repeat(4,1fr)!important}}
-.plan.enterprise{border-color:var(--navy);background:linear-gradient(180deg,#102a4a,#fff 42%)}
+.plan.enterprise{border-color:var(--gold);background:linear-gradient(180deg,#102a4a,#0b2340);color:#fff}
+.plan.enterprise h4{color:#fff}
+.plan.enterprise .sub{color:#d6e2f0}
+.plan.enterprise .price b{color:#fff}
+.plan.enterprise .price span{color:#d6e2f0}
+.plan.enterprise ul{color:#e6eef7}
+.plan.enterprise li::before{color:var(--gold2)}
+.plan.enterprise li b{color:var(--gold2)}
+/* ── 得標折數分析：清爽淺色卡 ── */
+.bd.disc-card{background:linear-gradient(180deg,#fffdf6,#fff 55%);color:var(--ink);border:1.5px solid var(--line);border-top:4px solid var(--gold)}
+.bd.disc-card::after{display:none}
+.disc-card .bd-head h4{color:var(--navy)}
+.disc-lead{margin:8px 0 0;font-size:14px;line-height:1.7;color:#33475e;position:relative;z-index:1}
+.disc-lead b{color:var(--navy)}
+.disc-how{margin:10px 0 0;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:10px 13px;position:relative;z-index:1}
+.disc-how summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--navy2)}
+.disc-how p{margin:8px 0 2px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.disc-inputs{display:grid;gap:10px;margin:14px 0 0;position:relative;z-index:1}
+.disc-inputs label{font-size:12.5px;font-weight:800;color:var(--navy);display:block}
+.disc-inputs input,.disc-inputs select{width:100%;margin-top:5px;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink);box-sizing:border-box}
+.disc-inputs input:focus,.disc-inputs select:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
+@media(min-width:900px){.disc-inputs{grid-template-columns:2fr 1fr 1.2fr}.disc-lead{font-size:16px}}
+.disc-card .radar-status{color:var(--muted)}
+.disc-concl{margin:14px 0 10px;font-size:15px;line-height:1.65;color:#33475e}
+.disc-concl b{color:var(--navy);font-size:17px}
+.disc-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 14px}
+.disc-tier{background:#f7f9fc;border:1.5px solid var(--line);border-radius:14px;padding:13px 8px;text-align:center}
+.disc-tier.mid{background:linear-gradient(180deg,#fff7d6,#fffdf4);border-color:var(--gold);box-shadow:0 4px 14px rgba(201,162,39,.18)}
+.disc-tier span{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px}
+.disc-tier.mid span{color:#8a6d00}
+.disc-tier b{display:block;font-size:21px;color:var(--navy);line-height:1.2}
+.disc-tier small{display:block;margin-top:4px;font-size:11.5px;color:var(--muted);line-height:1.45;word-break:break-all}
+@media(min-width:900px){.disc-tier b{font-size:27px}.disc-tier{padding:17px 12px}.disc-concl{font-size:16.5px}}
+.disc-card .radar-table{background:#fff;border:1px solid var(--line);border-radius:13px;padding:2px 10px;margin:0 0 12px}
+.disc-card .radar-table th{color:var(--navy2);background:var(--blue-bg);white-space:nowrap}
+.disc-card .radar-table td{color:#33475e}
+.disc-card .verdict{color:#5b4a08;background:#fdf3d7;border:1.5px solid #e8c85a;border-radius:13px;padding:13px 14px}
+.disc-card .verdict b{color:#6b5200}
+.bd.disc-card .bd-note{color:var(--muted)}
+.disc-card #disc-result p b{color:var(--navy)}
 .compare{overflow-x:auto}.compare table{min-width:640px}
 .match-panel{margin:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
 .match-panel h3{margin:0 0 6px;font-size:19px}.match-panel p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.7}
@@ -644,7 +683,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 
 .reg-gate{margin:16px;background:linear-gradient(150deg,var(--navy),var(--navy2));color:#e8eff7;border-radius:18px;padding:22px 18px;text-align:center;box-shadow:var(--shadow)}
 .reg-gate h4{margin:0 0 8px;font-size:20px;color:#fff}.reg-gate p{margin:0 auto 14px;max-width:560px;font-size:14px;line-height:1.75}
-.reg-gate .btn{cursor:pointer}.reg-status{margin:0 16px 12px;background:#eaf4ec;border:1px solid #9fd3ae;color:#14532d;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.7;display:none}
+.reg-gate .btn{cursor:pointer}.reg-status{margin:0 0 12px;background:#eaf4ec;border:1px solid #9fd3ae;color:#14532d;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.7;display:none}
 
 .county-browse{margin:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
 .county-browse h3{margin:0 0 6px;font-size:19px}.county-browse p{margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--muted)}
@@ -655,6 +694,103 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 .county-result h4{margin:0 0 8px;font-size:16px}.county-case{padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.65}
 .county-case a{color:var(--navy);font-weight:700;text-decoration:none}
 @media(max-width:640px){.county-row>b{width:100%}}
+
+/* ── 全站美編定版：清爽淺色、邊距對齊、層次一致 ── */
+.county-browse,.match-panel{margin:16px 0}
+.promo-banner{margin:0 0 14px;background:linear-gradient(180deg,#fffdf6,#fff);color:var(--ink);border:1.5px solid var(--line);border-top:4px solid var(--gold);box-shadow:var(--shadow)}
+.promo-banner h4{color:var(--navy)}
+.promo-banner p{color:#33475e}
+.promo-banner .steps span{background:#f7f9fc;border:1px solid var(--line);color:#33475e}
+.promo-banner .steps b{color:var(--navy)}
+@media(min-width:900px){.promo-banner{margin:0 0 18px}.county-browse{margin:20px 0;padding:24px}.match-panel{margin:20px 0}}
+.bd{background:linear-gradient(180deg,#fffdf6,#fff 55%);color:var(--ink);border:1.5px solid var(--line);border-top:4px solid var(--gold)}
+.bd::after{display:none}
+.bd-head h4{color:var(--navy)}
+.bd-sub{color:#40536a;max-width:760px}
+.bd-case{background:#f7f9fc;border-color:var(--line);color:#33475e}
+.bd-case b{color:var(--navy)}
+.bd-block>h5{color:var(--navy)}
+.bd-block>h5 span{color:var(--muted)}
+.rank-row{background:#f7f9fc;border-color:var(--line)}
+.rank-no{background:var(--navy);color:#fff}
+.rank-main span{color:var(--muted)}
+.rank-num b{color:var(--navy)}
+.rank-num span{color:var(--muted)}
+.strength{background:#f7f9fc;border-color:var(--line)}
+.srow{color:#40536a}.srow .bar{background:#e8edf3}.srow b{color:var(--navy)}
+.bd .verdict{color:#33475e}.bd .verdict b{color:var(--navy)}
+.pr{background:#f7f9fc;border-color:var(--line)}
+.pr.mid{background:linear-gradient(180deg,#fff7d6,#fffdf4)}
+.pr span{color:var(--muted)}.pr.mid span{color:#8a6d00}
+.pr b{color:var(--navy)}.pr small{color:var(--muted)}
+.bd .bd-note{color:var(--muted)}
+.bd .radar-status{color:var(--muted)}
+.bd .radar-table{background:#fff;border:1px solid var(--line);border-radius:13px;padding:2px 10px}
+.bd .radar-table th{color:var(--navy2);background:var(--blue-bg);white-space:nowrap}
+.bd .radar-table td{color:#33475e}
+.feature.wide{background:linear-gradient(180deg,#fffdf6,#fff);color:var(--ink);border:1.5px solid var(--gold)}
+.feature.wide h4{color:var(--navy)}.feature.wide p{color:#40536a}
+.feature.wide .ico{background:var(--amber-bg);color:#8a6d00}
+.pro-lock-note{background:#fdf8e7;border:1px solid #eadfae;color:#5c4d12}
+.pro-lock-note b{color:var(--navy)}.pro-lock-note svg{color:#8a6d00}
+.quote-result{background:linear-gradient(180deg,#fff7d6,#fffdf4);color:var(--ink);border:1.5px solid var(--gold)}
+.quote-result span{color:var(--muted)}.quote-result b{color:var(--navy)}.quote-result p{color:#40536a}
+.ce-verdict{background:linear-gradient(180deg,#fffdf6,#fff);color:#33475e;border:1.5px solid var(--gold)}
+.ce-verdict b{color:var(--navy)}
+.reg-gate{background:linear-gradient(180deg,#fffdf6,#fff);color:#33475e;border:1.5px solid var(--gold);margin:16px 0}
+.reg-gate h4{color:var(--navy)}
+.tools{align-items:stretch}
+.tool{display:flex;flex-direction:column;height:100%}
+.compare table{table-layout:fixed}
+.compare th:first-child,.compare td:first-child{width:27%}
+.compare th,.compare td{overflow-wrap:anywhere}
+.sec-head span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view-title{padding:16px 18px}
+@media(min-width:900px){
+  .view-title{padding:18px 24px}
+  .compare th,.compare td{padding:13px 12px}
+  .bd-sub{font-size:15.5px}
+  .sec-head{margin:30px 2px 14px}
+}
+@media(max-width:560px){.sec-head span{display:none}.sec-head a{margin-left:auto}}
+
+/* ── 配色定版：米白底・深藍點綴・淡金輔助 ── */
+:root{--bg:#faf7f0;--line:#e7dfd0;--blue-bg:#f1ead9;--shadow:0 6px 22px rgba(90,72,30,.07),0 1px 3px rgba(90,72,30,.05)}
+body{background:linear-gradient(160deg,#f3ecdc,#faf7f0 45%,#f6f0e2)}
+.app{background:var(--bg);box-shadow:0 0 60px rgba(90,72,30,.16)}
+header{background:linear-gradient(150deg,#fffdf6,#f7f0df);color:var(--ink);border-bottom:1px solid var(--line)}
+header::after{border-color:rgba(201,162,39,.18)}
+.brand h1{color:var(--navy)}
+.brand p{color:#8a7a52}
+.plan-badge{background:#fff;border-color:var(--line);color:#40536a}
+.plan-badge b{color:#8a6d00}
+.hero h2{color:var(--navy)}
+.hero h2 em{color:#a07c1f}
+.hero p{color:#40536a}
+.stat{background:#fff;border-color:var(--line)}
+.stat b{color:var(--navy)}
+.stat b small{color:#a07c1f}
+.stat span{color:var(--muted)}
+.cat-tabs{background:rgba(250,247,240,.97);border-bottom-color:var(--line);box-shadow:0 8px 22px rgba(90,72,30,.07)}
+.cat-tabs button{border-color:#ddd2ba}
+.view-title{border-color:var(--line)}
+.btn.gold{background:linear-gradient(145deg,#ecd27a,#d9b84a)}
+.compare th{background:#f7f2e4}
+.compare th.pro{background:linear-gradient(145deg,#ecd27a,#d9b84a);color:var(--navy)}
+.bd .radar-table th,.disc-card .radar-table th{background:#f7f2e4}
+.plan.enterprise{border:2px solid var(--gold);background:linear-gradient(180deg,#fff8e1,#fffdf6);color:var(--ink)}
+.plan.enterprise h4{color:var(--navy)}
+.plan.enterprise .sub{color:var(--muted)}
+.plan.enterprise .price b{color:var(--navy)}
+.plan.enterprise .price span{color:var(--muted)}
+.plan.enterprise ul{color:#3d4f63}
+.plan.enterprise li::before{color:#a07c1f}
+.plan.enterprise li b{color:#8a6d00}
+.chip.on{background:var(--navy)}
+.county-btn.on{background:var(--navy)}
+.tag{background:var(--blue-bg);color:#6b5a26}
+.meta,.bv-grid div{background:#faf6ec}
+.card,.tool,.feature,.compare,.county-browse,.match-panel{border-color:var(--line)}
 </style>
 </head>
 <body data-current-view="cases">
@@ -668,7 +804,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
   </div>
   <div class="hero">
     <h2>今天有 <em id="hero-count">… 件</em> 招標公告<br>註冊後幫你配對</h2>
-    <p>每天公告上千件。先免費註冊試用，再填類型、金額與地區，系統只配對適合你的，不用自己翻採購網。<b>分數是「這案跟你的條件有多合」</b>，不是案件好壞。</p>
+    <p>填好條件，只看適合你的案。<b>分數＝與你的條件多合</b>，不是案件好壞。</p>
   </div>
   <div class="stats">
     <div class="stat"><b id="stat-pool">…<small> 件</small></b><span>今日招標公告</span></div>
@@ -689,14 +825,14 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 <main class="page active" id="page-cases" data-page="cases" aria-label="今日案件頁面">
 <section class="county-browse" id="county-browse" aria-label="縣市瀏覽">
   <h3>📍 不用配對，先逛縣市</h3>
-  <p><b>結論先行：</b>直接點縣市就能看該縣市今日招標案件與近半年得標廠商排行前幾名，不用先註冊、不用先配對。完整排名、建議報價與配對適合度再註冊／訂閱解鎖。</p>
+  <p>點縣市直接看今日案件＋得標排行，不用先註冊配對。</p>
   <div id="county-list">今日公告載入後顯示各縣市件數…</div>
   <div class="county-result" id="county-result" style="display:none"></div>
 </section>
 <section class="match-panel" id="match" aria-label="客戶配對設定">
   <h3>先填你要標的，系統幫你配對</h3>
   <p>每天新公告上千件，不用全部看。註冊試用後選好條件，下面只顯示符合的案件，並依<b>配對適合度</b>排序。</p>
-  <div class="direct-note" style="margin:0 0 12px"><b>74 分是什麼意思？</b>滿分 100，是系統拿這案跟<b>你填的條件</b>比對的結果：公司專長 40 分＋標案類型 20 分＋預算帶 20 分＋地區 20 分。74 分代表「蠻合你的條件、值得先看」，不是保證得標，也不是案件品質分數。還沒填條件時，先用預設專長（水利水保／設計監造）估算；你改了條件，分數會跟著重算。</div>
+  <div class="direct-note" style="margin:0 0 12px"><b>分數怎麼算？</b>專長 40＋類型 20＋預算 20＋地區 20＝100。分數高＝合你的條件、值得先看，不保證得標。</div>
   <div class="score-legend"><span>85+ 優先看</span><span>75–84 很值得看</span><span>60–74 可觀察</span><span>60 以下 較不合</span></div>
   <div class="match-grid">
     <div><label>標案類型（可複選）</label><div class="match-types">
@@ -750,7 +886,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
     <button class="btn" onclick="clearMatch()">清除條件</button>
     <button class="btn primary" onclick="goToId('trial')">先註冊・免費試用 7 天</button>
   </div>
-  <p style="margin:10px 0 0;font-size:12.5px">同義詞系統會自動分辨：選「水土保持」也會認水保、出流管制、邊坡、截排水；選「土木營造」也認土木包工業、營造、土木工程——不同公司寫法不同，配到同一類。</p>
+  <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">同義詞自動分辨（水保＝水土保持、出流管制等）。</p>
   <div class="match-result" id="match-result"></div>
 </section>
 
@@ -782,7 +918,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
   <div class="sec-head" id="bigdata"><h3>大數據分析</h3><span>依下方決標資料即時查詢</span></div>
   <section class="bd" aria-label="大數據分析">
     <div class="bd-head"><h4>競爭與報價大數據</h4><span class="bd-pro">專業版</span></div>
-    <p class="bd-sub">所有分析都來自政府電子採購網公開決標公告：點任一案件卡的「機關得標排名」看該機關得標次數排行，點「本案折數」看歷史決標折數，或用下方決標雷達輸入關鍵字／廠商即時查詢。沒有查詢就不顯示數字，不放預先寫好的案例。</p>
+    <p class="bd-sub">公開決標即時查詢：查關鍵字或廠商，看誰常得標、幾折得標。</p>
     <div class="quote-actions">
       <a class="btn gold" style="text-align:center;text-decoration:none;box-sizing:border-box" href="#radar">用決標雷達查詢</a>
       <a class="btn primary" style="text-align:center;text-decoration:none;box-sizing:border-box" href="#discount">看得標折數分析</a>
@@ -792,7 +928,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
   <div class="sec-head" id="radar"><h3>決標雷達 Radar</h3><span>即時查詢・得標次數分析</span></div>
   <section class="bd" aria-label="決標雷達 Radar 得標次數分析">
     <div class="bd-head"><h4>招標雷達・決標開發</h4><span class="bd-pro">Radar</span></div>
-    <p class="bd-sub">整合決標雷達資料庫：免採購網會員，直接查公開決標資料，彙總廠商過往得標次數、投標次數、得標率、常得標機關與最近案件。不公開廠商聯絡資訊。</p>
+    <p class="bd-sub">查廠商得標次數、得標率與常得標機關。不公開聯絡資訊。</p>
     <div class="radar-tools">
       <input id="radar-q" type="search" placeholder="輸入關鍵字或廠商名稱，例：排水工程" aria-label="雷達查詢關鍵字">
       <select id="radar-mode" aria-label="查詢方式"><option value="title">依標案關鍵字</option><option value="company">依廠商名稱</option><option value="date">依日期（今日公告）</option></select>
@@ -823,19 +959,22 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
   </section>
 
   <div class="sec-head" id="discount"><h3>得標折數分析（進階查詢）</h3><span>平常點案件卡「本案折數」即可</span></div>
-  <section class="bd" aria-label="得標折數分析">
-    <div class="bd-head"><h4>這個機關通常幾折得標？</h4><span class="bd-pro">標示版</span></div>
-    <p class="bd-sub">以近一年 168,885 筆同時有預算與決標金額的公開決標資料計算：<b>折數＝決標金額÷預算金額</b>（97% 就是約九七折得標；100% 代表決標金額等於預算，通常是議價、限制性招標或單一投標以底價決標，沒有競爭折讓，這種機關的折數就失去報價參考意義，系統會自動改看工程類／同類別對照）。輸入機關與預算，看折數分布與投標家數情境。</p>
-    <div class="radar-tools">
-      <input id="disc-agency" list="disc-agencies" type="search" placeholder="機關名稱，例：高雄市政府水利局" aria-label="機關名稱">
+  <section class="bd disc-card" aria-label="得標折數分析">
+    <div class="bd-head"><h4>這個機關通常幾折得標？</h4><span class="bd-pro">近一年 168,885 筆</span></div>
+    <p class="disc-lead"><b>先估投標家數，再定報價。</b>輸入機關與預算，馬上看積極／錨點／保利潤三檔金額；家數越多，折數通常越低。</p>
+    <details class="disc-how"><summary>折數怎麼算？100% 代表什麼？</summary>
+    <p><b>折數＝決標金額÷預算金額</b>，97% 就是約九七折得標。100% 代表決標金額等於預算，通常是議價、限制性招標或單一投標以底價決標，沒有競爭折讓——這種機關的折數失去報價參考意義，系統會自動改看工程類／同類別對照。資料為近一年同時有預算與決標金額的公開決標。</p></details>
+    <div class="disc-inputs">
+      <label>機關名稱（留空看全台）<input id="disc-agency" list="disc-agencies" type="search" placeholder="例：高雄市政府水利局" aria-label="機關名稱"></label>
       <datalist id="disc-agencies"></datalist>
-      <select id="disc-cat" aria-label="案件類型"><option>全部案件</option><option selected>工程</option><option>排水</option><option>道路</option><option>水利</option><option>設計</option><option>監造</option><option>維修</option><option>採購</option></select>
-      <input id="disc-budget" type="number" min="0" step="10000" placeholder="預算金額（元），例：5000000" aria-label="預算金額">
+      <label>案件類型<select id="disc-cat" aria-label="案件類型"><option>全部案件</option><option selected>工程</option><option>排水</option><option>道路</option><option>水利</option><option>設計</option><option>監造</option><option>維修</option><option>採購</option></select></label>
+      <label>預算金額（元）<input id="disc-budget" type="number" min="0" step="10000" placeholder="例：5000000" aria-label="預算金額"></label>
     </div>
     <button class="btn gold" style="width:100%;margin-top:12px" onclick="runDiscount()">分析折數與報價錨點</button>
     <p class="radar-status" id="disc-status">機關留空則看所選類型全台統計；機關有資料時以該機關近一年統計為主。</p>
     <div id="disc-result"></div>
-    <p class="bd-note"><b>標示說明：</b>現有公開資料未含「決標方式」欄位，本分析未分最低標／最有利標，含議價與單一投標案件，折數可能偏高；最有利標請以評選重點判讀、不要只看折數。僅供歷史報價錨點，不保證得標；樣本少時請謹慎參考。資料更新至 2026-12-21。</p>
+    <details class="disc-how"><summary>判讀限制與資料來源</summary>
+    <p>現有公開資料未含「決標方式」欄位，本分析未分最低標／最有利標，含議價與單一投標案件，折數可能偏高；最有利標請以評選重點判讀、不要只看折數。僅供歷史報價錨點，不保證得標；樣本少時請謹慎參考。資料更新至 2026-12-21。</p></details>
   </section>
 
   <div class="sec-head" id="bid-analysis"><h3>投標分析方法</h3><span>平常點案件卡「本案投標分析」</span></div>
@@ -1052,7 +1191,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 <main class="page" id="page-matching" data-page="matching" aria-label="廠商配對區頁面">
   <section class="promo-banner" aria-label="廠商配對區入口">
     <h4>廠商配對區｜找下包・接案・共同投標</h4>
-    <p>像 PRO360 那樣發需求、找廠商，但我們是<b>訂閱制、不抽案件費</b>：廠商登記看匿名需求，訂閱會員交換聯絡。平台先審查統編，雙方同意才給聯絡方式。</p>
+    <p><b>訂閱制、不抽案件費。</b>先審查統編，雙方同意才交換聯絡。</p>
     <div class="steps"><span><b>1 發需求</b>　得標後找下包／協力</span><span><b>2 廠商登記</b>　廠商進池看摘要</span><span><b>3 訂閱聯絡</b>　499 每月1次・1,999 每月3次</span></div>
     <a class="btn gold" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:12px" href="#/matching" onclick="showView('matching','matching');return false">開始發需求／登記 ›</a>
   </section>
@@ -1079,7 +1218,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
         <h4>廠商登記進池</h4><span class="plan-tag pro">登記審查</span></div>
       <div class="pro-lock-note">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        <span><b>廠商登記進池、看匿名需求摘要；訂閱才能交換聯絡。</b>標準版 NT$499 每月 1 次、專業版 NT$1,999 每月 3 次優先配對，超過次數單次 NT$399 加購。平台先審查（統編查核），匿名先行、雙方同意才交換聯絡，聯絡資料不公開。</span>
+        <span><b>登記看匿名摘要；訂閱交換聯絡</b>（499 每月1次／1,999 每月3次，超額單次 399）。先審查統編，雙方同意才給聯絡。</span>
       </div>
       <div class="form-grid">
         <div class="field"><label for="vendor-company">公司／廠商名稱</label>
@@ -1143,12 +1282,12 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 <article class="plan"><h4>專業版</h4><p class="sub">情報＋投標判斷</p><div class="price"><b>NT$1,999</b><span>/ 月</span></div><ul><li>標準版全部功能</li><li>投標判讀・報價建議</li><li>空白標單 AI 成本估算・利潤粗估</li><li>得標次數完整分析</li><li>下包配對每月 3 次交換聯絡・優先排序</li><li>超過次數單次 NT$399 加購</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn primary" onclick="subscribe('專業版')">先註冊試用 7 天</button></article>
 <article class="plan enterprise"><span class="reco-badge">VIP</span><h4>企業版</h4><p class="sub">大數據全解鎖・團隊使用</p><div class="price"><b>NT$4,999</b><span>/ 月</span></div><ul><li>專業版全部功能</li><li>對手情報與可能投標對手預測</li><li>得標折數完整版（分布・家數情境・報價錨點）</li><li>機關商機預測・AI 決策報告每月 10 份</li><li>5 席團隊帳號・下包交換每月 10 次</li><li><b>年繳 NT$49,999</b>（約83折）</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn gold" onclick="subscribe('企業版')">先註冊試用 7 天</button></article>
 </div>
-<p style="margin:0 16px 12px;font-size:12.5px;line-height:1.7;color:var(--muted)">付費方案由客服確認後開通；企業版對手預測、AI 決策報告與團隊席次分批開通，付款前以書面確認當時可用範圍。</p>
+<p style="margin:12px 2px;font-size:12.5px;line-height:1.7;color:var(--muted)">付費方案由客服確認後開通；企業版對手預測、AI 決策報告與團隊席次分批開通，付款前以書面確認當時可用範圍。</p>
 <a class="btn primary coop-cta" href="#cooperate">公司合作洽談・寫信給我們 ›</a>
 <div class="sec-head" id="trial"><h3>註冊並開始 7 天免費試用</h3><span>不需先付款・不自動扣款</span></div>
   <div class="reg-status" id="reg-status"></div>
-  <form id="trial-form" style="margin:0 16px 16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)">
-    <p style="margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--muted)">先完成註冊才能使用試用：送出後立即在此裝置開通 7 天試用，註冊資料同時寄到平台，客服再以 email 確認。試用期滿不自動扣款；要訂閱付費方案再由客服確認，付款資訊私下提供、不公開。換裝置時請用同一 email 聯絡客服協助。</p>
+  <form id="trial-form" style="margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)">
+    <p style="margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--muted)">送出立即開通 7 天試用，不自動扣款。付費開通由客服 email 確認。</p>
     <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">試用後想了解的方案 *</label>
     <select name="方案" id="trial-plan" required style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px">
       <option value="免費試用7天">先免費試用 7 天</option>
@@ -1178,7 +1317,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 
 <div class="sec-head" id="cooperate"><h3>公司合作洽談</h3><span>寫信進來討論</span></div>
   <form id="coop-form" class="coop-form">
-    <p>公司想談企業訂閱、顧問合作、下包媒合或通路合作，直接在這裡寫信給我們。送出後信件會寄到公司信箱，我們確認內容後以 email 回覆討論；合作內容、價格與時程以雙方書面確認為準。</p>
+    <p>企業訂閱、顧問或通路合作，寫信給我們，email 回覆。</p>
     <label for="coop-type">合作類型 *</label>
     <select id="coop-type" name="合作類型" required>
       <option value="">請選擇</option>
@@ -2218,6 +2357,13 @@ function discAgencyBlock(d,agencyTitle,main,cat,budget){
     +"<p style='margin:10px 0 4px'><b>改看對照："+escH(cmpCat)+"類全台（近一年）</b></p>"+discTable(cmpCat+"類全台",cmp,budget)
     +"<p style='margin:10px 0 4px'><b>原機關資料（僅供對照，不作報價錨點）："+escH(agencyTitle)+"</b></p>"+discTable(agencyTitle,main,budget);
 }
+function discTierCards(st,budget,label){
+  if(!st)return '';
+  const amt=p=>budget?('約 NT$'+Math.round(budget*p/100).toLocaleString()):'填預算看金額';
+  const tier=(name,p,note,mid)=>'<div class="disc-tier'+(mid?' mid':'')+'"><span>'+name+'</span><b>'+p+'%</b><small>'+amt(p)+'<br>'+note+'</small></div>';
+  return '<p class="disc-concl"><b>'+escH(label)+'：通常約 '+st.median+'% 得標</b>（近一年 '+st.n.toLocaleString()+' 筆，P25–P75 為 '+st.p25+'%–'+st.p75+'%）。先估投標家數，再對照下方情境表定錨點。</p>'
+    +'<div class="disc-tiers">'+tier('積極 P25',st.p25,'拚價格・家數多時靠這端')+tier('錨點 中位數',st.median,'最常見得標水準',1)+tier('保利潤 P75',st.p75,'守毛利・競爭少時')+'</div>';
+}
 async function runDiscount(){if(!requireRegistration("分析折數"))return;
   const st=document.getElementById('disc-status'),out=document.getElementById('disc-result');
   st.textContent='載入近一年折數統計中…';
@@ -2233,7 +2379,9 @@ async function runDiscount(){if(!requireRegistration("分析折數"))return;
       else{main=d.agencies[key];title=key;}
     }else{main=d.categories[cat];title=cat+'（全台）';}
     const isAgency=!!(agency&&main!==d.categories[cat]);
-    out.innerHTML=(isAgency?discAgencyBlock(d,title,main,cat,budget):discTable(title,main,budget))
+    let eff=main,effLabel=title;
+    if(isAgency&&discUnreliable(main)){const cmpCat=(d.categories[cat]&&d.categories[cat].median<99)?cat:"工程";eff=d.categories[cmpCat];effLabel=cmpCat+'類全台對照';}
+    out.innerHTML=discTierCards(eff,budget,effLabel)+(isAgency?discAgencyBlock(d,title,main,cat,budget):discTable(title,main,budget))
       +'<p class="bd-note">'+DISC_DEF+'<br>判讀：先估計本案可能家數，再用對應列的 P25–中位數作積極至建議錨點；成本與利潤仍須自行核算。</p>';
     st.textContent='完成：'+title+'，近一年樣本 '+main.n.toLocaleString()+' 筆（未分決標方式）。';
   }catch(e){st.textContent='折數統計載入失敗，請稍後再試。';}
