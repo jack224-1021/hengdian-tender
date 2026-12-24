@@ -830,7 +830,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
     </div>
   </section>
 
-  <div class="direct-note" style="margin-top:12px"><b>想把投標判讀學成自己的能力？</b>恒典文化服務建議書、計畫書與水保專書，可先看精華試讀再決定；《第一次投標就上手》可於下方本頁直接選書。 <a href="https://jack224-1021.github.io/hengdian-culture/?utm_source=bid-radar&utm_medium=referral&utm_campaign=professional-books" target="_blank" rel="noopener"><b>前往恒典文化購書 ›</b></a></div>
+  <div class="direct-note" style="margin-top:12px">想把投標判讀學成自己的能力？<a href="https://jack224-1021.github.io/hengdian-culture/" target="_blank" rel="noopener"><b>前往恒典文化購書 ›</b></a></div>
 
   <div class="sec-head" id="cost-estimate"><h3>AI 成本估算・空白標單判讀</h3><span>上傳標單・算總成本・看利潤</span></div>
   <section class="tool" aria-label="AI成本估算">
@@ -917,17 +917,12 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
   </div>
 
 
-  <div class="sec-head" id="books"><h3>恒典文化・專業書籍</h3><span>投標實務・計畫書・水保</span></div>
+  <div class="sec-head" id="books"><h3>恒典文化購書</h3></div>
   <section class="tool" aria-label="恒典文化購書">
-    <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
-      <h4>恒典文化電子書</h4><span class="plan-tag">專業出版</span></div>
-    <p>投標雷達背後，是恒典長期累積的工程實務：拜訪業界專業人才、集結投標、計畫書、服務建議書與水利水保經驗編輯成書。先到恒典文化看書籍簡介與精華試讀，覺得有用再購書；也可直接在本頁選書、私訊官方 LINE 下單，確認付款後 Email 交付。</p>
+    <p>投標、計畫書與水保實務書籍，請至恒典文化看簡介與精華試讀後選購。</p>
     <div class="quote-actions" style="margin:12px 0">
-      <a class="btn gold" style="text-align:center;text-decoration:none;box-sizing:border-box" href="https://jack224-1021.github.io/hengdian-culture/?utm_source=bid-radar&utm_medium=referral&utm_campaign=professional-books" target="_blank" rel="noopener">前往恒典文化購書・看試讀 ›</a>
-      <a class="btn primary" style="text-align:center;text-decoration:none;box-sizing:border-box" href="#books">本頁直接選書</a>
+      <a class="btn gold" style="text-align:center;text-decoration:none;box-sizing:border-box" href="https://jack224-1021.github.io/hengdian-culture/" target="_blank" rel="noopener">前往恒典文化購書 ›</a>
     </div>
-    <div id="book-list"></div>
-    <div class="direct-note"><b>購書交付流程：</b>① 點「直接訂購」複製書名 → ② 私訊官方 LINE <b>@144hombm</b> 貼上書名與 Email → ③ 客服確認金額後私下提供付款資訊（不公開銀行帳號）→ ④ 確認入帳後 <b>1 個工作天內 Email 寄送</b>電子書。需要發票請下單時一併告知統編與抬頭；虛擬商品交付後原則不退費。</div>
   </section>
 
   <div class="sec-head"><h3>進階追蹤與協作</h3><span>投標團隊一起用</span></div>
@@ -1672,23 +1667,6 @@ renderAgencies();renderKeywords();renderPush();renderCal();renderTemplates();
 render();
 
 // ── Books direct / rivals / budget / doc checks / team / FAQ ──
-const BOOKS=[
- ["第一次投標就上手","從找案、判讀到送件的投標入門實務・84 頁","NT$399"],
- ["計畫書一次過審","公共工程送審實戰手冊・84 頁","NT$399"],
- ["如何撰寫服務建議書","附政府採購法精裝版・99 頁","NT$399"],
- ["水土保持與出流管制實務手冊","水保出流送審實務・78 頁","NT$399"],
- ["如何挑選房地產","輕鬆看懂好房與好地・149 頁","NT$399"],
- ["施工計畫書送審前檢查表","完整版 58 頁 426 項／含 Excel 檢查表","NT$990 起"]
-];
-document.getElementById("book-list").innerHTML=BOOKS.map(b=>`
- <div class="book"><div class="cover">${b[0].slice(0,6)}<small>恒典文化</small></div>
-  <div class="book-main"><b>${b[0]}</b><span>${b[1]}<br>電子書 PDF・Email 直接寄送</span></div>
-  <div class="book-buy"><b>${b[2]}</b><button onclick="orderBook('${b[0]}')">直接訂購</button></div></div>`).join("");
-function orderBook(name){
-  const text="我要直接訂購《"+name+"》，請提供付款資訊，交付 Email：";
-  if(navigator.clipboard)navigator.clipboard.writeText(text).catch(()=>{});
-  toast("書名已複製，私訊 LINE @144hombm 貼上即可");
-}
 const rivals=new Set(JSON.parse(localStorage.getItem("tender-rivals")||"[]"));
 function renderRivals(){
  const el=document.getElementById("rival-list");
@@ -1723,7 +1701,7 @@ function toggleCheck(i){if(!requireRegistration("使用文件檢查"))return;don
 renderChecks();
 document.getElementById("member-list").innerHTML='<p style="margin:0;font-size:13px;color:var(--muted)">尚未開通團隊帳號。企業版多席共用開通後，成員名單會顯示在這裡。</p>';
 const FAQS=[
- ["購書一定要透過蝦皮嗎？","不用。App 內選書後私訊官方 LINE @144hombm，確認付款後直接 Email 寄送，1 個工作天內交付。"],
+ ["購書去哪裡？","請至恒典文化官網選購，可先看精華試讀。"],
  ["單次服務建議書怎麼詢價？","寄信或私訊 LINE 提供案件公告與截止日，客服依規模與交期報價；專業版／企業版年繳另贈 2 次建議書＋簡報（一年內任選 2 案）。"],
  ["訂閱可以開發票嗎？","付費開通時請提供統編與抬頭，客服確認開立方式後再付款。"],
  ["情報保證得標嗎？","不保證。情報、大數據與報價範圍是決策參考，投標前請回採購網原始公告確認。"]
