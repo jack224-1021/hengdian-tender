@@ -1430,9 +1430,15 @@ function render(){ if(typeof renderCal==='function')try{renderCal()}catch(e){}
   $("#cards").innerHTML=shown.map((c,i)=>cardHTML(c,i+1)).join("")+(list.length>30?`<div class="empty" style="display:block">符合 ${list.length} 件，先顯示最適合前 30 件（已依排名排序）；加關鍵字或金額條件可縮小範圍。</div>`:"");
   $("#empty").style.display=list.length?"none":"block";
   const kw2=q||(matchCriteria&&matchCriteria.keyword)||"";$("#empty").innerHTML=filter==="fav"&&!q?"還沒有收藏的案件<br>點案件右上角書籤即可收藏":kw2?"今日公告沒有名稱／機關含「"+escH(kw2)+"」的案件<br>已精準篩選，不顯示不相關案件；可換關鍵字或清除後再看":"找不到符合的案件<br>換個關鍵字或分類試試";
+  return list.length;
 }
-
+/* 配對前先解除分類/收藏篩選，否則結果會被舊篩選藏住看起來像沒反應 */
+function resetCaseFilter(){
+  filter="all";
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f==="all"));
+}
 function applyMatch(){if(!requireRegistration("開始配對"))return;
+  try{
   const types=[...document.querySelectorAll(".m-type:checked")].map(x=>x.value);
   const [min,max]=document.getElementById("m-amount").value.split("-").map(Number);
   matchCriteria={types,min,max,region:document.getElementById("m-region").value,
@@ -1440,18 +1446,23 @@ function applyMatch(){if(!requireRegistration("開始配對"))return;
     skill:document.getElementById("m-skill").value,
     skillExtra:document.getElementById("m-skill-extra").value.trim(),
     deadline:+document.getElementById("m-deadline").value};
-  localStorage.setItem("tender-match",JSON.stringify(matchCriteria));
+  try{localStorage.setItem("tender-match",JSON.stringify(matchCriteria))}catch(e){}
   CASES.forEach(c=>rescore(c,matchCriteria));
   CASES.sort((a,b)=>b.score-a.score||b.amount-a.amount);
-  render();
-  const n=document.querySelectorAll("#cards .card").length;
+  resetCaseFilter();
+  const qEl=document.getElementById("q");if(qEl)qEl.value=matchCriteria.keyword;
+  const n=render()||0;
   const box=document.getElementById("match-result");box.style.display="block";
   const terms=skillTerms(matchCriteria.skill,matchCriteria.skillExtra);
   box.innerHTML=`<b>配對完成，分數已依你的條件重算：</b>${types.join("、")||"不限類型"}｜${document.getElementById("m-amount").selectedOptions[0].text}｜${matchCriteria.region||"全台灣"}${matchCriteria.skill?"｜專長「"+escH(matchCriteria.skill)+"」（同義詞自動分辨："+escH(terms.slice(0,8).join("、"))+"…）":""}${matchCriteria.keyword?"｜關鍵字「"+escH(matchCriteria.keyword)+"」":""}<br>今日公告符合 <b>${n} 件</b>（依配對分排序，顯示前 30 件）；85+優先看、75–84很值得看。試用期間進站即依此條件配對；付費開通後可看全部符合案件。`;
+  toast(n?("配對完成：符合 "+n+" 件，已依適合度排序"):"配對完成：今日公告無符合案件，請放寬條件");
   showView("cases","cases");
+  }catch(err){console.error("applyMatch",err);toast("配對發生錯誤，請重新整理後再試一次")}
 }
-function clearMatch(){matchCriteria=null;localStorage.removeItem("tender-match");
+function clearMatch(){matchCriteria=null;try{localStorage.removeItem("tender-match")}catch(e){}
   CASES.forEach(c=>rescore(c,null));CASES.sort((a,b)=>b.score-a.score||b.amount-a.amount);
+  resetCaseFilter();const qEl=document.getElementById("q");if(qEl)qEl.value="";
+  const mk=document.getElementById("m-keyword");if(mk)mk.value="";
   document.getElementById("match-result").style.display="none";render();toast("已清除配對條件")}
 function toggleFav(id,btn){if(!requireRegistration("收藏案件"))return;
   if(favs.has(id)){favs.delete(id);toast("已取消收藏")}else{favs.add(id);toast("已加入收藏，可在我的收藏看截止倒數")}
