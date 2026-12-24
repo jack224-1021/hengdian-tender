@@ -1311,6 +1311,8 @@ function updateRegistrationUI(){
   }
 }
 let CASES=[];
+let casesState="loading"; /* loading|ready|failed：未載入不得宣稱符合0件 */
+let pendingMatch=false;
 const favs=new Set(JSON.parse(localStorage.getItem("tender-favs")||"[]"));
 let filter="all";
 let matchCriteria=null;
@@ -1450,7 +1452,7 @@ function cardHTML(c,rank){
        </div>
        <h4>${escH(c.title)}</h4><p class="org">${escH(c.org)}${c.jobNumber?"・案號 "+escH(c.jobNumber):""}</p>
      </div>
-     <button class="fav ${fav?"on":""}" aria-label="收藏" onclick="toggleFav(${c.id},this)">
+     <button class="fav ${fav?"on":""}" aria-label="收藏" data-fav-id="${escH(c.id)}">
        <svg width="17" height="17" viewBox="0 0 24 24" fill="${fav?"currentColor":"none"}" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
      </button>
    </div>`;
@@ -1491,7 +1493,7 @@ function render(){ if(typeof renderCal==='function')try{renderCal()}catch(e){}
   if(!trialActive()){
     const r=getRegistration();
     $("#cards").innerHTML='<div class="reg-gate"><h4>'+(r?"7 天試用已到期":"先註冊，才能開始試用")+'</h4><p>'+(r?"試用期間已結束。選擇付費方案後由客服確認開通，不會自動扣款。":"註冊不用先付款，送出後立即開通 7 天：每日精選 2 件完整內容、配對排名、折數與成本估算體驗。未註冊只能看方案、書籍與合作說明。")+'</p><button class="btn gold" onclick="goToId(\'trial\')">'+(r?"看付費方案":"免費註冊試用 7 天")+'</button></div>';
-    $("#empty").style.display="none";const sum0=$("#search-summary");if(sum0)sum0.style.display="none";return;
+    $("#empty").style.display="none";const sum0=$("#search-summary");if(sum0)sum0.style.display="none";return matchCount(matchCriteria);
   }
   const q=$("#q").value.trim();
   const list=CASES.filter(c=>{
@@ -1524,29 +1526,64 @@ function resetCaseFilter(){
   filter="all";
   document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f==="all"));
 }
-function applyMatch(){if(!requireRegistration("開始配對"))return;
-  try{
+function readMatchCriteria(){
   const types=[...document.querySelectorAll(".m-type:checked")].map(x=>x.value);
   const [min,max]=document.getElementById("m-amount").value.split("-").map(Number);
-  matchCriteria={types,min,max,region:document.getElementById("m-region").value,
+  return {types,min,max,region:document.getElementById("m-region").value,
     keyword:document.getElementById("m-keyword").value.trim(),
     skill:document.getElementById("m-skill").value,
     skillExtra:document.getElementById("m-skill-extra").value.trim(),
     deadline:+document.getElementById("m-deadline").value};
+}
+function matchCount(cr){
+  if(!cr)return CASES.length;
+  return CASES.filter(c=>{
+    if(cr.types.length&&!cr.types.includes(c.type))return false;
+    if(c.amount<cr.min||c.amount>cr.max)return false;
+    if(cr.region&&c.region!==cr.region&&c.area!==cr.region)return false;
+    if(cr.keyword&&!keywordHit(c,cr.keyword))return false;
+    if(cr.deadline&&c.leftDays>cr.deadline)return false;
+    return true;
+  }).length;
+}
+function matchSummaryText(cr){
+  const terms=skillTerms(cr.skill,cr.skillExtra);
+  return `${cr.types.join("、")||"不限類型"}｜${document.getElementById("m-amount").selectedOptions[0].text}｜${cr.region||"全台灣"}${cr.skill?"｜專長「"+escH(cr.skill)+"」（同義詞自動分辨："+escH(terms.slice(0,8).join("、"))+"…）":""}${cr.keyword?"｜關鍵字「"+escH(cr.keyword)+"」":""}`;
+}
+function applyMatch(){
+  try{
+  matchCriteria=readMatchCriteria();
   try{localStorage.setItem("tender-match",JSON.stringify(matchCriteria))}catch(e){}
-  CASES.forEach(c=>rescore(c,matchCriteria));
-  CASES.sort((a,b)=>b.score-a.score||b.amount-a.amount);
   resetCaseFilter();
   const qEl=document.getElementById("q");if(qEl)qEl.value=matchCriteria.keyword;
-  const n=render()||0;
   const box=document.getElementById("match-result");box.style.display="block";
-  const terms=skillTerms(matchCriteria.skill,matchCriteria.skillExtra);
-  box.innerHTML=`<b>配對完成，分數已依你的條件重算：</b>${types.join("、")||"不限類型"}｜${document.getElementById("m-amount").selectedOptions[0].text}｜${matchCriteria.region||"全台灣"}${matchCriteria.skill?"｜專長「"+escH(matchCriteria.skill)+"」（同義詞自動分辨："+escH(terms.slice(0,8).join("、"))+"…）":""}${matchCriteria.keyword?"｜關鍵字「"+escH(matchCriteria.keyword)+"」":""}<br>今日公告符合 <b>${n} 件</b>（依配對分排序，顯示前 30 件）；85+優先看、75–84很值得看。試用期間進站即依此條件配對；付費開通後可看全部符合案件。`;
+  /* 公告未載入/載入失敗：不得顯示符合0件誤導，保留條件等載入完成自動配對 */
+  if(casesState!=="ready"||!CASES.length){
+    pendingMatch=true;
+    box.innerHTML=casesState==="failed"
+      ?`<b>公告資料載入未完成，還不能配對。</b>你的條件已保留（${matchSummaryText(matchCriteria)}），請稍後重新整理，載入成功後會自動依此條件配對——不是沒有案件。`
+      :`<b>公告載入中，條件已保留。</b>${matchSummaryText(matchCriteria)}<br>載入完成後自動依此條件配對並顯示符合件數，請稍候幾秒——不是沒有案件。`;
+    toast(casesState==="failed"?"公告載入未完成，條件已保留，請重新整理":"公告載入中，載入完成自動配對");
+    return;
+  }
+  CASES.forEach(c=>rescore(c,matchCriteria));
+  CASES.sort((a,b)=>b.score-a.score||b.amount-a.amount);
+  const n=matchCount(matchCriteria);
+  /* 未註冊：顯示符合件數預覽＋引導註冊，條件保留，註冊後直接看排名 */
+  if(!trialActive()){
+    const r=getRegistration();
+    box.innerHTML=`<b>依你的條件，今日公告符合 ${n} 件</b>（${matchSummaryText(matchCriteria)}）。<br>${r?"7 天試用已到期，選擇付費方案後即可看這 "+n+" 件的適合度排名與建議報價。":"註冊免費試用 7 天後，即可看這 "+n+" 件的適合度排名、建議報價與領標下一步；不用先付款。"}你的配對條件已保留，註冊完成會自動依此條件配對，不用重填。<br><button class="btn gold" style="margin-top:8px" onclick="goToId('trial')">${r?"看付費方案":"免費註冊試用 7 天，看這 "+n+" 件排名"}</button>`;
+    toast("符合 "+n+" 件，註冊後看排名");
+    render();
+    return;
+  }
+  const shown=render()||0;
+  box.innerHTML=`<b>配對完成，分數已依你的條件重算：</b>${matchSummaryText(matchCriteria)}<br>今日公告符合 <b>${n} 件</b>（依配對分排序，顯示前 30 件）；85+優先看、75–84很值得看。試用期間進站即依此條件配對；付費開通後可看全部符合案件。`;
   toast(n?("配對完成：符合 "+n+" 件，已依適合度排序"):"配對完成：今日公告無符合案件，請放寬條件");
   showView("cases","cases");
   }catch(err){console.error("applyMatch",err);toast("配對發生錯誤，請重新整理後再試一次")}
 }
-function clearMatch(){matchCriteria=null;try{localStorage.removeItem("tender-match")}catch(e){}
+function clearMatch(){matchCriteria=null;pendingMatch=false;try{localStorage.removeItem("tender-match")}catch(e){}
   CASES.forEach(c=>rescore(c,null));CASES.sort((a,b)=>b.score-a.score||b.amount-a.amount);
   resetCaseFilter();const qEl=document.getElementById("q");if(qEl)qEl.value="";
   const mk=document.getElementById("m-keyword");if(mk)mk.value="";
@@ -2231,7 +2268,7 @@ async function loadLiveCases(){
     mapped.forEach(c=>rescore(c,matchCriteria));
     mapped.sort((a,b)=>b.score-a.score||b.amount-a.amount);
     mapped.forEach((c,i)=>c.free=i<2);
-    CASES=mapped;
+    CASES=mapped;casesState="ready";
     const top=mapped.filter(c=>c.score>=75).length; /* 75+ 僅供內部排序參考 */
     document.getElementById("hero-count").textContent=mapped.length+" 件";
     document.getElementById("stat-pool").innerHTML=mapped.length+"<small> 件</small>";
@@ -2240,22 +2277,22 @@ async function loadLiveCases(){
     st.innerHTML="<b>今日公告已更新：</b>"+usedDate.slice(0,4)+"/"+usedDate.slice(4,6)+"/"+usedDate.slice(6,8)
       +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"測試帳號：全部適合案件已解鎖":"免費試用測試帳號：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"試用每日精選前 2 件完整內容":"註冊才能看精選案件")
       +(ADMIN?"，主席測試模式全部解鎖":"")+"。截止日以原始公告為準。";
-    render(); enrichTopDetails(mapped.slice(0,3));
+    render(); if(pendingMatch){pendingMatch=false;applyMatch();} enrichTopDetails(mapped.slice(0,3));
   }catch(e){
     let cached=null;try{cached=JSON.parse(localStorage.getItem("bidradar-live-cache")||"null")}catch(_){}
     if(cached&&cached.rows&&cached.rows.length){
       const seen=new Set();const mapped=[];
       cached.rows.forEach((r,i)=>{const c=mapLiveCase(r,i);if(!c)return;const k=c.unitId+"|"+c.jobNumber;if(seen.has(k))return;seen.add(k);mapped.push(c);});
-      mapped.forEach(c=>rescore(c,matchCriteria));mapped.sort((a,b)=>b.score-a.score||b.amount-a.amount);mapped.forEach((c,i)=>c.free=i<2);CASES=mapped;
+      mapped.forEach(c=>rescore(c,matchCriteria));mapped.sort((a,b)=>b.score-a.score||b.amount-a.amount);mapped.forEach((c,i)=>c.free=i<2);CASES=mapped;casesState="ready";
       document.getElementById("hero-count").textContent=mapped.length+" 件";
       document.getElementById("stat-pool").innerHTML=mapped.length+"<small> 件</small>";
       document.getElementById("stat-score").innerHTML=(mapped[0]?mapped[0].score:0)+"<small> 分</small>";
       st.style.background="#fdf3d7";st.style.borderColor="#e8c85a";st.style.color="#6b5200";
       st.innerHTML="<b>公告來源暫時忙碌，先顯示本站快照：</b>"+cached.usedDate.slice(0,4)+"/"+cached.usedDate.slice(4,6)+"/"+cached.usedDate.slice(6,8)+" 招標公告 "+mapped.length+" 件，稍後重新整理取得最新。截止日以原始公告為準。";
-      render();return;
+      render();if(pendingMatch){pendingMatch=false;applyMatch();}return;
     }
     st.style.background="#fdf3d7";st.style.borderColor="#e8c85a";st.style.color="#6b5200";
-    CASES=[];st.innerHTML="<b>公告資料暫時載入未完成</b>（"+escH(friendlyErr(e))+"），請稍後重新整理；載入成功前不顯示任何案件。";
+    CASES=[];casesState="failed";st.innerHTML="<b>公告資料暫時載入未完成</b>（"+escH(friendlyErr(e))+"），請稍後重新整理；載入成功前不顯示任何案件。";
     document.getElementById("hero-count").textContent="— 件";
     render();
   }
@@ -2352,7 +2389,8 @@ async function caseRanking(c,panel){
       +"<p class='bd-note'>資料：政府電子採購網公開決標（工程相關）彙總，不公開廠商聯絡資訊；次數高代表同機關經驗強，不保證本案結果。</p>";
   }catch(e){panel.innerHTML="<h5>該機關得標排名</h5>查詢未完成："+escH(friendlyErr(e))+"，請稍後再點一次。";}
 }
-document.getElementById("cards").addEventListener("click",e=>{if(e.target.closest("[data-case-act]")&&!requireRegistration("使用單案分析"))return;
+document.getElementById("cards").addEventListener("click",e=>{const favBtn=e.target.closest("[data-fav-id]");if(favBtn){toggleFav(favBtn.dataset.favId,favBtn);return;}
+  if(e.target.closest("[data-case-act]")&&!requireRegistration("使用單案分析"))return;
   const btn=e.target.closest("[data-case-act]"); if(!btn)return; if(btn.tagName==="A")e.preventDefault();
   const c=caseById(btn.dataset.caseId); if(!c)return;
   const panel=document.getElementById("panel-"+c.id); if(!panel)return;
@@ -2665,7 +2703,19 @@ if(TEST_PLAN){
   bar.innerHTML="<b>測試帳號 "+TEST_PLAN.account+"・"+TEST_PLAN.label+"（"+TEST_PLAN.price+"）</b><br>"+TEST_PLAN.quota+"<br>切換方案："+sw+"｜<a href='?test=0"+location.hash+"' style='color:#fde68a;font-weight:700'>退出測試</a>";
   const app=document.querySelector(".app"); if(app)app.prepend(bar);
 }
-updateRegistrationUI();document.getElementById("cards").innerHTML="<div class=\"empty\" style=\"display:block\">招標公告載入中…</div>";
+updateRegistrationUI();
+try{const saved=JSON.parse(localStorage.getItem("tender-match")||"null");
+  if(saved){matchCriteria=saved;pendingMatch=true;
+    document.querySelectorAll(".m-type").forEach(x=>x.checked=(saved.types||[]).includes(x.value));
+    const amt=document.getElementById("m-amount");const av=(saved.min||0)+"-"+(saved.max||999999999);
+    if([...amt.options].some(o=>o.value===av))amt.value=av;
+    document.getElementById("m-region").value=saved.region||"";
+    document.getElementById("m-keyword").value=saved.keyword||"";
+    document.getElementById("m-skill").value=saved.skill||"";
+    document.getElementById("m-skill-extra").value=saved.skillExtra||"";
+    document.getElementById("m-deadline").value=String(saved.deadline||0);
+  }}catch(e){}
+document.getElementById("cards").innerHTML="<div class=\"empty\" style=\"display:block\">招標公告載入中…</div>";
 {const r=viewFromHash();showView(r.view,r.target,{skipHistory:true});}loadLiveCases();
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
@@ -2691,7 +2741,7 @@ document.getElementById('trial-form').addEventListener('submit', async function(
       registeredAt:(sameEmail&&existing.registeredAt)||now,
       trialEndsAt:(sameEmail&&existing.trialEndsAt&&existing.trialEndsAt>now)?existing.trialEndsAt:now+7*864e5};
     localStorage.setItem("bid-radar-registration",JSON.stringify(reg));
-    updateRegistrationUI();render();
+    updateRegistrationUI();render();if(matchCriteria)applyMatch();
     msg.innerHTML='<b>註冊完成，7 天免費試用已開通。</b>現在可到「今日案件」看每日精選 2 件完整內容；客服將以 email 確認 '+escH(reg.email)+'。試用期滿不自動扣款，付費方案需另外確認。';
     toast("註冊完成，試用已開通");
     setTimeout(()=>showView("cases","cases"),900);
