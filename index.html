@@ -1310,6 +1310,27 @@ header::after{border-color:rgba(201,162,39,.18)}
     <input name="關注地區" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px" placeholder="例：高雄、屏東、台南">
     <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">關注類別／關鍵字</label>
     <input name="關注類別關鍵字" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px" placeholder="例：水利、設計監造、施工計畫書">
+    <fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:#faf7f0">
+      <legend style="font-size:14px;font-weight:800;padding:0 6px">📧 新案件 Email 通知（有符合就寄）</legend>
+      <p style="margin:0 0 8px;font-size:13px;line-height:1.6;color:var(--muted)">填你想追的類型／機關／關鍵字，新公告上架比對符合就寄到你的 Email，信裡直接看案件與連結，不用每天自己刷。</p>
+      <label style="display:block;font-size:13px;font-weight:700;margin:8px 0 4px">喜歡的案件類型（可複選）</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:14px">
+        <label><input type="checkbox" name="通知類型" value="工程"> 工程</label>
+        <label><input type="checkbox" name="通知類型" value="勞務"> 勞務</label>
+        <label><input type="checkbox" name="通知類型" value="財物"> 財物</label>
+        <label><input type="checkbox" name="通知類型" value="設計監造"> 設計監造</label>
+        <label><input type="checkbox" name="通知類型" value="水利水保"> 水利水保</label>
+      </div>
+      <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">想追的機關（選填，逗號分隔）</label>
+      <input name="通知機關" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px" placeholder="例：高雄市政府水利局、屏東縣政府">
+      <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">通知頻率</label>
+      <select name="通知頻率" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px">
+        <option value="每日彙整">每日彙整一封（推薦，不洗信箱）</option>
+        <option value="有新案就寄">有符合新案就寄</option>
+        <option value="不要通知">不要通知</option>
+      </select>
+      <label style="display:flex;gap:8px;font-size:13px;line-height:1.6;margin:10px 0 0"><input type="checkbox" name="同意Email通知" value="同意" style="margin-top:3px"><span>我同意投標雷達依上述條件寄送新案件通知到我的 Email，可隨時回信取消。</span></label>
+    </fieldset>
     <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">預算帶／備註（選填）</label>
     <textarea name="備註" rows="2" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px"></textarea>
     <label style="display:flex;gap:8px;font-size:13px;line-height:1.6;margin:12px 0"><input type="checkbox" name="同意條款" value="同意" required style="margin-top:3px"><span>我已閱讀並同意<a href="terms.html" target="_blank">服務條款</a>，了解本服務提供情報整理與投標協助、不保證得標，投標前須回政府電子採購網原始公告確認。</span></label>
@@ -2906,7 +2927,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 document.getElementById('trial-form').addEventListener('submit', async function(e){
   e.preventDefault();
   const msg=document.getElementById('trial-msg');
-  const data=Object.fromEntries(new FormData(this).entries());
+  const _fd=new FormData(this);const data=Object.fromEntries(_fd.entries());data['通知類型']=_fd.getAll('通知類型').join('、');
   const existing=getRegistration();
   const sameEmail=existing&&String(existing.email||"").toLowerCase()===String(data.email||"").trim().toLowerCase();
   if(existing&&!trialActive()&&sameEmail&&!ADMIN){
@@ -2925,7 +2946,7 @@ document.getElementById('trial-form').addEventListener('submit', async function(
       trialEndsAt:(sameEmail&&existing.trialEndsAt&&existing.trialEndsAt>now)?existing.trialEndsAt:now+7*864e5};
     localStorage.setItem("bid-radar-registration",JSON.stringify(reg));
     updateRegistrationUI();render();if(matchCriteria)applyMatch();
-    msg.innerHTML='<b>註冊完成，7 天免費試用已開通。</b>現在可到「配對區」看每日精選 2 件完整內容；客服將以 email 確認 '+escH(reg.email)+'。試用期滿不自動扣款，付費方案需另外確認。';
+    msg.innerHTML='<b>註冊完成，7 天免費試用已開通。</b>現在可到「配對區」看每日精選 2 件完整內容；客服將以 email 確認 '+escH(reg.email)+'；新案件通知依你填的條件比對寄送。試用期滿不自動扣款，付費方案需另外確認。';
     toast("註冊完成，試用已開通");
     setTimeout(()=>showView("match","cases"),900);
   }catch(err){
