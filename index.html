@@ -106,6 +106,25 @@ main{padding:8px 16px 0}
 .meta b.urgent{color:var(--red)}
 .why{margin:13px 0 0;font-size:13.5px;line-height:1.65;color:#3d4f63}
 .why b{color:var(--navy)}
+.bid-verdict{margin-top:13px;border:1.5px solid #b9c9dc;border-left:6px solid var(--gold);background:#fbfcfe;border-radius:14px;padding:13px 14px}
+.bid-verdict.go{border-left-color:#2e7d4f;background:#f2f8f3}
+.bid-verdict.skip{border-left-color:#b6c2cf;background:#f7f9fc}
+.bid-verdict h5{margin:0;font-size:16px;color:var(--navy);line-height:1.5}
+.bid-verdict .bv-sub{margin:4px 0 0;font-size:13px;line-height:1.65;color:#3d4f63}
+.bv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+@media(min-width:900px){.bv-grid{grid-template-columns:repeat(4,1fr)}}
+.bv-grid div{background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 11px;min-width:0}
+.bv-grid span{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.bv-grid b{font-size:14.5px;color:var(--navy);line-height:1.45;overflow-wrap:anywhere}
+.bv-grid small{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.bv-price{margin-top:10px;background:#fffdf4;border:1px solid #e8c85a;border-radius:11px;padding:10px 12px;font-size:13.5px;line-height:1.75;color:#3d4f63}
+.bv-price b{color:var(--navy)}
+.bv-next{margin-top:10px;font-size:13.5px;line-height:1.75;color:#3d4f63}
+.bv-next b{color:var(--navy)}
+.bv-next a{color:var(--navy2);font-weight:800}
+.bv-next details{margin-top:4px}
+.bv-next summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.bv-next ul{margin:6px 0 0;padding-left:20px}
 .breakdown{margin-top:13px;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:8px}
 .brow{display:grid;grid-template-columns:64px 1fr 34px;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
 .bar{height:7px;background:#e8edf3;border-radius:99px;overflow:hidden}
@@ -1349,6 +1368,74 @@ function rescore(c,criteria){
   c.skillHits=hits;
   return c;
 }
+
+/* ── 值不值得投：結論先行（使用者角度設計原則 2026-12-24）──
+   使用者看卡先得到答案：投不投、報多少、下一步做什麼；無意義數據不列。 */
+function fmtMoney(n){if(!n)return "—";if(n>=1e8)return "約 NT$"+(n/1e8).toFixed(2)+" 億";if(n>=1e4)return "約 NT$"+(n/1e4).toLocaleString(undefined,{maximumFractionDigits:1})+" 萬";return "NT$"+Math.round(n).toLocaleString()}
+function verdictStats(c){
+  let d=null;try{d=discData}catch(e){}
+  if(!d)return null;
+  const cat=discCatOf(c);
+  const orgBase=c.org.split("・")[0];
+  const key=Object.keys(d.agencies).find(a=>a===orgBase)||Object.keys(d.agencies).find(a=>orgBase.includes(a)||a.includes(orgBase));
+  if(key&&!discUnreliable(d.agencies[key]))return {st:d.agencies[key],label:key+"近一年",cat};
+  const st=d.categories[cat]||d.categories["工程"];
+  return {st,label:cat+"類全台近一年",cat,agencyMeaningless:!!key};
+}
+function competitionText(st){
+  const bb=st&&st.by_bidders;if(!bb)return null;
+  let tot=0,sum=0,one=0,three=0;
+  for(const k of Object.keys(bb)){const n=bb[k].n||0;tot+=n;sum+=n*Math.min(+k,6);if(k==="1")one=n;if(+k>=3)three+=n;}
+  if(!tot)return null;
+  const avg=sum/tot,onePct=Math.round(one/tot*100),threePct=Math.round(three/tot*100);
+  const level=avg<1.8?"競爭低":avg<2.6?"競爭中":"競爭高";
+  return {level,detail:"歷史平均約 "+avg.toFixed(1)+" 家投標；1 家占 "+onePct+"%、3 家以上占 "+threePct+"%"};
+}
+function verdictHTML(c){
+  const expired=c.leftDays<0,urgent=c.leftDays>=0&&c.leftDays<=3,known=c.leftDays>=0&&c.leftDays<999;
+  let cls,conclusion,sub;
+  if(expired){cls="skip";conclusion="結論：已截止，不要投入";sub="把時間留給還沒截止的案件。";}
+  else if(c.score>=75){cls="go";conclusion="結論：值得投，先領標確認資格"+(urgent?"（時間緊，今天就處理）":"");sub="配對分 "+c.score+"（"+scoreBand(c.score)+"），跟你的專長／類型／預算帶／地區吻合；資格與截止以原始公告為準，確認過關再投入報價。";}
+  else if(c.score>=60){cls="";conclusion="結論：可評估，先看競爭與報價再決定";sub="配對分 "+c.score+"（"+scoreBand(c.score)+"），條件部分吻合；下方競爭與建議報價看完，覺得划算再領標。";}
+  else{cls="skip";conclusion="結論：先跳過，省時間看高分案";sub="配對分 "+c.score+"（"+scoreBand(c.score)+"），與目前條件較不合；除非有特殊優勢或協力廠商，不建議投入。";}
+  const deadline=expired?"已截止":known?(c.leftDays===0?"今天截止":"剩 "+c.leftDays+" 天"):"查原始公告";
+  const vs=verdictStats(c);
+  const comp=vs?competitionText(vs.st):null;
+  let price="";
+  if(!expired&&vs&&c.amount>0){
+    const st=vs.st;
+    if(st.median>=99){
+      price="<div class=\"bv-price\"><b>建議報價：不給折數錨點。</b>"+escH(vs.label)+"歷史折數接近 100%（多為評選／議價／固定價），拿來定價沒有意義；這案請用成本估算算利潤、把力氣放在建議書與評選項目。</div>";
+    }else{
+      const lo=c.amount*st.p25/100,mid=c.amount*st.median/100,hi=c.amount*st.p75/100;
+      price="<div class=\"bv-price\"><b>建議報價區間（預算 × "+escH(vs.label)+"折數）：</b><br>"
+        +"積極拚價 <b>"+fmtMoney(lo)+"</b>（P25・"+st.p25+"%）｜建議錨點 <b>"+fmtMoney(mid)+"</b>（中位數・"+st.median+"%）｜保利潤 <b>"+fmtMoney(hi)+"</b>（P75・"+st.p75+"%）<br>"
+        +"先估本案可能投標家數：家數越多、得標折數越低，往積極端靠；成本高於積極端就不要硬拚。"
+        +(vs.agencyMeaningless?"<br>註：該機關折數多為 100% 無參考意義，已改用同類別統計，不列無意義數字。":"")
+        +"</div>";
+    }
+  }else if(!expired&&c.amount>0&&!vs){
+    price="<div class=\"bv-price\">建議報價區間載入折數統計中，稍後自動顯示（預算 × 歷史折數錨點）。</div>";
+  }else if(!expired&&!c.amount){
+    price="<div class=\"bv-price\"><b>預算未公開：</b>先點原始公告確認預算，拿到預算後用「本案折數」錨點乘預算就是建議報價。</div>";
+  }
+  const docs=c.type==="工程"
+    ?["投標須知與資格文件（營業項目、廠商資格、實績）","押標金繳納方式與金額","空白標單／詳細價目表（領標取得，丟回成本估算算利潤）","施工／品質／職安計畫書需求（得標後或投標時）","截止時間、開標地點、更正公告"]
+    :["投標須知與資格文件（營業項目、人員資格、實績）","服務建議書格式與評選項目配分","報價單／價目表（領標取得）","押標金（若有）與履約保證金","截止時間、評選日期、更正公告"];
+  const next=(expired||c.score<60)?"":("<div class=\"bv-next\"><b>下一步：</b>"
+    +(c.sourceUrl?"<a href=\""+escH(c.sourceUrl)+"\" target=\"_blank\" rel=\"noopener\">1 看原始公告確認資格與截止</a>　":"")
+    +"<a href=\"#\" data-case-act=\"cost\" data-case-id=\""+escH(c.id)+"\">2 領標並算成本利潤</a>"
+    +"<details><summary>領標文件清單（點開逐項打勾）</summary><ul>"
+    +docs.map(d=>"<li>"+escH(d)+"</li>").join("")
+    +"</ul></details></div>");
+  return "<div class=\"bid-verdict "+cls+"\"><h5>"+conclusion+"</h5><p class=\"bv-sub\">"+sub+"</p>"
+    +"<div class=\"bv-grid\">"
+    +"<div><span>預算</span><b>"+escH(c.budget)+"</b></div>"
+    +"<div><span>投標截止</span><b>"+escH(deadline)+"</b>"+(c.deadlineFull?"<small>"+escH(c.deadlineFull)+"</small>":"")+"</div>"
+    +"<div><span>競爭預估</span><b>"+(comp?comp.level:"—")+"</b>"+(comp?"<small>"+comp.detail+"（"+escH(vs.label)+"）</small>":"<small>折數統計載入後顯示</small>")+"</div>"
+    +"<div><span>決標方式</span><b>"+escH(c.awardMethod||"查原始公告")+"</b><small>"+(!c.awardMethod?"先確認決標方式，再決定重報價或建議書":/最有利|評選/.test(c.awardMethod)?"重建議書與評選，價格不是唯一":"最低標重報價錨點與成本")+"</small></div>"
+    +"</div>"+price+next+"</div>";
+}
 function cardHTML(c,rank){
   const fav=favs.has(c.id);
   const head=`
@@ -1377,7 +1464,7 @@ function cardHTML(c,rank){
   if(caseUnlocked(c)){
     const bars=(c.parts||[["適合度",c.score,100]]).map(([n,v,m])=>`
       <div class="brow"><span>${n}</span><div class="bar"><i style="width:${v/m*100}%"></i></div><b>${v}/${m}</b></div>`).join("");
-    return `<article class="card" data-id="${c.id}">${head}${meta}
+    return `<article class="card" data-id="${c.id}">${head}${verdictHTML(c)}${meta}
       <div class="breakdown"><p style="margin:0;font-size:12.5px;color:var(--muted)"><b>${c.score} 分＝${scoreBand(c.score)}</b>：這案跟你條件的配對分（專長40＋類型20＋預算20＋地區20），不是得標保證。${c.skillHits&&c.skillHits.length?"命中專長詞："+escH(c.skillHits.join("、"))+"。":""}</p>${bars}</div>
       <div class="case-tools-head">單案分析・點了直接看，不用另外輸入</div>
       <div class="case-tools">
@@ -2082,7 +2169,7 @@ async function runDiscount(){if(!requireRegistration("分析折數"))return;
     st.textContent='完成：'+title+'，近一年樣本 '+main.n.toLocaleString()+' 筆（未分決標方式）。';
   }catch(e){st.textContent='折數統計載入失敗，請稍後再試。';}
 }
-loadDiscount().catch(()=>{});
+loadDiscount().then(()=>{if(CASES.length)render()}).catch(()=>{});
 
 
 /* ── 標案串接：政府電子採購網公開公告（OpenFun 鏡像，免採購網會員） ── */
@@ -2266,7 +2353,7 @@ async function caseRanking(c,panel){
   }catch(e){panel.innerHTML="<h5>該機關得標排名</h5>查詢未完成："+escH(friendlyErr(e))+"，請稍後再點一次。";}
 }
 document.getElementById("cards").addEventListener("click",e=>{if(e.target.closest("[data-case-act]")&&!requireRegistration("使用單案分析"))return;
-  const btn=e.target.closest("[data-case-act]"); if(!btn)return;
+  const btn=e.target.closest("[data-case-act]"); if(!btn)return; if(btn.tagName==="A")e.preventDefault();
   const c=caseById(btn.dataset.caseId); if(!c)return;
   const panel=document.getElementById("panel-"+c.id); if(!panel)return;
   const mode=btn.dataset.caseAct;
