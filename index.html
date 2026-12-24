@@ -1193,7 +1193,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 
 </main>
   <p class="foot">
-    案件為政府電子採購網公開公告即時串接（OpenFun 鏡像），適合度為系統依專長／地區／預算帶評分。<br>
+    案件為政府電子採購網公開公告即時串接，適合度為系統依專長／地區／預算帶評分。<br>
     投標前請回政府電子採購網原始公告確認資格與更正公告。<br>
     本服務提供情報與文件協助，不保證得標。<br>
     投標雷達・<a href="privacy.html">隱私政策</a>・<a href="terms.html">服務條款</a>・<a href="#radar">決標雷達 Radar</a>・官方 LINE @144hombm・<a href="#cooperate">公司合作洽談</a>・<a href="https://jack224-1021.github.io/hengdian-culture/?utm_source=bid-radar&utm_medium=referral&utm_campaign=professional-books" target="_blank" rel="noopener">恒典文化購書</a><br>
@@ -2114,8 +2114,8 @@ async function loadLiveCases(){
     document.getElementById("stat-score").innerHTML=(mapped[0]?mapped[0].score:0)+"<small> 分</small>";
     document.getElementById("stat-urgent").innerHTML="—<small> 件</small>";
     st.innerHTML="<b>今日公告已更新：</b>"+usedDate.slice(0,4)+"/"+usedDate.slice(4,6)+"/"+usedDate.slice(6,8)
-      +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告・OpenFun 鏡像），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"測試帳號：全部適合案件已解鎖":"免費試用測試帳號：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"試用每日精選前 2 件完整內容":"先註冊試用才能看精選案件")
-      +(ADMIN?"，主席測試模式全部解鎖":"")+"。截止日以原始公告為準，本服務不保證得標。";
+      +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"測試帳號：全部適合案件已解鎖":"免費試用測試帳號：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"試用每日精選前 2 件完整內容":"註冊才能看精選案件")
+      +(ADMIN?"，主席測試模式全部解鎖":"")+"。截止日以原始公告為準。";
     render(); enrichTopDetails(mapped.slice(0,3));
   }catch(e){
     let cached=null;try{cached=JSON.parse(localStorage.getItem("bidradar-live-cache")||"null")}catch(_){}
