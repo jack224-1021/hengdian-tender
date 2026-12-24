@@ -1,9 +1,9 @@
 {
-  "name": "標案情報｜恒典",
-  "short_name": "標案情報",
+  "name": "投標雷達｜標案情報・決標分析",
+  "short_name": "投標雷達",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#0f2a4a",
   "theme_color": "#0f2a4a",
   "icons": [
     {
@@ -19,12 +19,19 @@
       "purpose": "any maskable"
     },
     {
+      "src": "icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "icon.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
   "scope": ".",
   "lang": "zh-Hant",
-  "description": "每日標案情報、適合度評分、截止提醒與競爭分析，免費試用7天。"
+  "description": "投標雷達：每日標案情報、適合度評分、截止提醒、決標次數與競爭分析，免費試用7天。"
 }

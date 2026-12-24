@@ -2054,6 +2054,7 @@ async function loadLiveCases(){
     const seen=new Set();const mapped=[];
     rows.forEach((r,i)=>{const c=mapLiveCase(r,i);if(!c)return;
       const k=c.unitId+"|"+c.jobNumber;if(seen.has(k))return;seen.add(k);mapped.push(c);});
+    try{localStorage.setItem("bidradar-live-cache",JSON.stringify({usedDate,rows:rows.slice(0,2000)}))}catch(e){}
     mapped.forEach(c=>rescore(c,matchCriteria));
     mapped.sort((a,b)=>b.score-a.score||b.amount-a.amount);
     mapped.forEach((c,i)=>c.free=i<2);
@@ -2068,6 +2069,18 @@ async function loadLiveCases(){
       +(ADMIN?"，主席測試模式全部解鎖":"")+"。截止日以原始公告為準，本服務不保證得標。";
     render(); enrichTopDetails(mapped.slice(0,3));
   }catch(e){
+    let cached=null;try{cached=JSON.parse(localStorage.getItem("bidradar-live-cache")||"null")}catch(_){}
+    if(cached&&cached.rows&&cached.rows.length){
+      const seen=new Set();const mapped=[];
+      cached.rows.forEach((r,i)=>{const c=mapLiveCase(r,i);if(!c)return;const k=c.unitId+"|"+c.jobNumber;if(seen.has(k))return;seen.add(k);mapped.push(c);});
+      mapped.forEach(c=>rescore(c,matchCriteria));mapped.sort((a,b)=>b.score-a.score||b.amount-a.amount);mapped.forEach((c,i)=>c.free=i<2);CASES=mapped;
+      document.getElementById("hero-count").textContent=mapped.length+" 件";
+      document.getElementById("stat-pool").innerHTML=mapped.length+"<small> 件</small>";
+      document.getElementById("stat-score").innerHTML=(mapped[0]?mapped[0].score:0)+"<small> 分</small>";
+      st.style.background="#fdf3d7";st.style.borderColor="#e8c85a";st.style.color="#6b5200";
+      st.innerHTML="<b>公告來源暫時忙碌，先顯示本站快照：</b>"+cached.usedDate.slice(0,4)+"/"+cached.usedDate.slice(4,6)+"/"+cached.usedDate.slice(6,8)+" 招標公告 "+mapped.length+" 件，稍後重新整理取得最新。截止日以原始公告為準。";
+      render();return;
+    }
     st.style.background="#fdf3d7";st.style.borderColor="#e8c85a";st.style.color="#6b5200";
     CASES=[];st.innerHTML="<b>公告資料暫時載入未完成</b>（"+escH(friendlyErr(e))+"），請稍後重新整理；載入成功前不顯示任何案件。";
     document.getElementById("hero-count").textContent="— 件";
