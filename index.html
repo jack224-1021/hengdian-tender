@@ -1871,8 +1871,8 @@ function showView(name,targetId,opts){
     const tabs=document.querySelector(".cat-tabs");
     const top=tabs?Math.max(0,tabs.offsetTop-2):0;
     if(targetId&&targetId!==name){
-      const target=document.getElementById(targetId);
-      if(target){window.scrollTo({top:Math.max(top,target.getBoundingClientRect().top+window.scrollY-128),behavior:"auto"});return;}
+      const target=document.getElementById(targetId==="trial"?"trial-form":targetId);
+      if(target){window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+window.scrollY-90),behavior:"auto"});if(targetId==="trial"){target.style.outline="3px solid #d9b84a";setTimeout(()=>target.style.outline="",2500);const f=target.querySelector("input,select");if(f)setTimeout(()=>f.focus({preventScroll:true}),350);}return;}
     }
     window.scrollTo({top:opts.keepScroll?window.scrollY:top,behavior:"auto"});
   });
@@ -1885,6 +1885,7 @@ function viewFromHash(){
   return {view:"cases",target:""};
 }
 window.addEventListener("popstate",()=>{const r=viewFromHash();showView(r.view,r.target,{skipHistory:true})});
+window.addEventListener("hashchange",()=>{const r=viewFromHash();showView(r.view,r.target,{skipHistory:true})});
 document.addEventListener("click",e=>{
   const a=e.target.closest&&e.target.closest('a[href^="#"]');
   if(!a||a.getAttribute("onclick"))return;
