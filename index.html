@@ -1298,6 +1298,9 @@ header::after{border-color:rgba(201,162,39,.18)}
 <option value="專業版1999">試用後想了解專業版 NT$1,999/月</option>
 <option value="企業版4999">試用後想了解企業版 NT$4,999/月（年繳 NT$49,999）</option>
 </select>
+    <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">封閉試用邀請碼（受邀廠商填，開通 1 個月）</label>
+    <input name="封閉試用邀請碼" id="beta-code" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px" placeholder="例：BETA-XXXX-XXXX（無邀請碼為一般 7 天試用）">
+    <p style="margin:6px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)">封閉試用：標準版全開 1 個月＋專業版 AI 成本估算 5 次＋範本全部下載（浮水印）。試用後加入標準版 NT$499 付費成功，加送 1 個月會員＋電子書 1 本。</p>
     <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">公司／單位名稱 *</label>
     <input name="公司名稱" required style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px" placeholder="例：○○營造有限公司">
     <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">聯絡人 *</label>
@@ -1337,6 +1340,30 @@ header::after{border-color:rgba(201,162,39,.18)}
     <label style="display:flex;gap:8px;font-size:13px;line-height:1.6;margin:12px 0"><input type="checkbox" name="同意個資" value="同意" required style="margin-top:3px"><span>我同意本平台依<a href="privacy.html" target="_blank">隱私政策</a>蒐集處理上述資料，用於註冊試用、訂閱開通與聯絡。</span></label>
     <button type="submit" class="btn gold" style="width:100%;padding:14px;font-size:16px">完成註冊・立即開始試用</button>
     <p id="trial-msg" style="font-size:13px;line-height:1.6;margin:10px 0 0"></p>
+  </form>
+
+<div class="sec-head" id="feedback"><h3>封閉試用使用心得</h3><span>勾選＋留言・試用截止前填寫</span></div>
+  <form id="feedback-form" style="margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)">
+    <p style="margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--muted)">感謝試用 1 個月。填完心得，試用後加入標準版 <b>NT$499</b> 付費成功，<b>加送 1 個月會員＋電子書 1 本</b>。</p>
+    <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">公司名稱 *</label><input name="公司名稱" required style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px">
+    <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">Email *</label><input name="email" type="email" required style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px">
+    <label style="display:block;font-size:13px;font-weight:700;margin:12px 0 4px">1. 試用期間有沒有看到想投的案件？</label>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px"><label><input type="radio" name="看到想投案件" value="有，已領標/準備投"> 有，已領標/準備投</label><label><input type="radio" name="看到想投案件" value="有，還在評估"> 有，還在評估</label><label><input type="radio" name="看到想投案件" value="沒有符合的"> 沒有符合的</label></div>
+    <label style="display:block;font-size:13px;font-weight:700;margin:12px 0 4px">2. 最有用的功能（可複選）</label>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px"><label><input type="checkbox" name="最有用功能" value="案件配對排名"> 案件配對排名</label><label><input type="checkbox" name="最有用功能" value="縣市瀏覽"> 縣市瀏覽</label><label><input type="checkbox" name="最有用功能" value="折數/報價錨點"> 折數/報價錨點</label><label><input type="checkbox" name="最有用功能" value="AI成本估算"> AI成本估算</label><label><input type="checkbox" name="最有用功能" value="Email通知"> Email通知</label><label><input type="checkbox" name="最有用功能" value="範本下載"> 範本下載</label><label><input type="checkbox" name="最有用功能" value="得標廠商排行"> 得標廠商排行</label><label><input type="checkbox" name="最有用功能" value="收藏倒數"> 收藏倒數</label></div>
+    <label style="display:block;font-size:13px;font-weight:700;margin:12px 0 4px">3. Email 通知準不準？</label>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px"><label><input type="radio" name="通知準確度" value="很準"> 很準</label><label><input type="radio" name="通知準確度" value="普通"> 普通</label><label><input type="radio" name="通知準確度" value="不準/太多"> 不準/太多</label><label><input type="radio" name="通知準確度" value="沒收到"> 沒收到</label></div>
+    <label style="display:block;font-size:13px;font-weight:700;margin:12px 0 4px">4. 整體滿意度</label>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px"><label><input type="radio" name="滿意度" value="5分"> 5 分</label><label><input type="radio" name="滿意度" value="4分"> 4 分</label><label><input type="radio" name="滿意度" value="3分"> 3 分</label><label><input type="radio" name="滿意度" value="2分"> 2 分</label><label><input type="radio" name="滿意度" value="1分"> 1 分</label></div>
+    <label style="display:block;font-size:13px;font-weight:700;margin:12px 0 4px">5. 試用後會加入 NT$499 標準版嗎？</label>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px"><label><input type="radio" name="付費意願" value="會，付費加送1個月+電子書"> 會（加送 1 個月＋電子書）</label><label><input type="radio" name="付費意願" value="考慮中"> 考慮中</label><label><input type="radio" name="付費意願" value="不會"> 不會</label></div>
+    <label style="display:block;font-size:13px;font-weight:700;margin:12px 0 4px">6. 最難用／最想改進的地方（可複選）</label>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px"><label><input type="checkbox" name="改進處" value="配對不準"> 配對不準</label><label><input type="checkbox" name="改進處" value="操作不順"> 操作不順</label><label><input type="checkbox" name="改進處" value="手機版面"> 手機版面</label><label><input type="checkbox" name="改進處" value="資料更新"> 資料更新</label><label><input type="checkbox" name="改進處" value="通知太多"> 通知太多</label><label><input type="checkbox" name="改進處" value="價格"> 價格</label><label><input type="checkbox" name="改進處" value="其他"> 其他</label></div>
+    <label style="display:block;font-size:13px;font-weight:700;margin:12px 0 4px">留言區：一句話心得／建議 *</label>
+    <textarea name="留言心得" required rows="4" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px" placeholder="例：每天早上通知幫我省下翻採購網的時間…"></textarea>
+    <label style="display:flex;gap:8px;font-size:13px;line-height:1.6;margin:12px 0"><input type="checkbox" name="同意刊登心得" value="同意" style="margin-top:3px"><span>同意心得經確認後刊登（可只顯示公司類型，不公開聯絡資料）。</span></label>
+    <button type="submit" class="btn gold" style="width:100%;padding:14px;font-size:16px">送出使用心得</button>
+    <p id="feedback-msg" style="font-size:13px;line-height:1.6;margin:10px 0 0"></p>
   </form>
 
 <div class="sec-head" id="cooperate"><h3>公司合作洽談</h3><span>寫信進來討論</span></div>
@@ -1432,7 +1459,8 @@ const TEST_PLANS={
   enterprise:{key:"enterprise",account:"TEST-ENTERPRISE",label:"企業版",price:"NT$4,999／月",level:3,quota:"專業版全部・對手情報・AI 報告每月 10 份・5 席團隊・配對每月 10 次置頂"}
 };
 const TEST_PLAN=(()=>{try{return TEST_PLANS[localStorage.getItem("bid-radar-test-plan")]||null}catch(e){return null}})();
-function planLevel(){if(ADMIN)return 3;if(TEST_PLAN)return TEST_PLAN.level;return trialActive()?0:-1}
+function isBeta(){const r=getRegistration();return !!(r&&r.beta&&trialActive())}
+function planLevel(){if(ADMIN)return 3;if(TEST_PLAN)return TEST_PLAN.level;if(isBeta())return 1;return trialActive()?0:-1}
 function caseUnlocked(c){return ADMIN||planLevel()>=1||!!c.free}
 /* ── 註冊試用：未註冊只能看方案/書籍/合作，試用功能須先註冊 ── */
 function getRegistration(){try{return JSON.parse(localStorage.getItem("bid-radar-registration")||"null")}catch(e){return null}}
@@ -1451,7 +1479,7 @@ function updateRegistrationUI(){
     if(status){status.style.display="block";status.innerHTML="<b>測試帳號 "+TEST_PLAN.account+"（"+TEST_PLAN.label+"）：</b>"+TEST_PLAN.quota+"。此為方案權限測試，不需註冊、不收費；切換其他方案用頁首測試橫幅。";}
     return}
   if(r&&trialActive()){
-    if(badge)badge.innerHTML="目前狀態 <b>試用中・剩 "+trialDaysLeft()+" 天</b>";
+    if(badge)badge.innerHTML=isBeta()?"目前狀態 <b>封閉試用・剩 "+trialDaysLeft()+" 天・AI 剩 "+(r.aiQuota??5)+" 次</b>":"目前狀態 <b>試用中・剩 "+trialDaysLeft()+" 天</b>";
     if(status){status.style.display="block";status.innerHTML="<b>已註冊試用中：</b>"+escH(r.company||"")+"（"+escH(r.email||"")+"），試用至 "+new Date(r.trialEndsAt).toLocaleDateString("zh-TW")+"。付費方案需另外確認開通，不會自動扣款。";}
   }else if(r){
     if(badge)badge.innerHTML="目前狀態 <b>試用已到期</b>";
@@ -1813,7 +1841,7 @@ function goFav(){filter="fav";
   document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f==="fav"));
   render();showView("match","cases");}
 const VIEW_META={cases:["案件區","依縣市瀏覽今日招標案件與得標廠商排行。"],match:["配對區","填好條件，系統依適合度排名最值得投的案件。"],analysis:["分析・成本","註冊試用後使用折數、投標分析、機關排名與成本估算。"],matching:["廠商配對區","獨立頁面：發需求、找下包、接案與共同投標，不與案件混在一起。"],tools:["工具・書籍","盯機關、關鍵字訂閱、範本、檢查表與恒典文化購書。"],plans:["訂閱・合作","先註冊試用 7 天，再比較付費方案與公司合作。"]};
-const VIEW_OF_ID={match:"match",cases:"match","county-browse":"cases",bigdata:"analysis",radar:"analysis",discount:"analysis","bid-analysis":"analysis","cost-estimate":"analysis",matching:"matching",tools:"tools",books:"tools","three-books":"tools",plans:"plans",trial:"plans",cooperate:"plans"};
+const VIEW_OF_ID={match:"match",cases:"match","county-browse":"cases",bigdata:"analysis",radar:"analysis",discount:"analysis","bid-analysis":"analysis","cost-estimate":"analysis",matching:"matching",tools:"tools",books:"tools","three-books":"tools",plans:"plans",trial:"plans",cooperate:"plans",feedback:"plans"};
 let currentView="cases";
 function showView(name,targetId,opts){
   opts=opts||{};
@@ -1986,7 +2014,7 @@ function renderTemplates(){
 function downloadTpl(t,free){if(!requireRegistration("下載試用範本"))return;
   if(!free&&planLevel()<1){toast("標準版起可下載全部範本");
     goToId("plans");return}
-  const body=t+"\n投標雷達・標案情報範本\n\n投標前請回政府電子採購網原始公告確認資格與更正公告。";
+  const _r=getRegistration();const body=t+"\n投標雷達・標案情報範本\n授權下載："+(_r?(_r.company||"")+"（"+(_r.email||"")+"）":"")+"・僅供本公司投標使用，請勿轉傳\n\n投標前請回政府電子採購網原始公告確認資格與更正公告。";
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([body],{type:"text/plain;charset=utf-8"}));
   a.download=t+".txt";a.click();URL.revokeObjectURL(a.href);
@@ -2849,6 +2877,7 @@ function downloadCostCsv(){if(!requireRegistration("下載估算表"))return;
   a.download="投標雷達-成本估算表.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 async function goCost(c){
+  if(isBeta()){const r=getRegistration();if((r.aiQuota??5)<=0){toast("專業版 AI 成本估算 5 次已用完，訂閱專業版繼續使用");goToId("plans");return}r.aiQuota=(r.aiQuota??5)-1;localStorage.setItem("bid-radar-registration",JSON.stringify(r));updateRegistrationUI();toast("封閉試用 AI 成本估算，剩 "+r.aiQuota+" 次")}
   showView("analysis","cost-estimate");
   if(TEST_PLAN&&planLevel()===1){
     const box0=document.getElementById("ce-oneclick"),st0=document.getElementById("ce-status");
@@ -2930,7 +2959,7 @@ document.getElementById('trial-form').addEventListener('submit', async function(
   const _fd=new FormData(this);const data=Object.fromEntries(_fd.entries());data['通知類型']=_fd.getAll('通知類型').join('、');
   const existing=getRegistration();
   const sameEmail=existing&&String(existing.email||"").toLowerCase()===String(data.email||"").trim().toLowerCase();
-  if(existing&&!trialActive()&&sameEmail&&!ADMIN){
+  if(existing&&!trialActive()&&sameEmail&&!ADMIN&&!/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim())){
     msg.innerHTML='<b>此 Email 的 7 天試用已到期。</b>請選擇付費方案，或私訊官方 LINE @144hombm 由客服協助開通。';
     updateRegistrationUI();return;
   }
@@ -2943,10 +2972,11 @@ document.getElementById('trial-form').addEventListener('submit', async function(
     const now=Date.now();
     const reg={company:data['公司名稱'],contact:data['聯絡人'],email:String(data.email||"").trim(),planInterest:data['方案'],
       registeredAt:(sameEmail&&existing.registeredAt)||now,
-      trialEndsAt:(sameEmail&&existing.trialEndsAt&&existing.trialEndsAt>now)?existing.trialEndsAt:now+7*864e5};
+      beta:/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim()),betaCode:String(data['封閉試用邀請碼']||'').trim().toUpperCase(),aiQuota:/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim())?5:0,
+      trialEndsAt:(sameEmail&&existing.trialEndsAt&&existing.trialEndsAt>now)?existing.trialEndsAt:now+((/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim()))?30:7)*864e5};
     localStorage.setItem("bid-radar-registration",JSON.stringify(reg));
     updateRegistrationUI();render();if(matchCriteria)applyMatch();
-    msg.innerHTML='<b>註冊完成，7 天免費試用已開通。</b>現在可到「配對區」看每日精選 2 件完整內容；客服將以 email 確認 '+escH(reg.email)+'；新案件通知依你填的條件比對寄送。試用期滿不自動扣款，付費方案需另外確認。';
+    msg.innerHTML=reg.beta?'<b>封閉試用已開通 1 個月：標準版全開＋專業版 AI 成本估算 5 次＋範本全部下載。</b>試用至 '+new Date(reg.trialEndsAt).toLocaleDateString('zh-TW')+'，請於截止前填寫使用心得；試用後加入標準版 NT$499 付費成功，加送 1 個月會員＋電子書 1 本。':'<b>註冊完成，7 天免費試用已開通。</b>現在可到「配對區」看每日精選 2 件完整內容；客服將以 email 確認 '+escH(reg.email)+'；新案件通知依你填的條件比對寄送。試用期滿不自動扣款，付費方案需另外確認。';
     toast("註冊完成，試用已開通");
     setTimeout(()=>showView("match","cases"),900);
   }catch(err){
@@ -2954,6 +2984,7 @@ document.getElementById('trial-form').addEventListener('submit', async function(
   }
 });
 
+document.getElementById('feedback-form').addEventListener('submit',async function(e){e.preventDefault();const msg=document.getElementById('feedback-msg');const fd=new FormData(this);const data=Object.fromEntries(fd.entries());data['最有用功能']=fd.getAll('最有用功能').join('、');data['改進處']=fd.getAll('改進處').join('、');data._subject='投標雷達封閉試用心得-'+data['公司名稱'];data._template='table';msg.textContent='送出中…';try{const res=await fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});if(!res.ok)throw new Error('fail');msg.innerHTML='<b>心得已收到，感謝！</b>加入標準版 NT$499 付費成功後，加送 1 個月會員＋電子書 1 本，客服以 email 確認開通。';this.reset()}catch(err){msg.innerHTML='送出失敗，請稍後再試或私訊官方 LINE <b>@144hombm</b>。'}});
 document.getElementById('coop-form').addEventListener('submit', async function(e){
   e.preventDefault();
   const msg=document.getElementById('coop-msg');
