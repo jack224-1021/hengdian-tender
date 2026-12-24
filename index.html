@@ -2141,7 +2141,7 @@ function renderVendorPool(){
   if(planLevel()<1){el.innerHTML='<p style="margin:0;font-size:13.5px;line-height:1.7;color:var(--muted)">🔒 訂閱客戶（標準版 NT$499 起，含封閉試用）免費看下包商專長清單；目前已登記 '+pool.length+' 家。註冊試用或訂閱後即可依工種／地區挑下包，聯絡方式交換制。</p>';return}
   const ft=document.getElementById("pool-trade")?.value||"",fr=document.getElementById("pool-region")?.value||"";
   const list=pool.filter(v=>(!ft||v.trade===ft)&&(!fr||v.region===fr||v.region==="全台皆可"));
-  el.innerHTML=list.length?list.map(v=>`<div style="border:1px solid var(--line,#e5ddc8);border-radius:12px;padding:12px;margin-top:10px"><b>${escH(v.company)}</b> <span style="color:#c0392b;font-weight:700">${escH(v.trade||v.specialty)}</span><br><small>${escH(v.grade||'')}・${escH(v.region)}・可接 ${escH(v.budget||"")}・${escH(v.role)}</small><p style="margin:6px 0;font-size:13.5px;line-height:1.7">能做的項目：${escH(v.items||v.intro)}</p><button class="btn gold" onclick="interestMatch('${escH(v.company)}')">我有興趣・交換聯絡</button></div>`).join("")
+  el.innerHTML=list.length?list.map(v=>`<div style="border:1px solid var(--line,#e5ddc8);border-radius:12px;padding:12px;margin-top:10px"><b>${escH(v.company)}</b> <span style="color:#c0392b;font-weight:700">${escH(v.trade||v.specialty)}</span><br><small>${escH(v.grade||'')}・${escH(v.region)}・可接 ${escH(v.budget||"")}・${escH(v.role)}</small><p style="margin:6px 0;font-size:13.5px;line-height:1.7">能做的項目：${escH(v.items||v.intro)}</p><button class="btn gold" data-company="${escH(v.company)}" onclick="interestMatch(this.dataset.company)">我有興趣・交換聯絡</button></div>`).join("")
   :'<p style="margin:0;font-size:13.5px;line-height:1.7;color:var(--muted)">目前尚無符合的已審查下包商；下包商登記專長後，訂閱客戶在此免費看工種／地區／金額帶／可接項目，聯絡方式交換制。</p>';
 }
 
@@ -2850,9 +2850,26 @@ function ceRender(){
   st.innerHTML="已判讀 <b>"+CE_ITEMS.length+" 個工項</b>。改任一估算單價、預算或折數後，點「AI 分析估算」或改單價即重算。";
 }
 function ceEditPrice(i,v){const x=CE_ITEMS[i];if(!x)return;x.est=ceNum(v);x.estLow=Math.min(x.estLow||x.est,x.est);x.estHigh=Math.max(x.estHigh||x.est,x.est);x.basis="人工校正單價";x.conf="人工";ceRender()}
+let lastAiRunHash="";
+function aiAccess(){
+  if(ADMIN)return{ok:true};
+  if(TEST_PLAN)return TEST_PLAN.level>=2?{ok:true}:{ok:false,msg:"<b>工項級 AI 成本估算為專業版功能。</b>標準版可點案件卡看預算級粗估；完整估算請訂閱專業版 NT$1,999／月。"};
+  if(isBeta()){const r=getRegistration();return (r.aiQuota??5)>0?{ok:true,beta:true}:{ok:false,msg:"<b>封閉試用專業版 AI 成本估算 5 次已用完。</b>訂閱專業版 NT$1,999／月繼續使用；試用後加入標準版 NT$499 付費成功，加送 1 個月會員＋電子書 1 本。"}}
+  return{ok:false,msg:"<b>工項級 AI 成本估算為專業版功能</b>（封閉試用含 5 次）。一般試用可點案件卡「成本估算」看預算級粗估；完整估算請訂閱專業版 NT$1,999／月。"};
+}
+function consumeAiQuota(items){
+  const hash=JSON.stringify(items);
+  if(hash===lastAiRunHash)return true;
+  const a=aiAccess();
+  if(!a.ok)return a;
+  if(a.beta){const r=getRegistration();r.aiQuota=(r.aiQuota??5)-1;localStorage.setItem("bid-radar-registration",JSON.stringify(r));updateRegistrationUI();toast("封閉試用 AI 成本估算，剩 "+r.aiQuota+" 次")}
+  lastAiRunHash=hash;return true;
+}
 function ceApply(items,source){
   const st=document.getElementById("ce-status");
   if(!items.length){st.innerHTML="<b>判讀不到工項。</b>請確認標單含工項名稱、單位、數量欄，或改用 Excel 複製整表貼上。";return}
+  const gate=consumeAiQuota(items);
+  if(gate!==true){st.innerHTML=gate.msg;toast("AI 成本估算權限不足");return}
   CE_ITEMS=items.map(x=>ceEstimateItem(x,ceOpt().region));
   st.innerHTML="已從"+escH(source)+"判讀 <b>"+CE_ITEMS.length+" 個工項</b>，AI 估算中…";
   ceRender();
@@ -2919,7 +2936,7 @@ function downloadCostCsv(){if(!requireRegistration("下載估算表"))return;
   a.download="投標雷達-成本估算表.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 async function goCost(c){
-  if(isBeta()){const r=getRegistration();if((r.aiQuota??5)<=0){toast("專業版 AI 成本估算 5 次已用完，訂閱專業版繼續使用");goToId("plans");return}r.aiQuota=(r.aiQuota??5)-1;localStorage.setItem("bid-radar-registration",JSON.stringify(r));updateRegistrationUI();toast("封閉試用 AI 成本估算，剩 "+r.aiQuota+" 次")}
+  if(isBeta()){const r=getRegistration();toast((r.aiQuota??5)>0?"封閉試用 AI 工項估算剩 "+(r.aiQuota??5)+" 次，成功判讀標單才扣次":"專業版 AI 工項估算 5 次已用完，先看預算級粗估")}
   showView("analysis","cost-estimate");
   if(TEST_PLAN&&planLevel()===1){
     const box0=document.getElementById("ce-oneclick"),st0=document.getElementById("ce-status");
@@ -3012,9 +3029,11 @@ document.getElementById('trial-form').addEventListener('submit', async function(
     const res=await fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
     if(!res.ok) throw new Error('send failed');
     const now=Date.now();
+    const codeBeta=/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim());
+    const keepBeta=!!(sameEmail&&existing.beta);
     const reg={company:data['公司名稱'],contact:data['聯絡人'],email:String(data.email||"").trim(),planInterest:data['方案'],
       registeredAt:(sameEmail&&existing.registeredAt)||now,
-      beta:/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim()),betaCode:String(data['封閉試用邀請碼']||'').trim().toUpperCase(),aiQuota:/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim())?5:0,
+      beta:codeBeta||keepBeta,betaCode:String(data['封閉試用邀請碼']||'').trim().toUpperCase()||(keepBeta?existing.betaCode||"":""),aiQuota:keepBeta?(existing.aiQuota??5):(codeBeta?5:0),
       trialEndsAt:(sameEmail&&existing.trialEndsAt&&existing.trialEndsAt>now)?existing.trialEndsAt:now+((/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim()))?30:30)*864e5};
     localStorage.setItem("bid-radar-registration",JSON.stringify(reg));
     updateRegistrationUI();render();if(matchCriteria)applyMatch();
