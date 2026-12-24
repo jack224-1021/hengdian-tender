@@ -801,7 +801,7 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
   <div class="sec-head" id="discount"><h3>得標折數分析（進階查詢）</h3><span>平常點案件卡「本案折數」即可</span></div>
   <section class="bd" aria-label="得標折數分析">
     <div class="bd-head"><h4>這個機關通常幾折得標？</h4><span class="bd-pro">標示版</span></div>
-    <p class="bd-sub">以近一年 168,885 筆同時有預算與決標金額的公開決標資料計算：折數＝決標金額÷預算金額。輸入機關與預算，看折數分布與投標家數情境。</p>
+    <p class="bd-sub">以近一年 168,885 筆同時有預算與決標金額的公開決標資料計算：<b>折數＝決標金額÷預算金額</b>（97% 就是約九七折得標；100% 代表決標金額等於預算，通常是議價、限制性招標或單一投標以底價決標，沒有競爭折讓，這種機關的折數就失去報價參考意義，系統會自動改看工程類／同類別對照）。輸入機關與預算，看折數分布與投標家數情境。</p>
     <div class="radar-tools">
       <input id="disc-agency" list="disc-agencies" type="search" placeholder="機關名稱，例：高雄市政府水利局" aria-label="機關名稱">
       <datalist id="disc-agencies"></datalist>
@@ -2035,6 +2035,33 @@ function discRow(label,st,budget){
   const anchor=budget?('約 NT$'+Math.round(budget*st.median/100).toLocaleString()):'—';
   return '<tr><td>'+escH(label)+'</td><td>'+st.n.toLocaleString()+'</td><td><b>'+st.median+'%</b></td><td>'+st.p25+'%–'+st.p75+'%</td><td>'+anchor+'</td></tr>';
 }
+function discUnreliable(st){
+  if(!st)return null;
+  const reasons=[];
+  if(st.n<30)reasons.push("樣本僅 "+st.n+" 筆（少於 30 筆）");
+  if(st.median>=100)reasons.push("折數中位數 100%");
+  if(st.p25>=100)reasons.push("P25–P75 全為 100%，至少約四分之三案件以預算金額決標");
+  else if(st.median>=100)reasons.push("至少一半案件以預算金額決標");
+  const one=st.by_bidders&&st.by_bidders["1"];
+  if(reasons.length&&one&&st.n&&one.n/st.n>=0.5)reasons.push(one.n+" 筆僅 1 家投標（占 "+Math.round(one.n/st.n*100)+"%）");
+  return reasons.length?reasons:null;
+}
+function discTable(title,main,budget){
+  let rows=discRow(title+" 全部",main,budget);
+  for(const k of ["1","2","3","4","5","6"])rows+=discRow("投標 "+k+(k==="6"?"+":"")+" 家",main.by_bidders&&main.by_bidders[k],budget);
+  return '<div class="radar-table"><table><thead><tr><th>情境</th><th>樣本</th><th>折數中位數</th><th>P25–P75</th><th>錨點</th></tr></thead><tbody>'+rows+"</tbody></table></div>";
+}
+const DISC_DEF="<b>折數定義：</b>折數＝決標金額÷預算金額。97%＝約九七折得標；<b>100%＝決標金額等於預算</b>，通常是議價、限制性招標、單一投標或以底價決標，沒有競爭折讓——全是 100% 時折數就喪失報價參考意義，要改看同類別有競爭案件的折數。投標家數越多，折數通常越低。";
+function discAgencyBlock(d,agencyTitle,main,cat,budget){
+  const reasons=discUnreliable(main);
+  if(!reasons)return discTable(agencyTitle,main,budget);
+  const cmpCat=(d.categories[cat]&&d.categories[cat].median<99)?cat:"工程";
+  const cmp=d.categories[cmpCat];
+  return "<div class='verdict' style='border-color:#e8c85a;background:#fdf3d7'><b>⚠ 該機關近一年多為議價／底價決標，折數無參考意義。</b><br>"
+    +escH(agencyTitle)+"："+escH(reasons.join("；"))+"。公開資料未含決標方式欄位，此為依分布判讀（議價／限制性招標／單一投標底價決標常見此型態）。<b>報價請改看下方「"+escH(cmpCat)+"類全台」對照</b>（工程類中位數 97.4%、1 家 99.0%、2 家 94.7%、3 家 90.5%、6 家以上 78.4%），先估本案可能投標家數再定錨點。</div>"
+    +"<p style='margin:10px 0 4px'><b>改看對照："+escH(cmpCat)+"類全台（近一年）</b></p>"+discTable(cmpCat+"類全台",cmp,budget)
+    +"<p style='margin:10px 0 4px'><b>原機關資料（僅供對照，不作報價錨點）："+escH(agencyTitle)+"</b></p>"+discTable(agencyTitle,main,budget);
+}
 async function runDiscount(){if(!requireRegistration("分析折數"))return;
   const st=document.getElementById('disc-status'),out=document.getElementById('disc-result');
   st.textContent='載入近一年折數統計中…';
@@ -2049,10 +2076,9 @@ async function runDiscount(){if(!requireRegistration("分析折數"))return;
       if(!key){st.textContent='查無此機關近一年足夠樣本（需20筆以上），改顯示「'+cat+'」全台統計。';main=d.categories[cat];title=cat+'（全台）';}
       else{main=d.agencies[key];title=key;}
     }else{main=d.categories[cat];title=cat+'（全台）';}
-    let rows=discRow(title+' 全部',main,budget);
-    for(const k of ['1','2','3','4','5','6']) rows+=discRow('投標 '+k+(k==='6'?'+':'')+' 家',main.by_bidders&&main.by_bidders[k],budget);
-    out.innerHTML='<div class="radar-table"><table><thead><tr><th>情境</th><th>樣本</th><th>折數中位數</th><th>P25–P75</th><th>預算錨點</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
-      +'<p class="bd-note">判讀：投標家數越多折數通常越低。先估計本案可能家數，再用對應列的 P25–中位數作積極至建議錨點；成本與利潤仍須自行核算。</p>';
+    const isAgency=!!(agency&&main!==d.categories[cat]);
+    out.innerHTML=(isAgency?discAgencyBlock(d,title,main,cat,budget):discTable(title,main,budget))
+      +'<p class="bd-note">'+DISC_DEF+'<br>判讀：先估計本案可能家數，再用對應列的 P25–中位數作積極至建議錨點；成本與利潤仍須自行核算。</p>';
     st.textContent='完成：'+title+'，近一年樣本 '+main.n.toLocaleString()+' 筆（未分決標方式）。';
   }catch(e){st.textContent='折數統計載入失敗，請稍後再試。';}
 }
@@ -2192,12 +2218,10 @@ async function caseDiscount(c,panel){
     const cat=discCatOf(c);
     const main=key?d.agencies[key]:d.categories[cat];
     const title=key?key+"（該機關近一年）":cat+"類全台（該機關樣本不足20筆，改用同類統計）";
-    let rows=discRow(title+" 全部",main,c.amount);
-    for(const k of ["1","2","3","4","5","6"])rows+=discRow("投標 "+k+(k==="6"?"+":"")+" 家",main.by_bidders&&main.by_bidders[k],c.amount);
     panel.innerHTML="<h5>本案折數："+escH(c.title)+"</h5>"
       +"<p style='margin:0 0 8px'>機關：<b>"+escH(c.org)+"</b>｜預算：<b>"+escH(c.budget)+"</b>"+(c.awardMethod?"｜決標方式：<b>"+escH(c.awardMethod)+"</b>":"")
-      +"<br>折數＝決標金額÷預算。"+(/最有利|評選/.test(c.awardMethod||"")?"本案偏評選制，折數只作參考，重點在建議書與評選項目。":"最低標看折數錨點：先估可能投標家數，再看對應列。")+"</p>"
-      +'<div class="radar-table"><table><thead><tr><th>情境</th><th>樣本</th><th>折數中位數</th><th>P25–P75</th><th>本案錨點</th></tr></thead><tbody>'+rows+"</tbody></table></div>"
+      +"<br>"+DISC_DEF+(/最有利|評選/.test(c.awardMethod||"")?"<br>本案偏評選制，折數只作參考，重點在建議書與評選項目。":"<br>最低標看折數錨點：先估可能投標家數，再看對應列。")+"</p>"
+      +(key?discAgencyBlock(d,title,main,cat,c.amount):discTable(title,main,c.amount))
       +"<div class='verdict'><b>怎麼用：</b>中位數錨點是歷史中間值；想拚價格往 P25 靠、想保利潤往 P75 靠。未分決標方式（含議價），僅供報價參考、不保證得標。</div>";
   }catch(e){panel.innerHTML="<h5>本案折數</h5>統計載入失敗，請稍後再點一次。";}
 }
