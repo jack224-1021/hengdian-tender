@@ -6,13 +6,13 @@
 <title>投標雷達｜標案情報・決標分析平台</title>
 <link rel="canonical" href="https://jack224-1021.github.io/hengdian-tender/">
 <meta property="og:title" content="投標雷達｜標案情報・決標分析">
-<meta property="og:description" content="每日適合案件、適合度評分、截止倒數與競爭分析。先註冊免費試用 1 個月，標準版 NT$499/月、專業版 NT$1,999/月。">
+<meta property="og:description" content="每日適合案件、適合度評分、截止倒數與競爭分析。註冊完成，免費使用一個月，標準版 NT$499/月、專業版 NT$1,999/月。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jack224-1021.github.io/hengdian-tender/">
 <meta property="og:image" content="https://jack224-1021.github.io/hengdian-tender/icon-512.png">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta name="description" content="每日適合案件、適合度評分、截止倒數、競爭分析與大數據報價建議。案件區依縣市看今日案件完整列表；註冊試用 1 個月看配對排名、折數報價與範本。">
+<meta name="description" content="每日適合案件、適合度評分、截止倒數、競爭分析與大數據報價建議。案件區依縣市看今日案件完整列表；註冊完成免費使用一個月，看配對排名、折數報價與範本。">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b2340">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -895,7 +895,7 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
 <main class="page active" id="page-cases" data-page="cases" aria-label="案件區頁面">
 <section class="county-browse" id="county-browse" aria-label="縣市瀏覽">
   <h3>📍 案件區｜縣市瀏覽</h3>
-  <p>不用註冊，點選縣市查看今日案件<b>完整列表</b>與得標廠商排行預覽。配對排名、折數報價、範本下載與下包聯絡為註冊試用／訂閱功能。</p>
+  <p>不用註冊，點選縣市查看今日案件<b>完整列表</b>與得標廠商排行預覽。配對排名、折數報價、範本下載與下包聯絡為註冊後免費使用一個月／訂閱功能。</p>
   <div class="email-cta"><div><b>📧 新案件 Email 通知</b><p>設定想追的類型／機關／關鍵字，有符合的新公告就寄到信箱，不用每天自己刷採購網。</p></div><button type="button" class="btn gold" onclick="goToId('email-notify')">設定 Email 通知</button></div>
   <div id="county-list">今日公告載入後顯示各縣市件數…</div>
   <div class="county-result" id="county-result" style="display:none"></div>
@@ -904,7 +904,7 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
 <main class="page" id="page-match" data-page="match" aria-label="配對區頁面">
 <section class="match-panel" id="match" aria-label="客戶配對設定">
   <h3>先填你要標的，系統幫你配對</h3>
-  <p>每天新公告上千件，不用全部看。註冊試用後選好條件，下面只顯示符合的案件，並依<b>配對適合度</b>排序。</p>
+  <p>每天新公告上千件，不用全部看。註冊後免費使用一個月，選好條件，下面只顯示符合的案件，並依<b>配對適合度</b>排序。</p>
   <div class="direct-note" style="margin:0 0 12px"><b>分數怎麼算？</b>專長 40＋類型 20＋預算 20＋地區 20＝100。分數高＝合你的條件、值得先看，不保證得標。</div>
   <div class="score-legend"><span>85+ 優先看</span><span>75–84 很值得看</span><span>60–74 可觀察</span><span>60 以下 較不合</span></div>
   <div class="match-grid">
@@ -957,7 +957,7 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
   <div class="match-actions">
     <button class="btn gold" onclick="applyMatch()">開始配對</button>
     <button class="btn" onclick="clearMatch()">清除條件</button>
-    <button class="btn primary" onclick="goToId('trial')">先註冊・免費試用 1 個月</button>
+    <button class="btn primary" onclick="goToId('trial')">註冊完成，免費使用一個月</button>
   </div>
   <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">同義詞自動分辨（水保＝水土保持、出流管制等）。</p>
   <div class="match-result" id="match-result"></div>
@@ -979,7 +979,7 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
 </div>
 
   <div id="live-status" style="margin:14px 16px 0;padding:12px 14px;border-radius:14px;background:#eaf4ec;border:1px solid #9fd3ae;color:#14532d;font-size:13px;line-height:1.6"><b>資料載入中…</b>正在讀取政府電子採購網今日招標公告，請稍候。</div>
-<div class="sec-head" id="cases"><h3>今日招標案件</h3><span id="cases-source">最適合排名・第1名先看</span><a href="#trial">註冊試用 ›</a></div>
+<div class="sec-head" id="cases"><h3>今日招標案件</h3><span id="cases-source">最適合排名・第1名先看</span><a href="#trial">註冊完成，免費使用一個月 ›</a></div>
   <div class="search-summary" id="search-summary"></div>
   <div id="cards"></div>
   <div class="empty" id="empty">找不到符合的案件<br>換個關鍵字或分類試試</div>
@@ -1062,7 +1062,7 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
     <div class="check-item"><input type="checkbox" aria-label="投入決策"><span><b>5. 投入決策</b><small>結論只有三種：投（排建議書與簡報）、不投（省下白忙）、找協力（下包／分包／共同投標配對）。</small></span></div>
     <div class="quote-actions">
       <a class="btn primary" style="text-align:center;text-decoration:none;box-sizing:border-box" href="#radar">用雷達查決標</a>
-      <a class="btn gold" style="text-align:center;text-decoration:none;box-sizing:border-box" href="#trial">註冊試用 1 個月</a>
+      <a class="btn gold" style="text-align:center;text-decoration:none;box-sizing:border-box" href="#trial">註冊完成，免費使用一個月</a>
     </div>
   </section>
 
@@ -1071,7 +1071,7 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
   <div class="sec-head" id="cost-estimate"><h3>AI 成本估算・空白標單判讀</h3><span>上傳標單・算總成本・看利潤</span></div>
   <section class="tool" aria-label="AI成本估算">
     <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></div>
-      <h4>下載空白標單後，丟進來算成本</h4><span class="plan-tag pro">註冊試用可體驗・專業版完整</span></div>
+      <h4>下載空白標單後，丟進來算成本</h4><span class="plan-tag pro">註冊後免費使用一個月可體驗・專業版完整</span></div>
     <p>從政府電子採購網下載招標文件裡的<b>空白標單／詳細價目表</b>後上傳，系統自動判讀工項、數量與單位，依工項類別市場單價區間估算各工項成本與總成本，再跟預算比差多少、粗估利潤與損益兩平折數。檔案只在你的瀏覽器內解析，不上傳伺服器。</p>
     <div class="ce-oneclick" id="ce-oneclick"><b>案件卡一鍵帶入：</b>註冊後點任一案件卡「成本估算」，系統帶入該案預算與公告連結，並先跑預算級粗估；完整空白標單依法須由廠商登入採購網電子領標取得（多數案件要付文件費，平台不能代登入或繞過付費），領標後把整包 ZIP 直接丟回下方，系統自動找出標單／價目表解析工項算成本。</div>
     <div class="ce-steps">
@@ -1109,19 +1109,19 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
 
 </main>
 <main class="page" id="page-tools" data-page="tools" aria-label="工具與書籍頁面">
-  <div class="sec-head" id="tools"><h3>廠商專屬工具</h3><span>註冊試用後使用</span></div>
+  <div class="sec-head" id="tools"><h3>廠商專屬工具</h3><span>註冊後免費使用一個月</span></div>
   <div class="tools">
 
     <section class="tool" aria-label="機關最愛">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="m12 3 2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7z"/></svg></div>
-        <h4>機關最愛</h4><span class="plan-tag">試用可設定</span></div>
+        <h4>機關最愛</h4><span class="plan-tag">免費一個月可設定</span></div>
       <p>把常投、想經營的招標機關加入最愛，偏好保存在此裝置，登記通知後依最愛機關提醒。點一下加入／取消。</p>
       <div class="agency-grid" id="agencies"></div>
     </section>
 
     <section class="tool" aria-label="關鍵字訂閱">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h13M4 12h9M4 17h13"/><path d="m17 15 4 4M21 15l-4 4" opacity="0"/><circle cx="18" cy="17" r="3.2"/><path d="m20.4 19.4 1.8 1.8"/></svg></div>
-        <h4>關鍵字訂閱</h4><span class="plan-tag">試用可設定</span></div>
+        <h4>關鍵字訂閱</h4><span class="plan-tag">免費一個月可設定</span></div>
       <p>保存你的專長關鍵字（例：出流管制、水土保持、設計監造），進站配對時精準比對標案名稱；主動通知開通後再啟用。</p>
       <div class="kw-row">
         <input id="kw-input" type="text" placeholder="輸入關鍵字，例：出流管制" aria-label="新增訂閱關鍵字">
@@ -1146,8 +1146,8 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
 
     <section class="tool" aria-label="文件範本庫">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg></div>
-        <h4>文件範本庫</h4><span class="plan-tag">試用 2 份・付費全部</span></div>
-      <p>試用可下載 2 份文字版檢查清單；其餘範本付費開通後提供。下載格式以按鈕標示為準。</p>
+        <h4>文件範本庫</h4><span class="plan-tag">免費一個月 2 份・付費全部</span></div>
+      <p>免費一個月可下載 2 份文字版檢查清單；其餘範本付費開通後提供。下載格式以按鈕標示為準。</p>
       <div id="tpl-list"></div>
     </section>
   </div>
@@ -1179,7 +1179,7 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
 
     <section class="tool" aria-label="投標文件檢查">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
-        <h4>投標文件檢查</h4><span class="plan-tag">註冊試用可使用</span></div>
+        <h4>投標文件檢查</h4><span class="plan-tag">註冊後免費使用一個月可使用</span></div>
       <p>送件前逐項勾選，少一份文件就少一次廢標。勾選進度會自動保存。</p>
       <div class="progress-line"><i id="check-progress" style="width:0%"></i></div>
       <p style="margin:0 0 6px" id="check-count"></p>
@@ -1251,13 +1251,13 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
 
   <div class="sec-head"><h3>功能說明</h3><span>從找案到投標，一站完成</span></div>
   <div class="features">
-    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h4>每日精選配對</h4><p>註冊試用後，依地區、類別與關鍵字篩出值得看的案件，不用自己翻採購網。</p></div>
+    <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h4>每日精選配對</h4><p>註冊後免費使用一個月，依地區、類別與關鍵字篩出值得看的案件，不用自己翻採購網。</p></div>
     <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-8M22 19H2"/></svg></div><h4>適合度評分</h4><p>地區、類別、關鍵字、預算帶四項拆解，一眼看出為什麼適合、值不值得投。</p></div>
     <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>截止倒數</h4><p>已查到截止日的收藏案件顯示倒數，可下載行事曆檔；補件期限請回原始公告確認。</p></div>
     <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.2 3.4-4.8 6.5-4.8s5.5 1.6 6.5 4.8M16 5.5a3.5 3.5 0 0 1 0 6.4M18.5 15.5c1.7.7 2.7 2.1 3.2 4.5"/></svg></div><h4>競爭分析</h4><p>整理同類案件與可能競爭者線索；專業版再加大數據：過往得標廠商次數、競爭實力評估與報價範圍建議。</p></div>
     <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h4>投標建議（進階）</h4><p>值不值得投、資格風險、評選重點與建議書切入方向，先想清楚再投入。</p></div>
     <div class="feature"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></div><h4>收藏與偏好</h4><p>收藏有興趣的案件，設定地區、專長與預算帶，之後配對更精準。</p></div>
-    <div class="feature wide"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/></svg></div><h4>點案件就分析，不用另外輸入</h4><p>註冊試用後，每張精選案件卡都有「本案折數」「本案投標分析」「該機關得標排名」「成本估算」：系統自動帶入機關與預算，馬上看這案幾折得標、值不值得投、這機關平常都哪幾家大公司在得標。</p></div>
+    <div class="feature wide"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/></svg></div><h4>點案件就分析，不用另外輸入</h4><p>註冊後免費使用一個月期間，每張精選案件卡都有「本案折數」「本案投標分析」「該機關得標排名」「成本估算」：系統自動帶入機關與預算，馬上看這案幾折得標、值不值得投、這機關平常都哪幾家大公司在得標。</p></div>
   </div>
 
 </main>
@@ -1336,7 +1336,7 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
     <section class="tool" aria-label="下包商專長清單">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
         <h4>下包商專長清單（訂閱免費看）</h4><span class="plan-tag pro">訂閱免費看</span></div>
-      <p>下包商的<b>工種・專長・服務地區・可接金額帶・能做的項目</b>，訂閱客戶（標準版起，含封閉試用）<b style="color:#c0392b">全部免費看</b>，先挑對人再決定；<b>聯絡方式仍交換制</b>（499 每月1次／1,999 每月3次，雙方同意才給），避免騷擾與跳單。</p>
+      <p>下包商的<b>工種・專長・服務地區・可接金額帶・能做的項目</b>，訂閱客戶（標準版起，含封閉邀請）<b style="color:#c0392b">全部免費看</b>，先挑對人再決定；<b>聯絡方式仍交換制</b>（499 每月1次／1,999 每月3次，雙方同意才給），避免騷擾與跳單。</p>
       <div class="two-col">
         <div class="field"><label for="pool-trade">依工種篩選</label><select id="pool-trade" onchange="renderVendorPool()"><option value="">全部工種</option><option>土木包工</option><option>營造工程</option><option>水電消防</option><option>景觀園藝</option><option>室內裝修</option><option>鋼構鐵工</option><option>道路鋪面</option><option>管線工程</option><option>測量檢測</option><option>其他工種</option></select></div>
         <div class="field"><label for="pool-region">依地區篩選</label><select id="pool-region" onchange="renderVendorPool()"><option value="">全部地區</option><option>高屏地區</option><option>雲嘉南</option><option>中彰投</option><option>桃竹苗</option><option>雙北基宜</option><option>花東離島</option><option>全台皆可</option></select></div>
@@ -1354,9 +1354,9 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
 
 </main>
 <main class="page" id="page-plans" data-page="plans" aria-label="訂閱與合作頁面">
-<div class="sec-head"><h3>免費 vs 試用 vs 付費</h3><span>案件區不用註冊；配對排名、折數報價、範本、下包聯絡先註冊試用 1 個月</span></div>
+<div class="sec-head"><h3>免費看案件 vs 註冊免費一個月 vs 付費</h3><span>案件區不用註冊；配對排名、折數報價、範本、下包聯絡註冊完成，免費使用一個月</span></div>
   <div class="compare"><table>
-<tr><th>功能</th><th>註冊試用 1 個月</th><th>標準版 499</th><th>專業版 1,999</th><th class="pro">企業版 4,999</th></tr>
+<tr><th>功能</th><th>註冊完成，免費使用一個月</th><th>標準版 499</th><th>專業版 1,999</th><th class="pro">企業版 4,999</th></tr>
 <tr><td>案件區｜縣市今日案件完整列表</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
 <tr><td>配對區｜每日適合案件排名</td><td class="lim">精選 2 件</td><td class="yes">全部</td><td class="yes">全部</td><td class="yes">全部・5席</td></tr>
 <tr><td>收藏・截止倒數</td><td class="lim">精選案件可收藏</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ 團隊共用</td></tr>
@@ -1366,24 +1366,24 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
 <tr><td>廠商配對（找下包／接案）</td><td class="lim">登記專長・看摘要</td><td class="yes">每月1次聯絡</td><td class="yes">每月3次優先</td><td class="yes">每月10次・置頂</td></tr>
 <tr><td>訂閱送電子書《第一次投標就上手》</td><td class="no">—</td><td class="yes">送1本</td><td class="yes">送1本</td><td class="yes">送1本</td></tr>
 </table></div>
-  <div class="sec-head" id="plans"><h3>訂閱方案</h3><span>註冊試用／499／1,999／企業版4,999</span></div>
+  <div class="sec-head" id="plans"><h3>訂閱方案</h3><span>免費使用一個月／499／1,999／企業版4,999</span></div>
 <section class="promo-banner" aria-label="訂閱優惠集中說明">
   <h4>首波訂閱優惠（集中說明）</h4>
   <p><b>訂閱即送電子書：</b>任一付費方案首次開通，送《第一次投標就上手》電子書 1 本（價值 NT$399），開通後 Email 交付，每家公司限 1 本、不可折現。</p>
   <p style="margin-top:8px"><b>年繳專屬禮遇：</b>專業版與企業版<b>年繳</b>，一年內任選 2 個目標案件，贈服務建議書＋評選簡報製作各 1 份（共 2 次，非每案贈送；月繳不含，超過以單件包加購）。企業版年繳 NT$49,999 另含優先排程。</p>
 </section>
 <div class="plans">
-<article class="plan"><h4>註冊試用</h4><p class="sub">案件區不用註冊；註冊再看配對排名</p><div class="price"><b>NT$0</b><span>/ 1 個月</span></div><ul><li>案件區完整列表</li><li>配對每日精選 2 件</li><li>適合度評分</li><li>決標雷達查詢</li><li>廠商登記・看匿名摘要</li></ul><button class="btn primary" onclick="subscribe('免費試用')">先註冊試用 1 個月</button></article>
-<article class="plan reco"><span class="reco-badge">推薦</span><h4>標準版</h4><p class="sub">全部適合案件一次看</p><div class="price"><b>NT$499</b><span>/ 月</span></div><ul><li>全部適合案件</li><li>收藏・截止倒數</li><li>關鍵字・機關偏好不限</li><li>文件範本庫</li><li>下包專長清單免費看＋每月 1 次交換聯絡</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn gold" onclick="subscribe('標準版')">先註冊試用 1 個月</button></article>
-<article class="plan"><h4>專業版</h4><p class="sub">情報＋投標判斷</p><div class="price"><b>NT$1,999</b><span>/ 月</span></div><ul><li>標準版全部功能</li><li>投標判讀・報價建議</li><li>空白標單 AI 成本估算・利潤粗估</li><li>得標次數完整分析</li><li>下包配對每月 3 次交換聯絡・優先排序</li><li>超過次數單次 NT$399 加購</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn primary" onclick="subscribe('專業版')">先註冊試用 1 個月</button></article>
-<article class="plan enterprise"><span class="reco-badge">VIP</span><h4>企業版</h4><p class="sub">大數據全解鎖・團隊使用</p><div class="price"><b>NT$4,999</b><span>/ 月</span></div><ul><li>專業版全部功能</li><li>對手情報與可能投標對手預測</li><li>得標折數完整版（分布・家數情境・報價錨點）</li><li>機關商機預測・AI 決策報告每月 10 份</li><li>5 席團隊帳號・下包交換每月 10 次</li><li><b>年繳 NT$49,999</b>（約83折）</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn gold" onclick="subscribe('企業版')">先註冊試用 1 個月</button></article>
+<article class="plan"><h4>免費使用一個月</h4><p class="sub">案件區不用註冊；註冊再看配對排名</p><div class="price"><b>NT$0</b><span>/ 1 個月</span></div><ul><li>案件區完整列表</li><li>配對每日精選 2 件</li><li>適合度評分</li><li>決標雷達查詢</li><li>廠商登記・看匿名摘要</li></ul><button class="btn primary" onclick="subscribe('免費試用')">註冊完成，免費使用一個月</button></article>
+<article class="plan reco"><span class="reco-badge">推薦</span><h4>標準版</h4><p class="sub">全部適合案件一次看</p><div class="price"><b>NT$499</b><span>/ 月</span></div><ul><li>全部適合案件</li><li>收藏・截止倒數</li><li>關鍵字・機關偏好不限</li><li>文件範本庫</li><li>下包專長清單免費看＋每月 1 次交換聯絡</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn gold" onclick="subscribe('標準版')">註冊完成，免費使用一個月</button></article>
+<article class="plan"><h4>專業版</h4><p class="sub">情報＋投標判斷</p><div class="price"><b>NT$1,999</b><span>/ 月</span></div><ul><li>標準版全部功能</li><li>投標判讀・報價建議</li><li>空白標單 AI 成本估算・利潤粗估</li><li>得標次數完整分析</li><li>下包配對每月 3 次交換聯絡・優先排序</li><li>超過次數單次 NT$399 加購</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn primary" onclick="subscribe('專業版')">註冊完成，免費使用一個月</button></article>
+<article class="plan enterprise"><span class="reco-badge">VIP</span><h4>企業版</h4><p class="sub">大數據全解鎖・團隊使用</p><div class="price"><b>NT$4,999</b><span>/ 月</span></div><ul><li>專業版全部功能</li><li>對手情報與可能投標對手預測</li><li>得標折數完整版（分布・家數情境・報價錨點）</li><li>機關商機預測・AI 決策報告每月 10 份</li><li>5 席團隊帳號・下包交換每月 10 次</li><li><b>年繳 NT$49,999</b>（約83折）</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn gold" onclick="subscribe('企業版')">註冊完成，免費使用一個月</button></article>
 </div>
 <p style="margin:12px 2px;font-size:12.5px;line-height:1.7;color:var(--muted)">付費方案由客服確認後開通；企業版對手預測、AI 決策報告與團隊席次分批開通，付款前以書面確認當時可用範圍。</p>
 <a class="btn primary coop-cta" href="#cooperate">公司合作洽談・寫信給我們 ›</a>
-<div class="sec-head" id="trial"><h3>註冊並開始 1 個月免費試用</h3><span>不需先付款・不自動扣款</span></div>
+<div class="sec-head" id="trial"><h3>註冊完成，免費使用一個月</h3><span>不需先付款・不自動扣款</span></div>
   <div class="reg-status" id="reg-status"></div>
   <form id="trial-form" style="margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)">
-    <p style="margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--muted)">只需公司、聯絡人、Email 三項，送出立即開通 1 個月試用，不自動扣款。付費開通由客服 email 確認。</p>
+    <p style="margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--muted)">只需公司、聯絡人、Email 三項，送出，註冊完成即免費使用一個月，不自動扣款。付費開通由客服 email 確認。</p>
     <div class="trial-benefits" aria-label="試用開通內容">
       <div><b>配對排名</b>依專長／地區／預算，只看適合你的案</div>
       <div><b>折數報價</b>歷史決標折數錨點，報價有依據</div>
@@ -1392,14 +1392,14 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
     </div>
     <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">試用後想了解的方案 *</label>
     <select name="方案" id="trial-plan" required style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px">
-      <option value="免費試用1個月">先免費試用 1 個月</option>
+      <option value="免費試用1個月">註冊完成，免費使用一個月</option>
 <option value="標準版499">試用後想了解標準版 NT$499/月</option>
 <option value="專業版1999">試用後想了解專業版 NT$1,999/月</option>
 <option value="企業版4999">試用後想了解企業版 NT$4,999/月（年繳 NT$49,999）</option>
 </select>
-    <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">封閉試用邀請碼（受邀廠商填，開通 1 個月）</label>
-    <input name="封閉試用邀請碼" id="beta-code" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px" placeholder="例：BETA-XXXX-XXXX（無邀請碼為一般 1 個月試用）">
-    <p style="margin:6px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)">封閉試用：標準版全開 1 個月＋專業版 AI 成本估算 5 次＋範本全部下載（浮水印）。試用後加入標準版 NT$499 付費成功，加送 1 個月會員＋電子書 1 本。</p>
+    <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">封閉試用邀請碼（受邀廠商填，免費使用一個月）</label>
+    <input name="封閉試用邀請碼" id="beta-code" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px" placeholder="例：BETA-XXXX-XXXX（無邀請碼為一般註冊免費使用一個月）">
+    <p style="margin:6px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)">封閉試用：標準版全開免費使用一個月＋專業版 AI 成本估算 5 次＋範本全部下載（浮水印）。試用後加入標準版 NT$499 付費成功，加送 1 個月會員＋電子書 1 本。</p>
     <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">公司／單位名稱 *</label>
     <input name="公司名稱" required style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px" placeholder="例：○○營造有限公司">
     <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">聯絡人 *</label>
@@ -1440,17 +1440,17 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
     <textarea name="備註" rows="2" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px"></textarea>
     </details>
     <label style="display:flex;gap:8px;font-size:13px;line-height:1.6;margin:12px 0"><input type="checkbox" name="同意條款" value="同意" required style="margin-top:3px"><span>我已閱讀並同意<a href="terms.html" target="_blank">服務條款</a>，了解本服務提供情報整理與投標協助、不保證得標，投標前須回政府電子採購網原始公告確認。</span></label>
-    <label style="display:flex;gap:8px;font-size:13px;line-height:1.6;margin:12px 0"><input type="checkbox" name="同意個資" value="同意" required style="margin-top:3px"><span>我同意本平台依<a href="privacy.html" target="_blank">隱私政策</a>蒐集處理上述資料，用於註冊試用、訂閱開通與聯絡。</span></label>
-    <button type="submit" class="btn gold" style="width:100%;padding:14px;font-size:16px">完成註冊・立即開始試用</button>
+    <label style="display:flex;gap:8px;font-size:13px;line-height:1.6;margin:12px 0"><input type="checkbox" name="同意個資" value="同意" required style="margin-top:3px"><span>我同意本平台依<a href="privacy.html" target="_blank">隱私政策</a>蒐集處理上述資料，用於註冊完成免費使用一個月、訂閱開通與聯絡。</span></label>
+    <button type="submit" class="btn gold" style="width:100%;padding:14px;font-size:16px">註冊完成，免費使用一個月</button>
     <p id="trial-msg" style="font-size:13px;line-height:1.6;margin:10px 0 0"></p>
   </form>
 
 <div class="sec-head" id="feedback"><h3>封閉試用使用心得</h3><span>勾選＋留言・試用截止前填寫</span></div>
   <form id="feedback-form" style="margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)">
-    <p style="margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--muted)">感謝試用 1 個月。填完心得，試用後加入標準版 <b>NT$499</b> 付費成功，<b>加送 1 個月會員＋電子書 1 本</b>。</p>
+    <p style="margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--muted)">感謝免費使用一個月。填完心得，試用後加入標準版 <b>NT$499</b> 付費成功，<b>加送 1 個月會員＋電子書 1 本</b>。</p>
     <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">公司名稱 *</label><input name="公司名稱" required style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px">
     <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">Email *</label><input name="email" type="email" required style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px">
-    <label style="display:block;font-size:13px;font-weight:700;margin:12px 0 4px">1. 試用期間有沒有看到想投的案件？</label>
+    <label style="display:block;font-size:13px;font-weight:700;margin:12px 0 4px">1. 免費使用一個月期間有沒有看到想投的案件？</label>
     <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px"><label><input type="radio" name="看到想投案件" value="有，已領標/準備投"> 有，已領標/準備投</label><label><input type="radio" name="看到想投案件" value="有，還在評估"> 有，還在評估</label><label><input type="radio" name="看到想投案件" value="沒有符合的"> 沒有符合的</label></div>
     <label style="display:block;font-size:13px;font-weight:700;margin:12px 0 4px">2. 最有用的功能（可複選）</label>
     <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px"><label><input type="checkbox" name="最有用功能" value="案件配對排名"> 案件配對排名</label><label><input type="checkbox" name="最有用功能" value="縣市瀏覽"> 縣市瀏覽</label><label><input type="checkbox" name="最有用功能" value="折數/報價錨點"> 折數/報價錨點</label><label><input type="checkbox" name="最有用功能" value="AI成本估算"> AI成本估算</label><label><input type="checkbox" name="最有用功能" value="Email通知"> Email通知</label><label><input type="checkbox" name="最有用功能" value="範本下載"> 範本下載</label><label><input type="checkbox" name="最有用功能" value="得標廠商排行"> 得標廠商排行</label><label><input type="checkbox" name="最有用功能" value="收藏倒數"> 收藏倒數</label></div>
@@ -1498,13 +1498,13 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
   </form>
 <div class="notice" id="install-card">
     <b>安裝投標雷達 APP</b><br>
-    免商店下載，加入主畫面全螢幕開啟；案件區看完整列表；註冊試用後每日看配對適合案件與截止倒數。
+    免商店下載，加入主畫面全螢幕開啟；案件區看完整列表；註冊後免費使用一個月，每日看配對適合案件與截止倒數。
     <button id="installBtn" class="btn gold" style="width:100%;padding:14px;font-size:16px;margin-top:10px" hidden>安裝投標雷達 APP</button>
     <p id="iosHint" style="font-size:14px;line-height:1.7;margin:10px 0 0" hidden>iPhone／iPad 安裝：用 Safari 開本頁 → 點下方「分享」→「加入主畫面」→「新增」，主畫面就會出現「投標雷達」圖示。</p>
     <p id="installDone" style="font-size:14px;line-height:1.7;margin:10px 0 0" hidden>已安裝完成，請從主畫面開啟投標雷達。</p>
   </div>
 <div class="notice">
-    <b>怎麼開始？</b>案件區不用註冊、看縣市今日案件完整列表；先註冊免費試用 1 個月看配對精選、折數報價與範本，覺得有用再開通付費方案。也可私訊官方 LINE
+    <b>怎麼開始？</b>案件區不用註冊、看縣市今日案件完整列表；註冊完成，免費使用一個月看配對精選、折數報價與範本，覺得有用再開通付費方案。也可私訊官方 LINE
     <b>@144hombm</b>，確認付費方案後私下提供付款資訊（不公開銀行帳號）。
   </div>
 
@@ -1536,8 +1536,8 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
       <button onclick="quickGo('tools')"><b>廠商專屬工具</b><span>盯機關・盯對手・截止提醒</span></button>
       <button onclick="quickGo('books')"><b>專業書籍</b><span>恒典文化購書・看試讀</span></button>
       <div class="quick-cat">訂閱與合作</div>
-      <button onclick="quickGo('plans')"><b>訂閱方案</b><span>註冊試用／499／1,999／企業版</span></button>
-      <button onclick="quickGo('trial')"><b>註冊試用 1 個月</b><span>先註冊・不需先付款</span></button>
+      <button onclick="quickGo('plans')"><b>訂閱方案</b><span>免費使用一個月／499／1,999／企業版</span></button>
+      <button onclick="quickGo('trial')"><b>註冊完成，免費使用一個月</b><span>先註冊・不需先付款</span></button>
       <button onclick="quickGo('cooperate')"><b>公司合作洽談</b><span>寫信進來討論合作</span></button>
     </div>
   </div>
@@ -1565,14 +1565,14 @@ const TEST_PLAN=(()=>{try{return TEST_PLANS[localStorage.getItem("bid-radar-test
 function isBeta(){const r=getRegistration();return !!(r&&r.beta&&trialActive())}
 function planLevel(){if(ADMIN)return 3;if(TEST_PLAN)return TEST_PLAN.level;if(isBeta())return 1;return trialActive()?0:-1}
 function caseUnlocked(c){return ADMIN||planLevel()>=1||!!c.free}
-/* ── 註冊試用：未註冊只能看方案/書籍/合作，試用功能須先註冊 ── */
+/* ── 註冊完成免費使用一個月：未註冊只能看方案/書籍/合作，免費使用功能須先註冊 ── */
 function getRegistration(){try{return JSON.parse(localStorage.getItem("bid-radar-registration")||"null")}catch(e){return null}}
 function trialActive(){if(ADMIN||TEST_PLAN)return true;const r=getRegistration();return !!(r&&r.trialEndsAt&&Date.now()<r.trialEndsAt)}
 function trialDaysLeft(){const r=getRegistration();if(!r||!r.trialEndsAt)return 0;return Math.max(0,Math.ceil((r.trialEndsAt-Date.now())/864e5))}
 function requireRegistration(action){
   if(trialActive())return true;
   const r=getRegistration();
-  toast(r?"1 個月試用已到期，請選擇付費方案或聯絡客服":"請先註冊，才能"+(action||"使用試用功能"));
+  toast(r?"免費使用一個月已到期，請選擇付費方案或聯絡客服":"請先註冊，才能"+(action||"使用此功能"));
   goToId("trial");return false;
 }
 function updateRegistrationUI(){
@@ -1582,11 +1582,11 @@ function updateRegistrationUI(){
     if(status){status.style.display="block";status.innerHTML="<b>方案預覽 "+TEST_PLAN.account+"（"+TEST_PLAN.label+"）：</b>"+TEST_PLAN.quota+"。此為方案權限預覽，不需註冊、不收費；切換其他方案用頁首預覽橫幅。";}
     return}
   if(r&&trialActive()){
-    if(badge)badge.innerHTML=isBeta()?"目前狀態 <b>封閉試用・剩 "+trialDaysLeft()+" 天・AI 剩 "+(r.aiQuota??5)+" 次</b>":"目前狀態 <b>試用中・剩 "+trialDaysLeft()+" 天</b>";
-    if(status){status.style.display="block";status.innerHTML="<b>已註冊試用中：</b>"+escH(r.company||"")+"（"+escH(r.email||"")+"），試用至 "+new Date(r.trialEndsAt).toLocaleDateString("zh-TW")+"。付費方案需另外確認開通，不會自動扣款。";}
+    if(badge)badge.innerHTML=isBeta()?"目前狀態 <b>封閉試用・剩 "+trialDaysLeft()+" 天・AI 剩 "+(r.aiQuota??5)+" 次</b>":"目前狀態 <b>免費使用中・剩 "+trialDaysLeft()+" 天</b>";
+    if(status){status.style.display="block";status.innerHTML="<b>已註冊，免費使用一個月中：</b>"+escH(r.company||"")+"（"+escH(r.email||"")+"），免費使用至 "+new Date(r.trialEndsAt).toLocaleDateString("zh-TW")+"。付費方案需另外確認開通，不會自動扣款。";}
   }else if(r){
-    if(badge)badge.innerHTML="目前狀態 <b>試用已到期</b>";
-    if(status){status.style.display="block";status.innerHTML="<b>1 個月試用已到期。</b>請選擇付費方案，或私訊官方 LINE @144hombm 由客服協助開通。";}
+    if(badge)badge.innerHTML="目前狀態 <b>免費使用一個月已到期</b>";
+    if(status){status.style.display="block";status.innerHTML="<b>免費使用一個月已到期。</b>請選擇付費方案，或私訊官方 LINE @144hombm 由客服協助開通。";}
   }else{
     if(badge)badge.innerHTML="目前狀態 <b>未註冊</b>";
     if(status)status.style.display="none";
@@ -1728,7 +1728,7 @@ function cardHTML(c,rank){
      <div class="card-main">
        <div class="tags">
          ${rank?`<span class="tag rank">${rank<=3?"最適合 第"+rank+"名":"適合排名 #"+rank}</span>`:""}
-         <span class="tag ${caseUnlocked(c)?"free":"paid"}">${ADMIN?"企業版全解鎖":TEST_PLAN?TEST_PLAN.label+(caseUnlocked(c)?"已解鎖":"未解鎖"):c.free?"試用精選":"付費完整版"}</span>
+         <span class="tag ${caseUnlocked(c)?"free":"paid"}">${ADMIN?"企業版全解鎖":TEST_PLAN?TEST_PLAN.label+(caseUnlocked(c)?"已解鎖":"未解鎖"):c.free?"免費精選":"付費完整版"}</span>
          <span class="tag">${c.type}標</span><span class="tag">${c.cat}</span><span class="tag">${c.region}</span>
          ${c.urgent?'<span class="tag hot">即將截止</span>':""}
        </div>
@@ -1766,13 +1766,13 @@ function cardHTML(c,rank){
     <div class="blur" aria-hidden="true">${meta}</div>
     <div class="lock-veil">
       <div class="lock-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-      <p>此案完整內容為付費方案<br><b>${TEST_PLAN?"免費試用先看每日精選 2 件，標準版起全部解鎖":"試用先看每日精選 2 件"}</b>，覺得有用再開通</p>
+      <p>此案完整內容為付費方案<br><b>${TEST_PLAN?"免費使用一個月先看每日精選 2 件，標準版起全部解鎖":"免費使用一個月先看每日精選 2 件"}</b>，覺得有用再開通</p>
       <button class="btn gold" onclick="goToId('plans')">看付費方案</button>
     </div></article>`;
 }
 
 
-/* ── 縣市瀏覽：未註冊看今日案件完整列表；配對排名/折數報價/範本/下包聯絡仍註冊試用或訂閱 ── */
+/* ── 縣市瀏覽：未註冊看今日案件完整列表；配對排名/折數報價/範本/下包聯絡仍註冊後免費使用一個月或訂閱 ── */
 let countySel="";
 const COUNTY_GROUPS=[["北部地區",["基隆市","台北市","新北市","桃園市","新竹市","新竹縣"]],["中部地區",["苗栗縣","台中市","彰化縣","南投縣","雲林縣"]],["南部地區",["嘉義市","嘉義縣","台南市","高雄市","屏東縣"]],["東部與離島",["宜蘭縣","花蓮縣","台東縣","澎湖縣","金門縣","連江縣"]]];
 function countyCounts(){const m={};CASES.forEach(c=>m[c.region]=(m[c.region]||0)+1);return m}
@@ -1896,15 +1896,15 @@ async function browseCounty(name){
     <div class="vb-stat"><b>${list.length.toLocaleString()} 件</b><span>今日案件</span></div>
     <div class="vb-stat"><b>${totalBudget?"NT$"+(totalBudget/1e8>=1?(totalBudget/1e8).toFixed(1)+" 億":Math.round(totalBudget/1e4).toLocaleString()+" 萬"):"—"}</b><span>預算合計</span></div>
     <div class="vb-stat"><b class="urgent" id="vb-urgent">${urgentKnown.toLocaleString()} 件</b><span>截標 ≤3 天</span></div>
-    <div class="vb-cta">${trialActive()?`<button type="button" class="btn gold" onclick="goToId('email-notify')">設定 Email 通知</button><small>有符合的新案寄到信箱</small>`:`<button type="button" class="btn gold" onclick="goToId('trial')">註冊 1 個月免費試用</button><small>不需先付款・不自動扣款</small>`}</div>
+    <div class="vb-cta">${trialActive()?`<button type="button" class="btn gold" onclick="goToId('email-notify')">設定 Email 通知</button><small>有符合的新案寄到信箱</small>`:`<button type="button" class="btn gold" onclick="goToId('trial')">註冊完成，免費使用一個月</button><small>不需先付款・不自動扣款</small>`}</div>
   </div>`;
   box.innerHTML=`<h4>${escH(name==="其他"?"其他／未標明縣市・中央機關":name)}：今日 ${list.length.toLocaleString()} 件${countyType!=="全部"?"・"+escH(countyType)+"標 "+filtered.length.toLocaleString()+" 件":""}${totalBudget?"・公開預算合計約 NT$"+totalBudget.toLocaleString():""}</h4>`
   +valueBar+`
   <div class="type-tabs" role="group" aria-label="標案類型篩選">${tabs}</div>
-  <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">以下為今日完整列表（共 ${filtered.length.toLocaleString()} 件，依公開預算由大到小）；每件標示離截標日的剩餘天數。配對排名、折數報價、範本與下包聯絡為註冊試用／訂閱功能。</p>`
-  +(top.length?top.map(c=>`<div class="county-case" data-case-id="${escH(c.id)}"><b>${escH(c.type)}標</b>｜${c.sourceUrl?`<a href="${escH(c.sourceUrl)}" target="_blank" rel="noopener">${escH(c.title)}</a>`:escH(c.title)}${deadlineBadge(c)}<br><span style="color:var(--muted)">${escH(c.org)}・${escH(c.budget)}・公告 ${c.announceDate&&c.announceDate.length===8?c.announceDate.slice(4,6)+"/"+c.announceDate.slice(6,8):escH(c.left)}</span>${trialActive()?"":`<div class="lock-insight"><span>🔒 適合度 <span class="blur" aria-hidden="true">88 分</span></span><span>建議報價 <span class="blur" aria-hidden="true">NT$000 萬</span></span><span>註冊後依你的專長計算</span><button type="button" onclick="goToId('trial')">免費試用看</button></div>`}</div>`).join(""):`<p>今日此範圍沒有${countyType==="全部"?"":escH(countyType)+"標"}招標公告，換分類或鄰近縣市看看。</p>`)
+  <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">以下為今日完整列表（共 ${filtered.length.toLocaleString()} 件，依公開預算由大到小）；每件標示離截標日的剩餘天數。配對排名、折數報價、範本與下包聯絡為註冊後免費使用一個月／訂閱功能。</p>`
+  +(top.length?top.map(c=>`<div class="county-case" data-case-id="${escH(c.id)}"><b>${escH(c.type)}標</b>｜${c.sourceUrl?`<a href="${escH(c.sourceUrl)}" target="_blank" rel="noopener">${escH(c.title)}</a>`:escH(c.title)}${deadlineBadge(c)}<br><span style="color:var(--muted)">${escH(c.org)}・${escH(c.budget)}・公告 ${c.announceDate&&c.announceDate.length===8?c.announceDate.slice(4,6)+"/"+c.announceDate.slice(6,8):escH(c.left)}</span>${trialActive()?"":`<div class="lock-insight"><span>🔒 適合度 <span class="blur" aria-hidden="true">88 分</span></span><span>建議報價 <span class="blur" aria-hidden="true">NT$000 萬</span></span><span>註冊後依你的專長計算</span><button type="button" onclick="goToId('trial')">註冊完成，免費使用一個月</button></div>`}</div>`).join(""):`<p>今日此範圍沒有${countyType==="全部"?"":escH(countyType)+"標"}招標公告，換分類或鄰近縣市看看。</p>`)
   +`<div id="county-winners" style="margin-top:14px"><h4>近半年得標廠商排行（載入中…）</h4><p style="font-size:13px;color:var(--muted)">彙總公開決標公告，幫你先知道這縣市平常誰在得標、競爭強不強。</p></div>`
-  +(trialActive()?"":`<button class="btn gold" style="margin-top:12px" onclick="goToId('trial')">免費註冊試用，看配對排名與建議報價</button>`);
+  +(trialActive()?"":`<button class="btn gold" style="margin-top:12px" onclick="goToId('trial')">註冊完成，免費使用一個月，看配對排名與建議報價</button>`);
   box.scrollIntoView({behavior:"smooth",block:"start"});
   observeDeadlines(top);
   try{
@@ -1929,7 +1929,7 @@ async function browseCounty(name){
       +(ranked.length?ranked.slice(0,showN).map((v,i)=>{const t=[...v.agencies.entries()].sort((a,b)=>b[1]-a[1])[0];
         return `<div class="county-case"><b>${i+1}. ${escH(v.name)}</b>・得標 ${v.wins} 次<br><span style="color:var(--muted)">常得標：${escH(t?t[0]:"—")}${t?"（"+t[1]+" 次）":""}</span></div>`}).join("")
         +(planLevel()>=2?`<p style="font-size:13px;color:var(--muted)">專業版顯示前 10 名。判讀：次數高代表對手在地經驗強，投標前評估避開正面對決或用專長差異化。</p>`
-          :`<div class="winner-lock">🔒 第 ${showN+1} 名起：<span class="blur" aria-hidden="true">○○營造有限公司・得標 00 次</span>（共 ${ranked.length.toLocaleString()} 家得標廠商）<br>完整排行、得標率與對手分析為專業版功能；先註冊免費試用看配對排名與折數報價。判讀：次數高代表對手在地經驗強，投標前評估避開正面對決或用專長差異化。<br><button type="button" class="btn gold" style="margin-top:8px" onclick="goToId('trial')">註冊 1 個月免費試用</button></div>`)
+          :`<div class="winner-lock">🔒 第 ${showN+1} 名起：<span class="blur" aria-hidden="true">○○營造有限公司・得標 00 次</span>（共 ${ranked.length.toLocaleString()} 家得標廠商）<br>完整排行、得標率與對手分析為專業版功能；先註冊註冊完成，免費使用一個月配對排名與折數報價。判讀：次數高代表對手在地經驗強，投標前評估避開正面對決或用專長差異化。<br><button type="button" class="btn gold" style="margin-top:8px" onclick="goToId('trial')">註冊完成，免費使用一個月</button></div>`)
         :`<p>近半年此範圍公開決標樣本不足，暫時排不出來。</p>`);
   }catch(e){
     const w=document.getElementById("county-winners");if(w)w.innerHTML=`<h4>近半年得標廠商排行</h4><p style="font-size:13px">決標資料載入未完成，請稍後再點一次此縣市（今日案件完整列表不受影響）。</p>`;
@@ -1939,7 +1939,7 @@ async function browseCounty(name){
 function render(){ if(typeof renderCountyBrowse==='function')try{renderCountyBrowse()}catch(e){} if(typeof renderCal==='function')try{renderCal()}catch(e){}
   if(!trialActive()){
     const r=getRegistration();
-    $("#cards").innerHTML='<div class="reg-gate"><h4>'+(r?"1 個月試用已到期":"先註冊，才能開始試用")+'</h4><p>'+(r?"試用期間已結束。選擇付費方案後由客服確認開通，不會自動扣款。":"註冊不用先付款，送出後立即開通 1 個月：每日精選 2 件完整內容、配對排名、折數與成本估算體驗。未註冊可到案件區看縣市今日案件完整列表（得標排行預覽前3名），註冊再到配對區看排名、折數報價與範本。")+'</p><button class="btn gold" onclick="goToId(\'trial\')">'+(r?"看付費方案":"免費註冊試用 1 個月")+'</button></div>';
+    $("#cards").innerHTML='<div class="reg-gate"><h4>'+(r?"免費使用一個月已到期":"先註冊，才能免費使用一個月")+'</h4><p>'+(r?"免費使用一個月期間已結束。選擇付費方案後由客服確認開通，不會自動扣款。":"註冊不用先付款，送出後註冊完成，免費使用一個月：每日精選 2 件完整內容、配對排名、折數與成本估算體驗。未註冊可到案件區看縣市今日案件完整列表（得標排行預覽前3名），註冊再到配對區看排名、折數報價與範本。")+'</p><button class="btn gold" onclick="goToId(\'trial\')">'+(r?"看付費方案":"註冊完成，免費使用一個月")+'</button></div>';
     $("#empty").style.display="none";const sum0=$("#search-summary");if(sum0)sum0.style.display="none";return matchCount(matchCriteria);
   }
   const q=$("#q").value.trim();
@@ -2019,13 +2019,13 @@ function applyMatch(){
   /* 未註冊：顯示符合件數預覽＋引導註冊，條件保留，註冊後直接看排名 */
   if(!trialActive()){
     const r=getRegistration();
-    box.innerHTML=`<b>依你的條件，今日公告符合 ${n} 件</b>（${matchSummaryText(matchCriteria)}）。<br>${r?"1 個月試用已到期，選擇付費方案後即可看這 "+n+" 件的適合度排名與建議報價。":"註冊免費試用 1 個月後，即可看這 "+n+" 件的適合度排名、建議報價與領標下一步；不用先付款。"}你的配對條件已保留，註冊完成會自動依此條件配對，不用重填。<br><button class="btn gold" style="margin-top:8px" onclick="goToId('trial')">${r?"看付費方案":"免費註冊試用 1 個月，看這 "+n+" 件排名"}</button>`;
+    box.innerHTML=`<b>依你的條件，今日公告符合 ${n} 件</b>（${matchSummaryText(matchCriteria)}）。<br>${r?"免費使用一個月已到期，選擇付費方案後即可看這 "+n+" 件的適合度排名與建議報價。":"註冊免費使用一個月後，即可看這 "+n+" 件的適合度排名、建議報價與領標下一步；不用先付款。"}你的配對條件已保留，註冊完成會自動依此條件配對，不用重填。<br><button class="btn gold" style="margin-top:8px" onclick="goToId('trial')">${r?"看付費方案":"註冊完成，免費使用一個月，看這 "+n+" 件排名"}</button>`;
     toast("符合 "+n+" 件，註冊後看排名");
     render();
     return;
   }
   const shown=render()||0;
-  box.innerHTML=`<b>配對完成，分數已依你的條件重算：</b>${matchSummaryText(matchCriteria)}<br>今日公告符合 <b>${n} 件</b>（依配對分排序，顯示前 30 件）；85+優先看、75–84很值得看。試用期間進站即依此條件配對；付費開通後可看全部符合案件。`;
+  box.innerHTML=`<b>配對完成，分數已依你的條件重算：</b>${matchSummaryText(matchCriteria)}<br>今日公告符合 <b>${n} 件</b>（依配對分排序，顯示前 30 件）；85+優先看、75–84很值得看。免費使用一個月期間進站即依此條件配對；付費開通後可看全部符合案件。`;
   toast(n?("配對完成：符合 "+n+" 件，已依適合度排序"):"配對完成：今日公告無符合案件，請放寬條件");
   showView("match","cases");
   }catch(err){console.error("applyMatch",err);toast("配對發生錯誤，請重新整理後再試一次")}
@@ -2044,16 +2044,16 @@ function toggleFav(id,btn){if(!requireRegistration("收藏案件"))return;
   }
 }
 function subscribe(plan){
-  if(trialActive()&&plan!=="免費試用"){goToId("trial");toast("試用中・已選"+plan+"，送出後客服確認付費開通，不自動扣款");const sel0=document.getElementById('trial-plan');if(sel0)sel0.value=plan.includes('企業')?'企業版4999':plan.includes('專業')?'專業版1999':'標準版499';return}
+  if(trialActive()&&plan!=="免費試用"){goToId("trial");toast("免費使用中・已選"+plan+"，送出後客服確認付費開通，不自動扣款");const sel0=document.getElementById('trial-plan');if(sel0)sel0.value=plan.includes('企業')?'企業版4999':plan.includes('專業')?'專業版1999':'標準版499';return}
   const sel=document.getElementById('trial-plan');
   if(sel) sel.value = plan.includes('企業')?'企業版4999':plan.includes('專業')?'專業版1999':plan.includes('標準')?'標準版499':'免費試用1個月';
   goToId('trial');
-  toast(plan==='免費試用'?'請完成註冊，立即開始 1 個月試用':'先註冊試用 1 個月，付費開通另行確認並送電子書 1 本');
+  toast(plan==='免費試用'?'註冊完成，免費使用一個月':'註冊完成，免費使用一個月，付費開通另行確認並送電子書 1 本');
 }
 function goFav(){filter="fav";
   document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f==="fav"));
   render();showView("match","cases");}
-const VIEW_META={cases:["案件區","不用註冊，依縣市看今日招標案件完整列表與得標廠商排行預覽。"],match:["配對區","填好條件，系統依適合度排名最值得投的案件。"],analysis:["分析・成本","註冊試用後使用折數、投標分析、機關排名與成本估算。"],matching:["廠商配對區","獨立頁面：發需求、找下包、接案與共同投標，不與案件混在一起。"],tools:["工具・書籍","盯機關、關鍵字訂閱、範本、檢查表與恒典文化購書。"],plans:["訂閱・合作","先註冊試用 1 個月，再比較付費方案與公司合作。"]};
+const VIEW_META={cases:["案件區","不用註冊，依縣市看今日招標案件完整列表與得標廠商排行預覽。"],match:["配對區","填好條件，系統依適合度排名最值得投的案件。"],analysis:["分析・成本","註冊後免費使用一個月折數、投標分析、機關排名與成本估算。"],matching:["廠商配對區","獨立頁面：發需求、找下包、接案與共同投標，不與案件混在一起。"],tools:["工具・書籍","盯機關、關鍵字訂閱、範本、檢查表與恒典文化購書。"],plans:["訂閱・合作","註冊完成，免費使用一個月，再比較付費方案與公司合作。"]};
 const VIEW_OF_ID={match:"match",cases:"match","county-browse":"cases",bigdata:"analysis",radar:"analysis",discount:"analysis","bid-analysis":"analysis","cost-estimate":"analysis",matching:"matching",tools:"tools",books:"tools","three-books":"tools",plans:"plans",trial:"plans","email-notify":"plans",cooperate:"plans",feedback:"plans"};
 let currentView="cases";
 function showView(name,targetId,opts){
@@ -2225,7 +2225,7 @@ function renderTemplates(){
       <div class="tpl-main"><b>${t}</b><span>${d}</span></div>
       <button class="dl ${free||planLevel()>=1?"":"lock"}" onclick="downloadTpl('${t}',${free})">${free||planLevel()>=1?"下載":"🔒 標準版起"}</button></div>`).join("");
 }
-function downloadTpl(t,free){if(!requireRegistration("下載試用範本"))return;
+function downloadTpl(t,free){if(!requireRegistration("下載範本"))return;
   if(!free&&planLevel()<1){toast("標準版起可下載全部範本");
     goToId("plans");return}
   const _r=getRegistration();const body=t+"\n投標雷達・標案情報範本\n授權下載："+(_r?(_r.company||"")+"（"+(_r.email||"")+"）":"")+"・僅供本公司投標使用，請勿轉傳\n\n投標前請回政府電子採購網原始公告確認資格與更正公告。";
@@ -2329,7 +2329,7 @@ function interestMatch(name){
 function renderVendorPool(){
   const el=document.getElementById("vendor-pool");if(!el)return;
   const pool=JSON.parse(localStorage.getItem("tender-vendor-pool")||"[]");
-  if(planLevel()<1){el.innerHTML='<p style="margin:0;font-size:13.5px;line-height:1.7;color:var(--muted)">🔒 訂閱客戶（標準版 NT$499 起，含封閉試用）免費看下包商專長清單；目前已登記 '+pool.length+' 家。註冊試用或訂閱後即可依工種／地區挑下包，聯絡方式交換制。</p>';return}
+  if(planLevel()<1){el.innerHTML='<p style="margin:0;font-size:13.5px;line-height:1.7;color:var(--muted)">🔒 訂閱客戶（標準版 NT$499 起，含封閉邀請）免費看下包商專長清單；目前已登記 '+pool.length+' 家。註冊後免費使用一個月或訂閱後即可依工種／地區挑下包，聯絡方式交換制。</p>';return}
   const ft=document.getElementById("pool-trade")?.value||"",fr=document.getElementById("pool-region")?.value||"";
   const list=pool.filter(v=>(!ft||v.trade===ft)&&(!fr||v.region===fr||v.region==="全台皆可"));
   el.innerHTML=list.length?list.map(v=>`<div style="border:1px solid var(--line,#e5ddc8);border-radius:12px;padding:12px;margin-top:10px"><b>${escH(v.company)}</b> <span style="color:#c0392b;font-weight:700">${escH(v.trade||v.specialty)}</span><br><small>${escH(v.grade||'')}・${escH(v.region)}・可接 ${escH(v.budget||"")}・${escH(v.role)}</small><p style="margin:6px 0;font-size:13.5px;line-height:1.7">能做的項目：${escH(v.items||v.intro)}</p><button class="btn gold" data-company="${escH(v.company)}" onclick="interestMatch(this.dataset.company)">我有興趣・交換聯絡</button></div>`).join("")
@@ -2740,7 +2740,7 @@ async function loadLiveCases(){
     document.getElementById("stat-score").innerHTML=(mapped[0]?mapped[0].score:0)+"<small> 分</small>";
     document.getElementById("stat-urgent").innerHTML="—<small> 件</small>";
     st.innerHTML="<b>今日公告已更新：</b>"+usedDate.slice(0,4)+"/"+usedDate.slice(4,6)+"/"+usedDate.slice(6,8)
-      +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"：全部適合案件已解鎖":"免費試用：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"試用每日精選前 2 件完整內容":"案件區看完整列表，註冊看配對排名")
+      +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"：全部適合案件已解鎖":"免費使用一個月：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"免費使用一個月每日精選前 2 件完整內容":"案件區看完整列表，註冊看配對排名")
       +(ADMIN?"":"")+"。截止日以原始公告為準。";
     render(); if(pendingMatch){pendingMatch=false;applyMatch();} enrichTopDetails(mapped.slice(0,3));
   }catch(e){
@@ -3249,10 +3249,10 @@ document.getElementById('trial-form').addEventListener('submit', async function(
   const existing=getRegistration();
   const sameEmail=existing&&String(existing.email||"").toLowerCase()===String(data.email||"").trim().toLowerCase();
   if(existing&&!trialActive()&&sameEmail&&!ADMIN&&!/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim())){
-    msg.innerHTML='<b>此 Email 的 1 個月試用已到期。</b>請選擇付費方案，或私訊官方 LINE @144hombm 由客服協助開通。';
+    msg.innerHTML='<b>此 Email 的 免費使用一個月已到期。</b>請選擇付費方案，或私訊官方 LINE @144hombm 由客服協助開通。';
     updateRegistrationUI();return;
   }
-  data._subject='投標雷達註冊試用-'+data['方案'];
+  data._subject='投標雷達註冊完成免費使用一個月-'+data['方案'];
   data._template='table';
   /* 先在本機開通 30 天試用，不等寄信結果 */
   const now=Date.now();
@@ -3264,8 +3264,8 @@ document.getElementById('trial-form').addEventListener('submit', async function(
     trialEndsAt:(sameEmail&&existing.trialEndsAt&&existing.trialEndsAt>now)?existing.trialEndsAt:now+30*864e5};
   try{localStorage.setItem("bid-radar-registration",JSON.stringify(reg));}catch(err){}
   updateRegistrationUI();render();if(matchCriteria)applyMatch();
-  msg.innerHTML=reg.beta?'<b>封閉試用已開通 1 個月：標準版全開＋專業版 AI 成本估算 5 次＋範本全部下載。</b>試用至 '+new Date(reg.trialEndsAt).toLocaleDateString('zh-TW')+'，請於截止前填寫使用心得；試用後加入標準版 NT$499 付費成功，加送 1 個月會員＋電子書 1 本。':'<b>註冊完成，1 個月免費試用已開通。</b>現在可到「配對區」看每日精選 2 件完整內容；客服將以 email 確認 '+escH(reg.email)+'；新案件通知依你填的條件比對寄送。試用期滿不自動扣款，付費方案需另外確認。';
-  toast("註冊完成，試用已開通");
+  msg.innerHTML=reg.beta?'<b>封閉試用已開通，免費使用一個月：標準版全開＋專業版 AI 成本估算 5 次＋範本全部下載。</b>免費使用至 '+new Date(reg.trialEndsAt).toLocaleDateString('zh-TW')+'，請於截止前填寫使用心得；試用後加入標準版 NT$499 付費成功，加送 1 個月會員＋電子書 1 本。':'<b>註冊完成，免費使用一個月已開通。</b>現在可到「配對區」看每日精選 2 件完整內容；客服將以 email 確認 '+escH(reg.email)+'；新案件通知依你填的條件比對寄送。免費使用一個月期滿不自動扣款，付費方案需另外確認。';
+  toast("註冊完成，免費使用一個月已開通");
   setTimeout(()=>showView("match","cases"),900);
   /* 寄信改背景送；失敗存待補送佇列，下次進站自動重試，不影響已開通試用 */
   sendRadarMail(data).then(ok=>{if(!ok)queuePendingMail(data);});
