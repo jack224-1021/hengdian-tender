@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://jack224-1021.github.io/hengdian-tender/icon-512.png">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta name="description" content="每日適合案件、適合度評分、截止倒數、競爭分析與大數據報價建議。案件區縣市今日案件常態免費觀看完整列表；註冊試用 1 個月看配對排名、折數報價與範本。">
+<meta name="description" content="每日適合案件、適合度評分、截止倒數、競爭分析與大數據報價建議。案件區依縣市看今日案件完整列表；註冊試用 1 個月看配對排名、折數報價與範本。">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b2340">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -695,6 +695,15 @@ body:not([data-current-view="cases"]) .hero,body:not([data-current-view="cases"]
 .county-result h4{margin:0 0 8px;font-size:16px}.county-case{padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.65}
 .county-case a{color:var(--navy);font-weight:700;text-decoration:none}
 @media(max-width:640px){.county-row>b{width:100%}}
+.type-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.type-tab{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#f7f9fb;font-size:14.5px;cursor:pointer;color:#16222e}
+.type-tab.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.county-btn{min-height:44px}
+.deadline-badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#eef4ea;color:#2e5b2e;font-size:12.5px;font-weight:700;white-space:nowrap}
+.deadline-badge.urgent{background:#fde8e8;color:#b42318}
+.deadline-badge.expired{background:#eceff2;color:#667085}
+.deadline-badge.unknown{background:#f7f3e8;color:#8a6d00;font-weight:400}
+
 
 /* ── 全站美編定版：清爽淺色、邊距對齊、層次一致 ── */
 .county-browse,.match-panel{margin:16px 0}
@@ -837,7 +846,7 @@ td,th{padding:12px 14px!important}
     <div class="plan-badge" id="plan-badge">目前狀態 <b>未註冊</b></div>
   </div>
   <div class="hero">
-    <h2>今天有 <em id="hero-count">… 件</em> 招標公告<br>案件區常態免費看</h2>
+    <h2>今天有 <em id="hero-count">… 件</em> 招標公告<br>案件區依縣市看</h2>
     <p>不用註冊，先依縣市看今日案件完整列表；註冊後填好條件，只看適合你的案。<b>分數＝與你的條件多合</b>，不是案件好壞。</p>
   </div>
   <div class="stats">
@@ -855,11 +864,11 @@ td,th{padding:12px 14px!important}
   <button type="button" data-view-btn="plans" onclick="showView('plans')"><b>訂閱・合作</b><span>註冊・方案</span></button>
   <button type="button" id="top-fav-btn" onclick="goFav()"><b>我的收藏</b><span>盯案・倒數</span></button>
 </div>
-<div class="view-title" id="view-title"><div class="eyebrow">投標雷達｜分類頁面</div><h2>案件區（常態免費）</h2><p>不用註冊，依縣市看今日招標案件完整列表與得標廠商排行預覽。</p></div>
+<div class="view-title" id="view-title"><div class="eyebrow">投標雷達｜分類頁面</div><h2>案件區</h2><p>不用註冊，依縣市看今日招標案件完整列表與得標廠商排行預覽。</p></div>
 
 <main class="page active" id="page-cases" data-page="cases" aria-label="案件區頁面">
 <section class="county-browse" id="county-browse" aria-label="縣市瀏覽">
-  <h3>📍 案件區｜縣市瀏覽（常態免費）</h3>
+  <h3>📍 案件區｜縣市瀏覽</h3>
   <p>不用註冊，點選縣市查看今日案件<b>完整列表</b>與得標廠商排行預覽。配對排名、折數報價、範本下載與下包聯絡為註冊試用／訂閱功能。</p>
   <div id="county-list">今日公告載入後顯示各縣市件數…</div>
   <div class="county-result" id="county-result" style="display:none"></div>
@@ -1318,10 +1327,10 @@ td,th{padding:12px 14px!important}
 
 </main>
 <main class="page" id="page-plans" data-page="plans" aria-label="訂閱與合作頁面">
-<div class="sec-head"><h3>免費 vs 試用 vs 付費</h3><span>案件區常態免費不用註冊；配對排名、折數報價、範本、下包聯絡先註冊試用 1 個月</span></div>
+<div class="sec-head"><h3>免費 vs 試用 vs 付費</h3><span>案件區不用註冊；配對排名、折數報價、範本、下包聯絡先註冊試用 1 個月</span></div>
   <div class="compare"><table>
 <tr><th>功能</th><th>註冊試用 1 個月</th><th>標準版 499</th><th>專業版 1,999</th><th class="pro">企業版 4,999</th></tr>
-<tr><td>案件區｜縣市今日案件完整列表</td><td class="yes">常態免費</td><td class="yes">常態免費</td><td class="yes">常態免費</td><td class="yes">常態免費</td></tr>
+<tr><td>案件區｜縣市今日案件完整列表</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
 <tr><td>配對區｜每日適合案件排名</td><td class="lim">精選 2 件</td><td class="yes">全部</td><td class="yes">全部</td><td class="yes">全部・5席</td></tr>
 <tr><td>收藏・截止倒數</td><td class="lim">精選案件可收藏</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ 團隊共用</td></tr>
 <tr><td>個案折數・投標分析・機關排名</td><td class="lim">精選案件可體驗</td><td class="yes">✓</td><td class="yes">完整分析</td><td class="yes">完整＋對手預測</td></tr>
@@ -1337,7 +1346,7 @@ td,th{padding:12px 14px!important}
   <p style="margin-top:8px"><b>年繳專屬禮遇：</b>專業版與企業版<b>年繳</b>，一年內任選 2 個目標案件，贈服務建議書＋評選簡報製作各 1 份（共 2 次，非每案贈送；月繳不含，超過以單件包加購）。企業版年繳 NT$49,999 另含優先排程。</p>
 </section>
 <div class="plans">
-<article class="plan"><h4>註冊試用</h4><p class="sub">案件區常態免費；註冊再看配對排名</p><div class="price"><b>NT$0</b><span>/ 1 個月</span></div><ul><li>案件區完整列表常態免費</li><li>配對每日精選 2 件</li><li>適合度評分</li><li>決標雷達查詢</li><li>廠商登記・看匿名摘要</li></ul><button class="btn primary" onclick="subscribe('免費試用')">先註冊試用 1 個月</button></article>
+<article class="plan"><h4>註冊試用</h4><p class="sub">案件區不用註冊；註冊再看配對排名</p><div class="price"><b>NT$0</b><span>/ 1 個月</span></div><ul><li>案件區完整列表</li><li>配對每日精選 2 件</li><li>適合度評分</li><li>決標雷達查詢</li><li>廠商登記・看匿名摘要</li></ul><button class="btn primary" onclick="subscribe('免費試用')">先註冊試用 1 個月</button></article>
 <article class="plan reco"><span class="reco-badge">推薦</span><h4>標準版</h4><p class="sub">全部適合案件一次看</p><div class="price"><b>NT$499</b><span>/ 月</span></div><ul><li>全部適合案件</li><li>收藏・截止倒數</li><li>關鍵字・機關偏好不限</li><li>文件範本庫</li><li>下包專長清單免費看＋每月 1 次交換聯絡</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn gold" onclick="subscribe('標準版')">先註冊試用 1 個月</button></article>
 <article class="plan"><h4>專業版</h4><p class="sub">情報＋投標判斷</p><div class="price"><b>NT$1,999</b><span>/ 月</span></div><ul><li>標準版全部功能</li><li>投標判讀・報價建議</li><li>空白標單 AI 成本估算・利潤粗估</li><li>得標次數完整分析</li><li>下包配對每月 3 次交換聯絡・優先排序</li><li>超過次數單次 NT$399 加購</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn primary" onclick="subscribe('專業版')">先註冊試用 1 個月</button></article>
 <article class="plan enterprise"><span class="reco-badge">VIP</span><h4>企業版</h4><p class="sub">大數據全解鎖・團隊使用</p><div class="price"><b>NT$4,999</b><span>/ 月</span></div><ul><li>專業版全部功能</li><li>對手情報與可能投標對手預測</li><li>得標折數完整版（分布・家數情境・報價錨點）</li><li>機關商機預測・AI 決策報告每月 10 份</li><li>5 席團隊帳號・下包交換每月 10 次</li><li><b>年繳 NT$49,999</b>（約83折）</li><li>訂閱送電子書 1 本（見上方優惠）</li></ul><button class="btn gold" onclick="subscribe('企業版')">先註冊試用 1 個月</button></article>
@@ -1452,13 +1461,13 @@ td,th{padding:12px 14px!important}
   </form>
 <div class="notice" id="install-card">
     <b>安裝投標雷達 APP</b><br>
-    免商店下載，加入主畫面全螢幕開啟；案件區常態免費看完整列表；註冊試用後每日看配對適合案件與截止倒數。
+    免商店下載，加入主畫面全螢幕開啟；案件區看完整列表；註冊試用後每日看配對適合案件與截止倒數。
     <button id="installBtn" class="btn gold" style="width:100%;padding:14px;font-size:16px;margin-top:10px" hidden>安裝投標雷達 APP</button>
     <p id="iosHint" style="font-size:14px;line-height:1.7;margin:10px 0 0" hidden>iPhone／iPad 安裝：用 Safari 開本頁 → 點下方「分享」→「加入主畫面」→「新增」，主畫面就會出現「投標雷達」圖示。</p>
     <p id="installDone" style="font-size:14px;line-height:1.7;margin:10px 0 0" hidden>已安裝完成，請從主畫面開啟投標雷達。</p>
   </div>
 <div class="notice">
-    <b>怎麼開始？</b>案件區不用註冊、常態免費看縣市今日案件完整列表；先註冊免費試用 1 個月看配對精選、折數報價與範本，覺得有用再開通付費方案。也可私訊官方 LINE
+    <b>怎麼開始？</b>案件區不用註冊、看縣市今日案件完整列表；先註冊免費試用 1 個月看配對精選、折數報價與範本，覺得有用再開通付費方案。也可私訊官方 LINE
     <b>@144hombm</b>，確認付費方案後私下提供付款資訊（不公開銀行帳號）。
   </div>
 
@@ -1726,7 +1735,7 @@ function cardHTML(c,rank){
 }
 
 
-/* ── 縣市瀏覽：案件區常態免費，未註冊看今日案件完整列表；配對排名/折數報價/範本/下包聯絡仍註冊試用或訂閱 ── */
+/* ── 縣市瀏覽：未註冊看今日案件完整列表；配對排名/折數報價/範本/下包聯絡仍註冊試用或訂閱 ── */
 let countySel="";
 const COUNTY_GROUPS=[["北部地區",["基隆市","台北市","新北市","桃園市","新竹市","新竹縣"]],["中部地區",["苗栗縣","台中市","彰化縣","南投縣","雲林縣"]],["南部地區",["嘉義市","嘉義縣","台南市","高雄市","屏東縣"]],["東部與離島",["宜蘭縣","花蓮縣","台東縣","澎湖縣","金門縣","連江縣"]]];
 function countyCounts(){const m={};CASES.forEach(c=>m[c.region]=(m[c.region]||0)+1);return m}
@@ -1739,18 +1748,104 @@ function renderCountyBrowse(){
     +COUNTY_GROUPS.map(([g,cs])=>`<div class="county-row"><b>${g}</b>${cs.map(c=>btn(c,c)).join("")}</div>`).join("");
 }
 setTimeout(()=>{try{renderCountyBrowse()}catch(e){}},0);
+
+let countyType="全部";
+function deadlineDays(dt){const a=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());const n=new Date();const b=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((a-b)/864e5);}
+function deadlineInfo(c){
+  if(c.deadlineFull){const dt=rocToDate(c.deadlineFull);
+    if(dt){const days=deadlineDays(dt);
+      return {days,cls:days<0?"expired":days<=3?"urgent":"",
+        label:days<0?"已截止":days===0?"今天截止（截標剩 0 天）":"截標剩 "+days+" 天（"+(dt.getMonth()+1)+"/"+dt.getDate()+" 截止）"};}}
+  return null;
+}
+function deadlineBadge(c){
+  const info=deadlineInfo(c);
+  if(info)return `<span class="deadline-badge ${info.cls}" data-dl="${escH(c.id)}">${escH(info.label)}</span>`;
+  if(c.deadlineChecked)return `<span class="deadline-badge unknown" data-dl="${escH(c.id)}">截標日見原始公告</span>`;
+  return `<span class="deadline-badge unknown" data-dl="${escH(c.id)}">截標日查詢中…</span>`;
+}
+function updateDeadlineBadges(c){
+  document.querySelectorAll("[data-dl]").forEach(el=>{
+    if(el.dataset.dl===String(c.id))el.outerHTML=deadlineBadge(c);});
+}
+function dlCache(){try{return JSON.parse(localStorage.getItem("bidradar-deadline-cache")||"{}")}catch(e){return{}}}
+function dlCacheSet(k,v){try{const m=dlCache();m[k]=v;const keys=Object.keys(m);
+  if(keys.length>3000)keys.slice(0,keys.length-3000).forEach(x=>delete m[x]);
+  localStorage.setItem("bidradar-deadline-cache",JSON.stringify(m))}catch(e){}}
+function applyDeadline(c,dl){
+  c.deadlineChecked=true;
+  const dt=dl?rocToDate(dl):null;
+  if(dt){c.deadlineFull=String(dl).replace(/\s+/g," ");
+    c.deadline=(dt.getMonth()+1)+"/"+dt.getDate()+" 截止";
+    c.leftDays=deadlineDays(dt);
+    c.urgent=c.leftDays>=0&&c.leftDays<=3;}
+  updateDeadlineBadges(c);
+}
+let dlQueue=[],dlRunning=0,dlStopped=false,dlObserver=null;
+async function fetchDeadline(c){
+  const key=c.unitId+"|"+c.jobNumber;
+  const cache=dlCache();
+  if(key in cache){applyDeadline(c,cache[key]);return;}
+  if(!c.unitId||!c.jobNumber){applyDeadline(c,"");return;}
+  const res=await fetch("https://pcc-api.openfun.app/api/tender?unit_id="+encodeURIComponent(c.unitId)+"&job_number="+encodeURIComponent(c.jobNumber),{headers:{"Accept":"application/json"}});
+  if(res.status===429){dlStopped=true;throw new Error("rate-limit");}
+  if(!res.ok)throw new Error("detail "+res.status);
+  const j=await res.json();
+  const recs=(j.records||[]).filter(r=>r.detail);
+  const rec=recs[recs.length-1];
+  let dl="";
+  if(rec){const d=rec.detail;
+    for(const k of Object.keys(d))if(/截止投標$/.test(k)&&d[k]){dl=String(d[k]).trim();break;}
+    if(rec.source_url)c.sourceUrl=rec.source_url;}
+  dlCacheSet(key,dl);
+  applyDeadline(c,dl);
+}
+function pumpDeadlines(){
+  while(dlRunning<2&&dlQueue.length&&!dlStopped){
+    const c=dlQueue.shift();dlRunning++;
+    fetchDeadline(c).catch(()=>{c.deadlineChecked=true;updateDeadlineBadges(c);
+      if(dlStopped){dlQueue.forEach(x=>{x.deadlineChecked=true;updateDeadlineBadges(x)});dlQueue=[];}})
+      .finally(()=>{dlRunning--;setTimeout(pumpDeadlines,300);});
+  }
+}
+function queueDeadline(c){
+  if(c.deadlineFull||c.deadlineChecked)return;
+  if(dlStopped){c.deadlineChecked=true;updateDeadlineBadges(c);return;}
+  if(!dlQueue.includes(c))dlQueue.push(c);
+  pumpDeadlines();
+}
+function observeDeadlines(list){
+  if(dlObserver)dlObserver.disconnect();
+  const byId={};list.forEach(c=>byId[c.id]=c);
+  if(!("IntersectionObserver" in window)){list.slice(0,30).forEach(queueDeadline);return;}
+  dlObserver=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.isIntersecting){
+      const c=byId[en.target.dataset.caseId];
+      if(c)queueDeadline(c);
+      dlObserver.unobserve(en.target);}});
+  },{rootMargin:"600px"});
+  document.querySelectorAll(".county-case[data-case-id]").forEach(el=>dlObserver.observe(el));
+}
+function setCountyType(t){countyType=t;if(countySel)browseCounty(countySel);}
+
 async function browseCounty(name){
   countySel=name;renderCountyBrowse();
   const box=document.getElementById("county-result");box.style.display="block";
   const list=name==="全台灣"?CASES.slice():name==="其他"?CASES.filter(c=>c.region==="全台灣"):CASES.filter(c=>c.region===name);
-  const top=list.slice().sort((a,b)=>b.amount-a.amount); /* 常態免費：完整列表，不截斷 */
-  const totalBudget=list.reduce((a,c)=>a+(c.amount||0),0);
-  box.innerHTML=`<h4>${escH(name==="其他"?"其他／未標明縣市・中央機關":name)}：今日 ${list.length.toLocaleString()} 件${totalBudget?"・公開預算合計約 NT$"+totalBudget.toLocaleString():""}</h4>
-  <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">以下為今日完整列表（共 ${list.length.toLocaleString()} 件，依公開預算由大到小），常態免費觀看；配對排名、折數報價、範本與下包聯絡為註冊試用／訂閱功能。</p>`
-  +(top.length?top.map(c=>`<div class="county-case"><b>${escH(c.type)}標</b>｜${c.sourceUrl?`<a href="${escH(c.sourceUrl)}" target="_blank" rel="noopener">${escH(c.title)}</a>`:escH(c.title)}<br><span style="color:var(--muted)">${escH(c.org)}・${escH(c.budget)}・${escH(c.left)}</span></div>`).join(""):`<p>今日此縣市沒有招標公告，換鄰近縣市看看。</p>`)
+  const counts={"全部":list.length,"工程":0,"勞務":0,"財物":0};
+  list.forEach(c=>{if(counts[c.type]!==undefined)counts[c.type]++});
+  const filtered=countyType==="全部"?list:list.filter(c=>c.type===countyType);
+  const top=filtered.slice().sort((a,b)=>b.amount-a.amount); /* 完整列表，不截斷 */
+  const totalBudget=filtered.reduce((a,c)=>a+(c.amount||0),0);
+  const tabs=["全部","工程","勞務","財物"].map(t=>`<button type="button" class="type-tab${countyType===t?" on":""}" aria-pressed="${countyType===t}" onclick="setCountyType('${t}')">${t==="全部"?"全部":t+"標"} (${counts[t].toLocaleString()})</button>`).join("");
+  box.innerHTML=`<h4>${escH(name==="其他"?"其他／未標明縣市・中央機關":name)}：今日 ${list.length.toLocaleString()} 件${countyType!=="全部"?"・"+escH(countyType)+"標 "+filtered.length.toLocaleString()+" 件":""}${totalBudget?"・公開預算合計約 NT$"+totalBudget.toLocaleString():""}</h4>
+  <div class="type-tabs" role="group" aria-label="標案類型篩選">${tabs}</div>
+  <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">以下為今日完整列表（共 ${filtered.length.toLocaleString()} 件，依公開預算由大到小）；截標剩餘天數依原始公告截止投標日計算，查不到的請點案件名稱看原始公告。配對排名、折數報價、範本與下包聯絡為註冊試用／訂閱功能。</p>`
+  +(top.length?top.map(c=>`<div class="county-case" data-case-id="${escH(c.id)}"><b>${escH(c.type)}標</b>｜${c.sourceUrl?`<a href="${escH(c.sourceUrl)}" target="_blank" rel="noopener">${escH(c.title)}</a>`:escH(c.title)}${deadlineBadge(c)}<br><span style="color:var(--muted)">${escH(c.org)}・${escH(c.budget)}・公告 ${c.announceDate&&c.announceDate.length===8?c.announceDate.slice(4,6)+"/"+c.announceDate.slice(6,8):escH(c.left)}</span></div>`).join(""):`<p>今日此範圍沒有${countyType==="全部"?"":escH(countyType)+"標"}招標公告，換分類或鄰近縣市看看。</p>`)
   +`<div id="county-winners" style="margin-top:14px"><h4>近半年得標廠商排行（載入中…）</h4><p style="font-size:13px;color:var(--muted)">彙總公開決標公告，幫你先知道這縣市平常誰在得標、競爭強不強。</p></div>`
   +(trialActive()?"":`<button class="btn gold" style="margin-top:12px" onclick="goToId('trial')">免費註冊試用，看配對排名與建議報價</button>`);
   box.scrollIntoView({behavior:"smooth",block:"start"});
+  observeDeadlines(top);
   try{
     const rows=await radarPeriodRows("2026H2");
     const key=name==="全台灣"?"":name==="其他"?null:name.replace("台","臺");
@@ -1782,7 +1877,7 @@ async function browseCounty(name){
 function render(){ if(typeof renderCountyBrowse==='function')try{renderCountyBrowse()}catch(e){} if(typeof renderCal==='function')try{renderCal()}catch(e){}
   if(!trialActive()){
     const r=getRegistration();
-    $("#cards").innerHTML='<div class="reg-gate"><h4>'+(r?"1 個月試用已到期":"先註冊，才能開始試用")+'</h4><p>'+(r?"試用期間已結束。選擇付費方案後由客服確認開通，不會自動扣款。":"註冊不用先付款，送出後立即開通 1 個月：每日精選 2 件完整內容、配對排名、折數與成本估算體驗。未註冊可常態免費到案件區看縣市今日案件完整列表（得標排行預覽前3名），註冊再到配對區看排名、折數報價與範本。")+'</p><button class="btn gold" onclick="goToId(\'trial\')">'+(r?"看付費方案":"免費註冊試用 1 個月")+'</button></div>';
+    $("#cards").innerHTML='<div class="reg-gate"><h4>'+(r?"1 個月試用已到期":"先註冊，才能開始試用")+'</h4><p>'+(r?"試用期間已結束。選擇付費方案後由客服確認開通，不會自動扣款。":"註冊不用先付款，送出後立即開通 1 個月：每日精選 2 件完整內容、配對排名、折數與成本估算體驗。未註冊可到案件區看縣市今日案件完整列表（得標排行預覽前3名），註冊再到配對區看排名、折數報價與範本。")+'</p><button class="btn gold" onclick="goToId(\'trial\')">'+(r?"看付費方案":"免費註冊試用 1 個月")+'</button></div>';
     $("#empty").style.display="none";const sum0=$("#search-summary");if(sum0)sum0.style.display="none";return matchCount(matchCriteria);
   }
   const q=$("#q").value.trim();
@@ -1896,7 +1991,7 @@ function subscribe(plan){
 function goFav(){filter="fav";
   document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f==="fav"));
   render();showView("match","cases");}
-const VIEW_META={cases:["案件區（常態免費）","不用註冊，依縣市看今日招標案件完整列表與得標廠商排行預覽。"],match:["配對區","填好條件，系統依適合度排名最值得投的案件。"],analysis:["分析・成本","註冊試用後使用折數、投標分析、機關排名與成本估算。"],matching:["廠商配對區","獨立頁面：發需求、找下包、接案與共同投標，不與案件混在一起。"],tools:["工具・書籍","盯機關、關鍵字訂閱、範本、檢查表與恒典文化購書。"],plans:["訂閱・合作","先註冊試用 1 個月，再比較付費方案與公司合作。"]};
+const VIEW_META={cases:["案件區","不用註冊，依縣市看今日招標案件完整列表與得標廠商排行預覽。"],match:["配對區","填好條件，系統依適合度排名最值得投的案件。"],analysis:["分析・成本","註冊試用後使用折數、投標分析、機關排名與成本估算。"],matching:["廠商配對區","獨立頁面：發需求、找下包、接案與共同投標，不與案件混在一起。"],tools:["工具・書籍","盯機關、關鍵字訂閱、範本、檢查表與恒典文化購書。"],plans:["訂閱・合作","先註冊試用 1 個月，再比較付費方案與公司合作。"]};
 const VIEW_OF_ID={match:"match",cases:"match","county-browse":"cases",bigdata:"analysis",radar:"analysis",discount:"analysis","bid-analysis":"analysis","cost-estimate":"analysis",matching:"matching",tools:"tools",books:"tools","three-books":"tools",plans:"plans",trial:"plans",cooperate:"plans",feedback:"plans"};
 let currentView="cases";
 function showView(name,targetId,opts){
@@ -2583,7 +2678,7 @@ async function loadLiveCases(){
     document.getElementById("stat-score").innerHTML=(mapped[0]?mapped[0].score:0)+"<small> 分</small>";
     document.getElementById("stat-urgent").innerHTML="—<small> 件</small>";
     st.innerHTML="<b>今日公告已更新：</b>"+usedDate.slice(0,4)+"/"+usedDate.slice(4,6)+"/"+usedDate.slice(6,8)
-      +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"：全部適合案件已解鎖":"免費試用：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"試用每日精選前 2 件完整內容":"案件區常態免費看完整列表，註冊看配對排名")
+      +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"：全部適合案件已解鎖":"免費試用：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"試用每日精選前 2 件完整內容":"案件區看完整列表，註冊看配對排名")
       +(ADMIN?"":"")+"。截止日以原始公告為準。";
     render(); if(pendingMatch){pendingMatch=false;applyMatch();} enrichTopDetails(mapped.slice(0,3));
   }catch(e){
@@ -2619,9 +2714,10 @@ async function enrichTopDetails(list){
       const get=pat=>{for(const k of Object.keys(d))if(pat.test(k)&&d[k])return String(d[k]).trim();return "";};
       const dl=get(/截止投標$/); const dt=rocToDate(dl);
       if(dt){c.deadlineFull=dl.replace(/\s+/g," ");c.deadline=(dt.getMonth()+1)+"/"+dt.getDate()+" 截止";
-        c.leftDays=Math.ceil((dt-Date.now())/864e5);
+        c.leftDays=deadlineDays(dt);
         c.left=c.leftDays<0?"已截止":c.leftDays===0?"今天截止":"剩 "+c.leftDays+" 天";
-        c.urgent=c.leftDays>=0&&c.leftDays<=3; if(c.urgent)urgent++;}
+        c.urgent=c.leftDays>=0&&c.leftDays<=3; if(c.urgent)urgent++;
+        c.deadlineChecked=true;dlCacheSet(c.unitId+"|"+c.jobNumber,c.deadlineFull);updateDeadlineBadges(c);}
       c.awardMethod=get(/決標方式$/);
       if(rec.source_url)c.sourceUrl=rec.source_url;
       render();
