@@ -1755,14 +1755,26 @@ function deadlineInfo(c){
   if(c.deadlineFull){const dt=rocToDate(c.deadlineFull);
     if(dt){const days=deadlineDays(dt);
       return {days,cls:days<0?"expired":days<=3?"urgent":"",
-        label:days<0?"已截止":days===0?"今天截止（截標剩 0 天）":"截標剩 "+days+" 天（"+(dt.getMonth()+1)+"/"+dt.getDate()+" 截止）"};}}
+        label:days<0?"已截止":days===0?"今天截止":"截標剩 "+days+" 天"};}}
   return null;
 }
 function deadlineBadge(c){
+  if(!c.deadlineFull&&c.unitId&&c.jobNumber){const v=dlCache()[c.unitId+"|"+c.jobNumber];
+    if(v&&rocToDate(v)){c.deadlineFull=v;c.deadlineChecked=true;}}
   const info=deadlineInfo(c);
   if(info)return `<span class="deadline-badge ${info.cls}" data-dl="${escH(c.id)}">${escH(info.label)}</span>`;
-  if(c.deadlineChecked)return `<span class="deadline-badge unknown" data-dl="${escH(c.id)}">截標日見原始公告</span>`;
+  if(c.deadlineChecked)return `<span data-dl="${escH(c.id)}" hidden></span>`;
   return `<span class="deadline-badge unknown" data-dl="${escH(c.id)}">截標日查詢中…</span>`;
+}
+function extractDeadline(detail){
+  const hits=[];
+  (function walk(o){if(!o||typeof o!=="object")return;
+    for(const k of Object.keys(o)){const v=o[k];
+      if(typeof v==="string"&&v.trim())hits.push([k,v.trim()]);
+      else if(v&&typeof v==="object")walk(v);}})(detail);
+  for(const pat of [/截止投標/,/投標截止/,/截止日期/,/開標日期/,/開標時間/]){
+    for(const [k,v] of hits)if(pat.test(k)&&rocToDate(v))return v;}
+  return "";
 }
 function updateDeadlineBadges(c){
   document.querySelectorAll("[data-dl]").forEach(el=>{
@@ -1781,36 +1793,38 @@ function applyDeadline(c,dl){
     c.urgent=c.leftDays>=0&&c.leftDays<=3;}
   updateDeadlineBadges(c);
 }
-let dlQueue=[],dlRunning=0,dlStopped=false,dlObserver=null;
+let dlQueue=[],dlRunning=0,dlStopped=false,dlObserver=null,dlPauseUntil=0;
 async function fetchDeadline(c){
   const key=c.unitId+"|"+c.jobNumber;
   const cache=dlCache();
-  if(key in cache){applyDeadline(c,cache[key]);return;}
+  if(cache[key]&&rocToDate(cache[key])){applyDeadline(c,cache[key]);return;}
   if(!c.unitId||!c.jobNumber){applyDeadline(c,"");return;}
   const res=await fetch("https://pcc-api.openfun.app/api/tender?unit_id="+encodeURIComponent(c.unitId)+"&job_number="+encodeURIComponent(c.jobNumber),{headers:{"Accept":"application/json"}});
   if(res.status===429){dlStopped=true;throw new Error("rate-limit");}
   if(!res.ok)throw new Error("detail "+res.status);
   const j=await res.json();
   const recs=(j.records||[]).filter(r=>r.detail);
-  const rec=recs[recs.length-1];
   let dl="";
-  if(rec){const d=rec.detail;
-    for(const k of Object.keys(d))if(/截止投標$/.test(k)&&d[k]){dl=String(d[k]).trim();break;}
-    if(rec.source_url)c.sourceUrl=rec.source_url;}
-  dlCacheSet(key,dl);
+  for(let i=recs.length-1;i>=0&&!dl;i--)dl=extractDeadline(recs[i].detail);
+  const rec=recs[recs.length-1];
+  if(rec&&rec.source_url)c.sourceUrl=rec.source_url;
+  if(dl)dlCacheSet(key,dl);
   applyDeadline(c,dl);
 }
 function pumpDeadlines(){
-  while(dlRunning<2&&dlQueue.length&&!dlStopped){
-    const c=dlQueue.shift();dlRunning++;
-    fetchDeadline(c).catch(()=>{c.deadlineChecked=true;updateDeadlineBadges(c);
-      if(dlStopped){dlQueue.forEach(x=>{x.deadlineChecked=true;updateDeadlineBadges(x)});dlQueue=[];}})
-      .finally(()=>{dlRunning--;setTimeout(pumpDeadlines,300);});
-  }
+  if(dlRunning>=1||!dlQueue.length)return;
+  const wait=dlPauseUntil-Date.now();
+  if(wait>0){setTimeout(pumpDeadlines,wait+50);return;}
+  const c=dlQueue.shift();dlRunning++;
+  fetchDeadline(c).then(()=>{dlStopped=false;}).catch(err=>{
+    c.dlTries=(c.dlTries||0)+1;
+    if(err&&err.message==="rate-limit"){dlStopped=true;dlPauseUntil=Date.now()+15000;}
+    if(c.dlTries<3){dlQueue.unshift(c);}
+    else{c.deadlineChecked=true;updateDeadlineBadges(c);}
+  }).finally(()=>{dlRunning--;setTimeout(pumpDeadlines,700);});
 }
 function queueDeadline(c){
   if(c.deadlineFull||c.deadlineChecked)return;
-  if(dlStopped){c.deadlineChecked=true;updateDeadlineBadges(c);return;}
   if(!dlQueue.includes(c))dlQueue.push(c);
   pumpDeadlines();
 }
@@ -1823,7 +1837,7 @@ function observeDeadlines(list){
       const c=byId[en.target.dataset.caseId];
       if(c)queueDeadline(c);
       dlObserver.unobserve(en.target);}});
-  },{rootMargin:"600px"});
+  },{rootMargin:"300px"});
   document.querySelectorAll(".county-case[data-case-id]").forEach(el=>dlObserver.observe(el));
 }
 function setCountyType(t){countyType=t;if(countySel)browseCounty(countySel);}
@@ -1840,7 +1854,7 @@ async function browseCounty(name){
   const tabs=["全部","工程","勞務","財物"].map(t=>`<button type="button" class="type-tab${countyType===t?" on":""}" aria-pressed="${countyType===t}" onclick="setCountyType('${t}')">${t==="全部"?"全部":t+"標"} (${counts[t].toLocaleString()})</button>`).join("");
   box.innerHTML=`<h4>${escH(name==="其他"?"其他／未標明縣市・中央機關":name)}：今日 ${list.length.toLocaleString()} 件${countyType!=="全部"?"・"+escH(countyType)+"標 "+filtered.length.toLocaleString()+" 件":""}${totalBudget?"・公開預算合計約 NT$"+totalBudget.toLocaleString():""}</h4>
   <div class="type-tabs" role="group" aria-label="標案類型篩選">${tabs}</div>
-  <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">以下為今日完整列表（共 ${filtered.length.toLocaleString()} 件，依公開預算由大到小）；截標剩餘天數依原始公告截止投標日計算，查不到的請點案件名稱看原始公告。配對排名、折數報價、範本與下包聯絡為註冊試用／訂閱功能。</p>`
+  <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">以下為今日完整列表（共 ${filtered.length.toLocaleString()} 件，依公開預算由大到小）；每件標示離截標日的剩餘天數。配對排名、折數報價、範本與下包聯絡為註冊試用／訂閱功能。</p>`
   +(top.length?top.map(c=>`<div class="county-case" data-case-id="${escH(c.id)}"><b>${escH(c.type)}標</b>｜${c.sourceUrl?`<a href="${escH(c.sourceUrl)}" target="_blank" rel="noopener">${escH(c.title)}</a>`:escH(c.title)}${deadlineBadge(c)}<br><span style="color:var(--muted)">${escH(c.org)}・${escH(c.budget)}・公告 ${c.announceDate&&c.announceDate.length===8?c.announceDate.slice(4,6)+"/"+c.announceDate.slice(6,8):escH(c.left)}</span></div>`).join(""):`<p>今日此範圍沒有${countyType==="全部"?"":escH(countyType)+"標"}招標公告，換分類或鄰近縣市看看。</p>`)
   +`<div id="county-winners" style="margin-top:14px"><h4>近半年得標廠商排行（載入中…）</h4><p style="font-size:13px;color:var(--muted)">彙總公開決標公告，幫你先知道這縣市平常誰在得標、競爭強不強。</p></div>`
   +(trialActive()?"":`<button class="btn gold" style="margin-top:12px" onclick="goToId('trial')">免費註冊試用，看配對排名與建議報價</button>`);
@@ -2700,8 +2714,12 @@ async function loadLiveCases(){
     render();
   }
 }
-function rocToDate(s){const m=String(s||"").match(/(\d{2,3})\/(\d{1,2})\/(\d{1,2})/);
-  if(!m)return null;return new Date(+m[1]+1911,+m[2]-1,+m[3]);}
+function rocToDate(s){const t=String(s||"");
+  let m=t.match(/(20\d{2})\s*[\/\-年]\s*(\d{1,2})\s*[\/\-月]\s*(\d{1,2})/);
+  if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+  m=t.match(/(?<!\d)(\d{2,3})\s*[\/\-年]\s*(\d{1,2})\s*[\/\-月]\s*(\d{1,2})/);
+  if(m)return new Date(+m[1]+1911,+m[2]-1,+m[3]);
+  return null;}
 async function enrichTopDetails(list){
   let urgent=0;
   for(const c of list){
@@ -2712,7 +2730,7 @@ async function enrichTopDetails(list){
       const recs=(j.records||[]).filter(r=>r.detail);
       const rec=recs[recs.length-1]; if(!rec)continue; const d=rec.detail;
       const get=pat=>{for(const k of Object.keys(d))if(pat.test(k)&&d[k])return String(d[k]).trim();return "";};
-      const dl=get(/截止投標$/); const dt=rocToDate(dl);
+      const dl=extractDeadline(d); const dt=rocToDate(dl);
       if(dt){c.deadlineFull=dl.replace(/\s+/g," ");c.deadline=(dt.getMonth()+1)+"/"+dt.getDate()+" 截止";
         c.leftDays=deadlineDays(dt);
         c.left=c.leftDays<0?"已截止":c.leftDays===0?"今天截止":"剩 "+c.leftDays+" 天";
