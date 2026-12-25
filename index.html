@@ -1393,8 +1393,8 @@ td,th{padding:12px 14px!important}
     </fieldset>
     <label style="display:block;font-size:13px;font-weight:700;margin:10px 0 4px">預算帶／備註（選填）</label>
     <textarea name="備註" rows="2" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px"></textarea>
-    <label style="display:flex;gap:8px;font-size:13px;line-height:1.6;margin:12px 0"><input type="checkbox" name="同意條款" value="同意" required style="margin-top:3px"><span>我已閱讀並同意<a href="../hengdian-tender-site/terms.html" target="_blank">服務條款</a>，了解本服務提供情報整理與投標協助、不保證得標，投標前須回政府電子採購網原始公告確認。</span></label>
-    <label style="display:flex;gap:8px;font-size:13px;line-height:1.6;margin:12px 0"><input type="checkbox" name="同意個資" value="同意" required style="margin-top:3px"><span>我同意本平台依<a href="../hengdian-tender-site/privacy.html" target="_blank">隱私政策</a>蒐集處理上述資料，用於註冊試用、訂閱開通與聯絡。</span></label>
+    <label style="display:flex;gap:8px;font-size:13px;line-height:1.6;margin:12px 0"><input type="checkbox" name="同意條款" value="同意" required style="margin-top:3px"><span>我已閱讀並同意<a href="terms.html" target="_blank">服務條款</a>，了解本服務提供情報整理與投標協助、不保證得標，投標前須回政府電子採購網原始公告確認。</span></label>
+    <label style="display:flex;gap:8px;font-size:13px;line-height:1.6;margin:12px 0"><input type="checkbox" name="同意個資" value="同意" required style="margin-top:3px"><span>我同意本平台依<a href="privacy.html" target="_blank">隱私政策</a>蒐集處理上述資料，用於註冊試用、訂閱開通與聯絡。</span></label>
     <button type="submit" class="btn gold" style="width:100%;padding:14px;font-size:16px">完成註冊・立即開始試用</button>
     <p id="trial-msg" style="font-size:13px;line-height:1.6;margin:10px 0 0"></p>
   </form>
@@ -1446,7 +1446,7 @@ td,th{padding:12px 14px!important}
     <input id="coop-phone" name="電話或LINE" placeholder="方便我們快速聯繫">
     <label for="coop-message">想討論的合作內容 *</label>
     <textarea id="coop-message" name="合作內容" rows="6" required placeholder="請寫下貴公司的需求：想合作的項目、預計帳號數或案件類型、希望的合作方式、預算與時程（有的話）…"></textarea>
-    <label class="consent"><input type="checkbox" name="同意個資" value="同意" required><span>我同意本平台依<a href="../hengdian-tender-site/privacy.html" target="_blank">隱私政策</a>蒐集處理上述資料，用於合作洽談與回覆聯絡。</span></label>
+    <label class="consent"><input type="checkbox" name="同意個資" value="同意" required><span>我同意本平台依<a href="privacy.html" target="_blank">隱私政策</a>蒐集處理上述資料，用於合作洽談與回覆聯絡。</span></label>
     <button type="submit" class="btn gold" style="width:100%;padding:14px;font-size:16px">寄出合作洽談信</button>
     <p id="coop-msg" style="font-size:13px;line-height:1.6;margin:10px 0 0"></p>
   </form>
@@ -1467,7 +1467,7 @@ td,th{padding:12px 14px!important}
     案件為政府電子採購網公開公告即時串接，適合度為系統依專長／地區／預算帶評分。<br>
     投標前請回政府電子採購網原始公告確認資格與更正公告。<br>
     本服務提供情報與文件協助，不保證得標。<br>
-    投標雷達・<a href="../hengdian-tender-site/privacy.html">隱私政策</a>・<a href="../hengdian-tender-site/terms.html">服務條款</a>・<a href="#radar">決標雷達 Radar</a>・官方 LINE @144hombm・<a href="#cooperate">公司合作洽談</a>・<a href="https://jack224-1021.github.io/hengdian-culture/?utm_source=bid-radar&utm_medium=referral&utm_campaign=professional-books" target="_blank" rel="noopener">恒典文化購書</a><br>
+    投標雷達・<a href="privacy.html">隱私政策</a>・<a href="terms.html">服務條款</a>・<a href="#radar">決標雷達 Radar</a>・官方 LINE @144hombm・<a href="#cooperate">公司合作洽談</a>・<a href="https://jack224-1021.github.io/hengdian-culture/?utm_source=bid-radar&utm_medium=referral&utm_campaign=professional-books" target="_blank" rel="noopener">恒典文化購書</a><br>
     <span class="tech-foot"><img src="../hengdian-tender-site/hengdian-tech-logo.png" alt="恒典科技 LOGO" width="34" height="34"><b>恒典科技出品</b></span><br>© 2026 恒典管理顧問有限公司 版權所有
   </p>
 
@@ -3046,10 +3046,44 @@ document.getElementById("cards").innerHTML="<div class=\"empty\" style=\"display
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
+/* 註冊寄信與試用開通解耦：寄信失敗不擋試用，失敗存佇列下次進站補送 */
+async function sendRadarMail(data){
+  try{
+    const res=await fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    return !!(res&&res.ok);
+  }catch(e){return false}
+}
+function queuePendingMail(data){
+  try{
+    const key="bid-radar-pending-mail";
+    let q=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(q))q=[];
+    const id=String(data._subject||"")+"|"+String(data.email||"").toLowerCase();
+    q=q.filter(x=>x&&x.id!==id);
+    q.push({id:id,data:data,queuedAt:Date.now()});
+    localStorage.setItem(key,JSON.stringify(q.slice(-20)));
+  }catch(e){}
+}
+async function flushPendingMail(){
+  try{
+    const key="bid-radar-pending-mail";
+    let q=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(q)||!q.length)return;
+    const remain=[];
+    for(const item of q){
+      const ok=item&&item.data?await sendRadarMail(item.data):false;
+      if(!ok)remain.push(item);
+    }
+    if(remain.length)localStorage.setItem(key,JSON.stringify(remain));
+    else localStorage.removeItem(key);
+  }catch(e){}
+}
+flushPendingMail();
 document.getElementById('trial-form').addEventListener('submit', async function(e){
   e.preventDefault();
   const msg=document.getElementById('trial-msg');
   const _fd=new FormData(this);const data=Object.fromEntries(_fd.entries());data['通知類型']=_fd.getAll('通知類型').join('、');
+  if(!String(data['公司名稱']||'').trim()||!String(data['聯絡人']||'').trim()||!String(data.email||'').trim()){
+    msg.innerHTML='<b>請填公司名稱、聯絡人與 Email 後再送出。</b>';return;
+  }
   const existing=getRegistration();
   const sameEmail=existing&&String(existing.email||"").toLowerCase()===String(data.email||"").trim().toLowerCase();
   if(existing&&!trialActive()&&sameEmail&&!ADMIN&&!/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim())){
@@ -3058,25 +3092,21 @@ document.getElementById('trial-form').addEventListener('submit', async function(
   }
   data._subject='投標雷達註冊試用-'+data['方案'];
   data._template='table';
-  msg.textContent='註冊送出中…';
-  try{
-    const res=await fetch('../hengdian-tender-site/https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-    if(!res.ok) throw new Error('send failed');
-    const now=Date.now();
-    const codeBeta=/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim());
-    const keepBeta=!!(sameEmail&&existing.beta);
-    const reg={company:data['公司名稱'],contact:data['聯絡人'],email:String(data.email||"").trim(),planInterest:data['方案'],
-      registeredAt:(sameEmail&&existing.registeredAt)||now,
-      beta:codeBeta||keepBeta,betaCode:String(data['封閉試用邀請碼']||'').trim().toUpperCase()||(keepBeta?existing.betaCode||"":""),aiQuota:keepBeta?(existing.aiQuota??5):(codeBeta?5:0),
-      trialEndsAt:(sameEmail&&existing.trialEndsAt&&existing.trialEndsAt>now)?existing.trialEndsAt:now+((/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim()))?30:30)*864e5};
-    localStorage.setItem("bid-radar-registration",JSON.stringify(reg));
-    updateRegistrationUI();render();if(matchCriteria)applyMatch();
-    msg.innerHTML=reg.beta?'<b>封閉試用已開通 1 個月：標準版全開＋專業版 AI 成本估算 5 次＋範本全部下載。</b>試用至 '+new Date(reg.trialEndsAt).toLocaleDateString('zh-TW')+'，請於截止前填寫使用心得；試用後加入標準版 NT$499 付費成功，加送 1 個月會員＋電子書 1 本。':'<b>註冊完成，1 個月免費試用已開通。</b>現在可到「配對區」看每日精選 2 件完整內容；客服將以 email 確認 '+escH(reg.email)+'；新案件通知依你填的條件比對寄送。試用期滿不自動扣款，付費方案需另外確認。';
-    toast("註冊完成，試用已開通");
-    setTimeout(()=>showView("match","cases"),900);
-  }catch(err){
-    msg.innerHTML='註冊送出失敗，尚未開通試用。請稍後再試，或私訊官方 LINE <b>@144hombm</b> 協助註冊。';
-  }
+  /* 先在本機開通 30 天試用，不等寄信結果 */
+  const now=Date.now();
+  const codeBeta=/^BETA-/i.test(String(data['封閉試用邀請碼']||'').trim());
+  const keepBeta=!!(sameEmail&&existing.beta);
+  const reg={company:data['公司名稱'],contact:data['聯絡人'],email:String(data.email||"").trim(),planInterest:data['方案'],
+    registeredAt:(sameEmail&&existing.registeredAt)||now,
+    beta:codeBeta||keepBeta,betaCode:String(data['封閉試用邀請碼']||'').trim().toUpperCase()||(keepBeta?existing.betaCode||"":""),aiQuota:keepBeta?(existing.aiQuota??5):(codeBeta?5:0),
+    trialEndsAt:(sameEmail&&existing.trialEndsAt&&existing.trialEndsAt>now)?existing.trialEndsAt:now+30*864e5};
+  try{localStorage.setItem("bid-radar-registration",JSON.stringify(reg));}catch(err){}
+  updateRegistrationUI();render();if(matchCriteria)applyMatch();
+  msg.innerHTML=reg.beta?'<b>封閉試用已開通 1 個月：標準版全開＋專業版 AI 成本估算 5 次＋範本全部下載。</b>試用至 '+new Date(reg.trialEndsAt).toLocaleDateString('zh-TW')+'，請於截止前填寫使用心得；試用後加入標準版 NT$499 付費成功，加送 1 個月會員＋電子書 1 本。':'<b>註冊完成，1 個月免費試用已開通。</b>現在可到「配對區」看每日精選 2 件完整內容；客服將以 email 確認 '+escH(reg.email)+'；新案件通知依你填的條件比對寄送。試用期滿不自動扣款，付費方案需另外確認。';
+  toast("註冊完成，試用已開通");
+  setTimeout(()=>showView("match","cases"),900);
+  /* 寄信改背景送；失敗存待補送佇列，下次進站自動重試，不影響已開通試用 */
+  sendRadarMail(data).then(ok=>{if(!ok)queuePendingMail(data);});
 });
 
 document.getElementById('feedback-form').addEventListener('submit',async function(e){e.preventDefault();const msg=document.getElementById('feedback-msg');const fd=new FormData(this);const data=Object.fromEntries(fd.entries());data['最有用功能']=fd.getAll('最有用功能').join('、');data['改進處']=fd.getAll('改進處').join('、');data._subject='投標雷達封閉試用心得-'+data['公司名稱'];data._template='table';msg.textContent='送出中…';try{const res=await fetch('../hengdian-tender-site/https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});if(!res.ok)throw new Error('fail');msg.innerHTML='<b>心得已收到，感謝！</b>加入標準版 NT$499 付費成功後，加送 1 個月會員＋電子書 1 本，客服以 email 確認開通。';this.reset()}catch(err){msg.innerHTML='送出失敗，請稍後再試或私訊官方 LINE <b>@144hombm</b>。'}});
