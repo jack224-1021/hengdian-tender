@@ -10,10 +10,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jack224-1021.github.io/hengdian-tender/">
 <meta property="og:image" content="https://jack224-1021.github.io/hengdian-tender/icon-512.png">
-<link rel="icon" href="../hengdian-tender-site/icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../hengdian-tender-site/apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="description" content="每日適合案件、適合度評分、截止倒數、競爭分析與大數據報價建議。案件區縣市今日案件常態免費觀看完整列表；註冊試用 1 個月看配對排名、折數報價與範本。">
-<link rel="manifest" href="../hengdian-tender-site/manifest.json">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b2340">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -832,8 +832,8 @@ td,th{padding:12px 14px!important}
 
 <header>
   <div class="brand">
-    <div class="logo"><img src="../hengdian-tender-site/logo.png" alt="投標雷達 LOGO" width="58" height="58"></div>
-    <div><h1>投標雷達</h1><p>BID RADAR・標案情報與決標分析</p><span class="tech-brand"><img src="../hengdian-tender-site/hengdian-tech-logo.png" alt="恒典科技 LOGO" width="24" height="24">恒典科技出品</span></div>
+    <div class="logo"><img src="logo.png" alt="投標雷達 LOGO" width="58" height="58"></div>
+    <div><h1>投標雷達</h1><p>BID RADAR・標案情報與決標分析</p><span class="tech-brand"><img src="hengdian-tech-logo.png" alt="恒典科技 LOGO" width="24" height="24">恒典科技出品</span></div>
     <div class="plan-badge" id="plan-badge">目前狀態 <b>未註冊</b></div>
   </div>
   <div class="hero">
@@ -1068,7 +1068,7 @@ td,th{padding:12px 14px!important}
       <button class="btn primary" onclick="downloadCostCsv()">下載估算表 CSV</button>
       <button class="btn" onclick="copyCostSummary()">複製估算摘要</button>
     </div>
-    <p class="bd-note" style="color:var(--muted)"><b>估算邊界：</b>單價為工項類別市場區間粗估（Beta），未含特殊工法、夜間施工、運距異常與廠商既有庫存優勢；正式投標前請以協力廠商／材料商實際詢價校正高占比工項。估算不保證得標或獲利。</p>
+    <p class="bd-note" style="color:var(--muted)"><b>估算邊界：</b>單價為工項類別市場區間粗估，未含特殊工法、夜間施工、運距異常與廠商既有庫存優勢；正式投標前請以協力廠商／材料商實際詢價校正高占比工項。估算不保證得標或獲利。</p>
   </section>
 
 </main>
@@ -1079,7 +1079,7 @@ td,th{padding:12px 14px!important}
     <section class="tool" aria-label="機關最愛">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="m12 3 2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7z"/></svg></div>
         <h4>機關最愛</h4><span class="plan-tag">試用可設定</span></div>
-      <p>把常投、想經營的招標機關加入最愛，偏好先保存在此裝置；通知服務開通後，再依最愛機關提醒。點一下加入／取消。</p>
+      <p>把常投、想經營的招標機關加入最愛，偏好保存在此裝置，登記通知後依最愛機關提醒。點一下加入／取消。</p>
       <div class="agency-grid" id="agencies"></div>
     </section>
 
@@ -1097,7 +1097,7 @@ td,th{padding:12px 14px!important}
     <section class="tool" aria-label="推播通知">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></div>
         <h4>通知偏好</h4><span class="plan-tag paid">開通後啟用</span></div>
-      <p>先保存你想收的提醒類型；App 推播／LINE 通知正式開通後才會送達，現在不會假裝已推播。</p>
+      <p>保存你想收的提醒類型，登記後以 Email／LINE 通知送達。</p>
       <div id="push-settings"></div>
     </section>
 
@@ -1130,7 +1130,7 @@ td,th{padding:12px 14px!important}
     <section class="tool" aria-label="得標廠商追蹤">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v3l2 2"/></svg></div>
         <h4>競爭廠商追蹤</h4><span class="plan-tag paid">標準版起</span></div>
-      <p>把常跟你搶案的廠商加入追蹤清單（保存在此裝置）；主動通知開通後，再提醒新得標。想先知道某機關都誰在得標，直接點案件卡的「該機關得標排名」，或用決標雷達依廠商名稱查詢後加入追蹤。</p>
+      <p>把常跟你搶案的廠商加入追蹤清單（保存在此裝置）；登記通知後提醒新得標。想先知道某機關都誰在得標，直接點案件卡的「該機關得標排名」，或用決標雷達依廠商名稱查詢後加入追蹤。</p>
       <div class="agency-grid" id="rival-list"></div>
     </section>
 
@@ -1153,7 +1153,7 @@ td,th{padding:12px 14px!important}
     <section class="tool" aria-label="團隊協作">
       <div class="tool-head"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.2 3.4-4.8 6.5-4.8s5.5 1.6 6.5 4.8M16 5.5a3.5 3.5 0 0 1 0 6.4M18.5 15.5c1.7.7 2.7 2.1 3.2 4.5"/></svg></div>
         <h4>團隊協作</h4><span class="plan-tag paid">標準版起</span></div>
-      <p>企業版規劃多席共用收藏、截止與文件檢查；目前尚未開通團隊帳號，先登記需求，開通後再邀請成員。</p>
+      <p>企業版多席共用收藏、截止與文件檢查；登記需求後由客服協助開通團隊帳號並邀請成員。</p>
       <div id="member-list"></div>
       <button class="btn primary" style="width:100%;margin-top:10px" onclick="goToId('cooperate')">登記團隊需求</button>
     </section>
@@ -1468,7 +1468,7 @@ td,th{padding:12px 14px!important}
     投標前請回政府電子採購網原始公告確認資格與更正公告。<br>
     本服務提供情報與文件協助，不保證得標。<br>
     投標雷達・<a href="privacy.html">隱私政策</a>・<a href="terms.html">服務條款</a>・<a href="#radar">決標雷達 Radar</a>・官方 LINE @144hombm・<a href="#cooperate">公司合作洽談</a>・<a href="https://jack224-1021.github.io/hengdian-culture/?utm_source=bid-radar&utm_medium=referral&utm_campaign=professional-books" target="_blank" rel="noopener">恒典文化購書</a><br>
-    <span class="tech-foot"><img src="../hengdian-tender-site/hengdian-tech-logo.png" alt="恒典科技 LOGO" width="34" height="34"><b>恒典科技出品</b></span><br>© 2026 恒典管理顧問有限公司 版權所有
+    <span class="tech-foot"><img src="hengdian-tech-logo.png" alt="恒典科技 LOGO" width="34" height="34"><b>恒典科技出品</b></span><br>© 2026 恒典管理顧問有限公司 版權所有
   </p>
 
 <div class="quick-sheet" id="quick-sheet" role="dialog" aria-label="快速功能分類" onclick="if(event.target===this)toggleQuick(false)">
@@ -1501,7 +1501,7 @@ td,th{padding:12px 14px!important}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ── 測試帳號：?test=free|standard|pro|enterprise 進入（記住本裝置），?test=0 退出 ──
+/* ── 方案預覽：?test=free|standard|pro|enterprise 進入（記住本裝置），?test=0 退出 ──
    主席最高權限：?admin=chairman 進入，?admin=0 退出。兩者互斥，避免全解鎖蓋掉方案差異。 */
 (function(){try{const q=new URLSearchParams(location.search),a=q.get("admin"),t=q.get("test");
   if(a==="chairman"){localStorage.setItem("bid-radar-admin","1");localStorage.removeItem("bid-radar-test-plan");}
@@ -1531,9 +1531,9 @@ function requireRegistration(action){
 }
 function updateRegistrationUI(){
   const badge=document.getElementById("plan-badge"),status=document.getElementById("reg-status"),r=getRegistration();
-  if(ADMIN){if(badge)badge.innerHTML="目前方案 <b>企業版 VIP・主席測試全解鎖</b>";return}
-  if(TEST_PLAN){if(badge)badge.innerHTML="測試帳號 <b>"+TEST_PLAN.label+"・"+TEST_PLAN.price+"</b>";
-    if(status){status.style.display="block";status.innerHTML="<b>測試帳號 "+TEST_PLAN.account+"（"+TEST_PLAN.label+"）：</b>"+TEST_PLAN.quota+"。此為方案權限測試，不需註冊、不收費；切換其他方案用頁首測試橫幅。";}
+  if(ADMIN){if(badge)badge.innerHTML="目前方案 <b>企業版 VIP・全解鎖</b>";return}
+  if(TEST_PLAN){if(badge)badge.innerHTML="方案預覽 <b>"+TEST_PLAN.label+"・"+TEST_PLAN.price+"</b>";
+    if(status){status.style.display="block";status.innerHTML="<b>方案預覽 "+TEST_PLAN.account+"（"+TEST_PLAN.label+"）：</b>"+TEST_PLAN.quota+"。此為方案權限預覽，不需註冊、不收費；切換其他方案用頁首預覽橫幅。";}
     return}
   if(r&&trialActive()){
     if(badge)badge.innerHTML=isBeta()?"目前狀態 <b>封閉試用・剩 "+trialDaysLeft()+" 天・AI 剩 "+(r.aiQuota??5)+" 次</b>":"目前狀態 <b>試用中・剩 "+trialDaysLeft()+" 天</b>";
@@ -1713,7 +1713,7 @@ function cardHTML(c,rank){
       </div>
       <div class="case-panel" id="panel-${escH(c.id)}"></div>
       <div class="card-actions">
-        ${c.sourceUrl?`<a class="btn" style="text-align:center;text-decoration:none;box-sizing:border-box" href="../hengdian-tender-site/${escH(c.sourceUrl)}" target="_blank" rel="noopener">看原始公告</a>`:`<button class="btn" onclick="toast('此案無原始公告連結')">看原始公告</button>`}
+        ${c.sourceUrl?`<a class="btn" style="text-align:center;text-decoration:none;box-sizing:border-box" href="${escH(c.sourceUrl)}" target="_blank" rel="noopener">看原始公告</a>`:`<button class="btn" onclick="toast('此案無原始公告連結')">看原始公告</button>`}
       </div></article>`;
   }
   return `<article class="card locked" data-id="${c.id}">${head}
@@ -1747,7 +1747,7 @@ async function browseCounty(name){
   const totalBudget=list.reduce((a,c)=>a+(c.amount||0),0);
   box.innerHTML=`<h4>${escH(name==="其他"?"其他／未標明縣市・中央機關":name)}：今日 ${list.length.toLocaleString()} 件${totalBudget?"・公開預算合計約 NT$"+totalBudget.toLocaleString():""}</h4>
   <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">以下為今日完整列表（共 ${list.length.toLocaleString()} 件，依公開預算由大到小），常態免費觀看；配對排名、折數報價、範本與下包聯絡為註冊試用／訂閱功能。</p>`
-  +(top.length?top.map(c=>`<div class="county-case"><b>${escH(c.type)}標</b>｜${c.sourceUrl?`<a href="../hengdian-tender-site/${escH(c.sourceUrl)}" target="_blank" rel="noopener">${escH(c.title)}</a>`:escH(c.title)}<br><span style="color:var(--muted)">${escH(c.org)}・${escH(c.budget)}・${escH(c.left)}</span></div>`).join(""):`<p>今日此縣市沒有招標公告，換鄰近縣市看看。</p>`)
+  +(top.length?top.map(c=>`<div class="county-case"><b>${escH(c.type)}標</b>｜${c.sourceUrl?`<a href="${escH(c.sourceUrl)}" target="_blank" rel="noopener">${escH(c.title)}</a>`:escH(c.title)}<br><span style="color:var(--muted)">${escH(c.org)}・${escH(c.budget)}・${escH(c.left)}</span></div>`).join(""):`<p>今日此縣市沒有招標公告，換鄰近縣市看看。</p>`)
   +`<div id="county-winners" style="margin-top:14px"><h4>近半年得標廠商排行（載入中…）</h4><p style="font-size:13px;color:var(--muted)">彙總公開決標公告，幫你先知道這縣市平常誰在得標、競爭強不強。</p></div>`
   +(trialActive()?"":`<button class="btn gold" style="margin-top:12px" onclick="goToId('trial')">免費註冊試用，看配對排名與建議報價</button>`);
   box.scrollIntoView({behavior:"smooth",block:"start"});
@@ -2114,7 +2114,7 @@ function renderChecks(){
 function toggleCheck(i){if(!requireRegistration("使用文件檢查"))return;doneChecks.has(i)?doneChecks.delete(i):doneChecks.add(i);
  localStorage.setItem("tender-doc-checks",JSON.stringify([...doneChecks]));renderChecks()}
 renderChecks();
-document.getElementById("member-list").innerHTML='<p style="margin:0;font-size:13px;color:var(--muted)">尚未開通團隊帳號。企業版多席共用開通後，成員名單會顯示在這裡。</p>';
+document.getElementById("member-list").innerHTML='<p style="margin:0;font-size:13px;color:var(--muted)">團隊成員名單將顯示在這裡，登記需求後由客服協助開通。</p>';
 const FAQS=[
  ["購書去哪裡？","請至恒典文化官網選購，可先看精華試讀。"],
  ["單次服務建議書怎麼詢價？","寄信或私訊 LINE 提供案件公告與截止日，客服依規模與交期報價；專業版／企業版年繳另贈 2 次建議書＋簡報（一年內任選 2 案）。"],
@@ -2203,7 +2203,7 @@ async function submitVendor(){
     const data={"公司名稱":company,"公司等級":grade,"統一編號":taxid,"想承接角色":role,"服務地區":region,"專長類別":specialty,
       "工種":trade,"可接金額帶":budget,"能做的項目":items,"實績與規模":intro,"聯絡方式":contact,"配對方案":plan,"有興趣需求":interest,
       "_subject":"投標雷達下包配對登記-"+company+"-"+plan,"_template":"table"};
-    const res=await fetch('../hengdian-tender-site/https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',
+    const res=await fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
     if(!res.ok)throw new Error('send failed');
     preview.innerHTML=`<b>已收到登記，平台審查後進配對池。</b><br>${escH(company)}・${escH(role)}<br>${escH(specialty)}・${escH(region)}<br><span>${escH(plan)}；廠商登記可看匿名摘要，訂閱會員由平台在雙方同意下交換聯絡。若 1 個工作天未收到確認，請私訊官方 LINE @144hombm。</span>`;
@@ -2448,7 +2448,7 @@ async function runRadar(){if(!requireRegistration("查詢決標雷達"))return;
 let discData=null;
 async function loadDiscount(){
   if(discData) return discData;
-  const r=await fetch('../hengdian-tender-site/discount-stats.json'); if(!r.ok) throw new Error('stats');
+  const r=await fetch('discount-stats.json'); if(!r.ok) throw new Error('stats');
   discData=await r.json();
   document.getElementById('disc-agencies').innerHTML=Object.keys(discData.agencies).map(a=>'<option value="'+escH(a)+'">').join('');
   return discData;
@@ -2552,7 +2552,7 @@ function mapLiveCase(r,i){
     parts:[["公司專長",Math.min(40,skill),40],["標案類型",typePts,20],["預算帶",budgetPts,20],["地區",regionPts,20]]};
 }
 async function fetchLiveDay(dateStr){
-  const res=await fetch("../hengdian-tender-site/https://pcc-api.openfun.app/api/listbydate?date="+dateStr,{headers:{"Accept":"application/json"}});
+  const res=await fetch("https://pcc-api.openfun.app/api/listbydate?date="+dateStr,{headers:{"Accept":"application/json"}});
   if(!res.ok)throw new Error("資料來源回應 "+res.status);
   const j=await res.json(); return j.records||[];
 }
@@ -2583,8 +2583,8 @@ async function loadLiveCases(){
     document.getElementById("stat-score").innerHTML=(mapped[0]?mapped[0].score:0)+"<small> 分</small>";
     document.getElementById("stat-urgent").innerHTML="—<small> 件</small>";
     st.innerHTML="<b>今日公告已更新：</b>"+usedDate.slice(0,4)+"/"+usedDate.slice(4,6)+"/"+usedDate.slice(6,8)
-      +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"測試帳號：全部適合案件已解鎖":"免費試用測試帳號：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"試用每日精選前 2 件完整內容":"案件區常態免費看完整列表，註冊看配對排名")
-      +(ADMIN?"，主席測試模式全部解鎖":"")+"。截止日以原始公告為準。";
+      +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"：全部適合案件已解鎖":"免費試用：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"試用每日精選前 2 件完整內容":"案件區常態免費看完整列表，註冊看配對排名")
+      +(ADMIN?"":"")+"。截止日以原始公告為準。";
     render(); if(pendingMatch){pendingMatch=false;applyMatch();} enrichTopDetails(mapped.slice(0,3));
   }catch(e){
     let cached=null;try{cached=JSON.parse(localStorage.getItem("bidradar-live-cache")||"null")}catch(_){}
@@ -2612,7 +2612,7 @@ async function enrichTopDetails(list){
   for(const c of list){
     if(!c.unitId||!c.jobNumber)continue;
     try{
-      const res=await fetch("../hengdian-tender-site/https://pcc-api.openfun.app/api/tender?unit_id="+encodeURIComponent(c.unitId)+"&job_number="+encodeURIComponent(c.jobNumber),{headers:{"Accept":"application/json"}});
+      const res=await fetch("https://pcc-api.openfun.app/api/tender?unit_id="+encodeURIComponent(c.unitId)+"&job_number="+encodeURIComponent(c.jobNumber),{headers:{"Accept":"application/json"}});
       if(!res.ok)continue; const j=await res.json();
       const recs=(j.records||[]).filter(r=>r.detail);
       const rec=recs[recs.length-1]; if(!rec)continue; const d=rec.detail;
@@ -2719,7 +2719,7 @@ async function submitDemand(){
   const region=document.getElementById("demand-region").value,budget=document.getElementById("demand-budget").value,detail=document.getElementById("demand-detail").value.trim();
   preview.innerHTML="<b>需求送平台審查中…</b><br>"+escH(title)+"・"+escH(region)+"・"+escH(budget);
   try{
-    const res=await fetch("../hengdian-tender-site/https://formsubmit.co/ajax/vanns123@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+    const res=await fetch("https://formsubmit.co/ajax/vanns123@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
       body:JSON.stringify({_subject:"投標雷達配對需求-"+title,_template:"table","需求標題":title,"地區":region,"金額帶":budget,"需求內容":detail,"聯絡方式":contact})});
     if(!res.ok)throw new Error("send");
     preview.innerHTML="<b>需求已送出，平台審查後上配對池（匿名摘要）。</b><br>"+escH(title)+"・"+escH(region)+"・"+escH(budget)+"<br><span>訂閱會員交換聯絡，不抽案件費；聯絡方式不公開。</span>";
@@ -2975,7 +2975,7 @@ async function goCost(c){
   if(TEST_PLAN&&planLevel()===1){
     const box0=document.getElementById("ce-oneclick"),st0=document.getElementById("ce-status");
     if(c){document.getElementById("ce-title").value=c.title||"";if(c.amount)document.getElementById("ce-budget").value=c.amount;}
-    box0.innerHTML="<b>標準版測試帳號：成本估算為專業版功能。</b>"+(c&&c.amount?"<br>本案預算級粗估：總成本約 "+ceFmt(c.amount*.80)+"–"+ceFmt(c.amount*.90)+"（預算 80–90%），95 折投標粗估利潤約 "+ceFmt(c.amount*.05)+"–"+ceFmt(c.amount*.15)+"。":"")+"<br>空白標單工項級成本、總成本與利潤完整估算，請切換專業版或企業版測試帳號，或訂閱專業版 NT$1,999／月。";
+    box0.innerHTML="<b>標準版方案預覽：成本估算為專業版功能。</b>"+(c&&c.amount?"<br>本案預算級粗估：總成本約 "+ceFmt(c.amount*.80)+"–"+ceFmt(c.amount*.90)+"（預算 80–90%），95 折投標粗估利潤約 "+ceFmt(c.amount*.05)+"–"+ceFmt(c.amount*.15)+"。":"")+"<br>空白標單工項級成本、總成本與利潤完整估算，請切換專業版或企業版方案預覽，或訂閱專業版 NT$1,999／月。";
     st0.innerHTML="目前為標準版權限：可看全部案件與折數／排名，成本完整估算尚未解鎖。";
     return;
   }
@@ -2988,7 +2988,7 @@ async function goCost(c){
   let noticeUrl="",fee="",elec="";
   try{
     if(c.unitId&&c.jobNumber){
-      const res=await fetch("../hengdian-tender-site/https://pcc-api.openfun.app/api/tender?unit_id="+encodeURIComponent(c.unitId)+"&job_number="+encodeURIComponent(c.jobNumber),{headers:{"Accept":"application/json"}});
+      const res=await fetch("https://pcc-api.openfun.app/api/tender?unit_id="+encodeURIComponent(c.unitId)+"&job_number="+encodeURIComponent(c.jobNumber),{headers:{"Accept":"application/json"}});
       if(res.ok){const j=await res.json();const recs=(j.records||[]).filter(r=>r.detail);const rec=recs[recs.length-1];
         if(rec){const d=rec.detail;
           for(const k of Object.keys(d)){const v=String(d[k]||"");
@@ -3013,20 +3013,20 @@ document.getElementById("ce-file").addEventListener("change",e=>{const f=e.targe
 ["ce-budget","ce-discount","ce-indirect","ce-target","ce-tax"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{if(CE_ITEMS.length)ceRender()}));
 
 
-/* ── 主席測試模式 UI ── */
+/* ── 管理預覽 UI ── */
 if(ADMIN){
   const badge=document.getElementById("plan-badge");
-  if(badge)badge.innerHTML="目前方案 <b>企業版 VIP・主席測試全解鎖</b>";
+  if(badge)badge.innerHTML="目前方案 <b>企業版 VIP・全解鎖</b>";
   const bar=document.createElement("div");
   bar.style.cssText="background:#7c2d12;color:#fff;padding:10px 16px;font-size:13.5px;line-height:1.6;text-align:center";
-  bar.innerHTML="<b>主席最高權限測試模式</b>：企業版全解鎖・標案資料・折數／雷達／配對全部可用　<a href='?admin=0' style='color:#fde68a;font-weight:700'>退出測試模式</a>";
+  bar.innerHTML="<b>企業版 VIP</b>：全解鎖・標案資料・折數／雷達／配對全部可用　<a href='?admin=0' style='color:#fde68a;font-weight:700'>退出</a>";
   const app=document.querySelector(".app"); if(app)app.prepend(bar);
 }
 if(TEST_PLAN){
   const bar=document.createElement("div");
   bar.style.cssText="background:#102a4a;color:#fff;padding:10px 14px;font-size:13.5px;line-height:1.7;text-align:center";
   const sw=Object.values(TEST_PLANS).map(x=>x.key===TEST_PLAN.key?"<b style='color:#fde68a'>"+x.label+"</b>":"<a href='?test="+x.key+location.hash+"' style='color:#fff;font-weight:700'>"+x.label+"</a>").join("｜");
-  bar.innerHTML="<b>測試帳號 "+TEST_PLAN.account+"・"+TEST_PLAN.label+"（"+TEST_PLAN.price+"）</b><br>"+TEST_PLAN.quota+"<br>切換方案："+sw+"｜<a href='?test=0"+location.hash+"' style='color:#fde68a;font-weight:700'>退出測試</a>";
+  bar.innerHTML="<b>方案預覽 "+TEST_PLAN.account+"・"+TEST_PLAN.label+"（"+TEST_PLAN.price+"）</b><br>"+TEST_PLAN.quota+"<br>切換方案："+sw+"｜<a href='?test=0"+location.hash+"' style='color:#fde68a;font-weight:700'>退出預覽</a>";
   const app=document.querySelector(".app"); if(app)app.prepend(bar);
 }
 updateRegistrationUI();
@@ -3109,7 +3109,7 @@ document.getElementById('trial-form').addEventListener('submit', async function(
   sendRadarMail(data).then(ok=>{if(!ok)queuePendingMail(data);});
 });
 
-document.getElementById('feedback-form').addEventListener('submit',async function(e){e.preventDefault();const msg=document.getElementById('feedback-msg');const fd=new FormData(this);const data=Object.fromEntries(fd.entries());data['最有用功能']=fd.getAll('最有用功能').join('、');data['改進處']=fd.getAll('改進處').join('、');data._subject='投標雷達封閉試用心得-'+data['公司名稱'];data._template='table';msg.textContent='送出中…';try{const res=await fetch('../hengdian-tender-site/https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});if(!res.ok)throw new Error('fail');msg.innerHTML='<b>心得已收到，感謝！</b>加入標準版 NT$499 付費成功後，加送 1 個月會員＋電子書 1 本，客服以 email 確認開通。';this.reset()}catch(err){msg.innerHTML='送出失敗，請稍後再試或私訊官方 LINE <b>@144hombm</b>。'}});
+document.getElementById('feedback-form').addEventListener('submit',async function(e){e.preventDefault();const msg=document.getElementById('feedback-msg');const fd=new FormData(this);const data=Object.fromEntries(fd.entries());data['最有用功能']=fd.getAll('最有用功能').join('、');data['改進處']=fd.getAll('改進處').join('、');data._subject='投標雷達封閉試用心得-'+data['公司名稱'];data._template='table';msg.textContent='送出中…';try{const res=await fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});if(!res.ok)throw new Error('fail');msg.innerHTML='<b>心得已收到，感謝！</b>加入標準版 NT$499 付費成功後，加送 1 個月會員＋電子書 1 本，客服以 email 確認開通。';this.reset()}catch(err){msg.innerHTML='送出失敗，請稍後再試或私訊官方 LINE <b>@144hombm</b>。'}});
 document.getElementById('coop-form').addEventListener('submit', async function(e){
   e.preventDefault();
   const msg=document.getElementById('coop-msg');
@@ -3118,7 +3118,7 @@ document.getElementById('coop-form').addEventListener('submit', async function(e
   data._template='table';
   msg.textContent='寄送中…';
   try{
-    const res=await fetch('../hengdian-tender-site/https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    const res=await fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
     if(!res.ok) throw new Error('send failed');
     msg.innerHTML='<b>已收到您的合作洽談信。</b>我們確認內容後會以 email 回覆討論；若 1 個工作天未收到回覆，請私訊官方 LINE @144hombm。';
     this.reset();
