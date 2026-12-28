@@ -2956,16 +2956,27 @@ function mapLiveCase(r,i){
     parts:[["公司專長",Math.min(40,skill),40],["標案類型",typePts,20],["預算帶",budgetPts,20],["地區",regionPts,20]]};
 }
 async function fetchLiveDay(dateStr){
+  /* 降頻：先讀本站快照 today.json（官方採購網每日抓取），快照日期符合才用，不打 pcc-api */
+  try{const s=await fetch("today.json",{cache:"no-cache"});
+    if(s.ok){const j=await s.json();
+      if(j.usedDate===dateStr&&(j.records||[]).length)return j.records;}}catch(e){}
   const res=await fetch("https://pcc-api.openfun.app/api/listbydate?date="+dateStr,{headers:{"Accept":"application/json"}});
   if(!res.ok)throw new Error("資料來源回應 "+res.status);
   const j=await res.json(); return j.records||[];
+}
+async function fetchSnapshot(){
+  const s=await fetch("today.json",{cache:"no-cache"});
+  if(!s.ok)throw new Error("快照 "+s.status);
+  const j=await s.json(); if(!(j.records||[]).length)throw new Error("快照無資料");
+  return j;
 }
 async function loadLiveCases(){
   const st=document.getElementById("live-status");
   const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
   try{
     let rows=[],usedDate="";
-    for(let i=0;i<4;i++){const ds=ymd(new Date(Date.now()-i*864e5));
+    try{const snap=await fetchSnapshot();rows=snap.records;usedDate=snap.usedDate;}catch(e){}
+    for(let i=0;!rows.length&&i<4;i++){const ds=ymd(new Date(Date.now()-i*864e5));
       const got=await fetchLiveDay(ds);
       const tenders=got.filter(r=>{const t=String((r.brief&&r.brief.type)||"");
         return /招標|取得報價|徵求|公開評選/.test(t)&&!/決標|無法決標|流標|廢標/.test(t);});
