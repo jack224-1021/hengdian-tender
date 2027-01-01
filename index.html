@@ -909,7 +909,7 @@ details.optional-fields summary{min-height:44px;display:flex;align-items:center;
     <div class="plan-badge" id="plan-badge">目前狀態 <b>未註冊</b></div>
   </div>
   <div class="hero">
-    <h2>今天有 <em id="hero-count">… 件</em> 招標公告<br>案件區依縣市看</h2>
+    <h2><span id="hero-date-label">今天有</span> <em id="hero-count">… 件</em> 招標公告<br>案件區依縣市看</h2>
     <p>不用註冊，先依縣市看今日案件完整列表；註冊後填好條件，只看適合你的案。<b>分數＝與你的條件多合</b>，不是案件好壞。</p>
   </div>
   <div class="stats">
@@ -2974,15 +2974,22 @@ async function loadLiveCases(){
   const st=document.getElementById("live-status");
   const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
   try{
-    let rows=[],usedDate="";
-    try{const snap=await fetchSnapshot();rows=snap.records;usedDate=snap.usedDate;}catch(e){}
+    let rows=[],usedDate="",staleSnap=null;
+    const todayStr=ymd(new Date());
+    try{const snap=await fetchSnapshot();
+      if(snap.usedDate===todayStr){rows=snap.records;usedDate=snap.usedDate;}
+      else staleSnap=snap; /* 快照非今日：不優先，改走備援；備援失敗才誠實標日期顯示 */
+    }catch(e){}
     for(let i=0;!rows.length&&i<4;i++){const ds=ymd(new Date(Date.now()-i*864e5));
-      const got=await fetchLiveDay(ds);
+      let got;
+      try{got=await fetchLiveDay(ds);}
+      catch(e){if(/429/.test(String(e&&e.message||e)))break;continue;}
       const tenders=got.filter(r=>{const t=String((r.brief&&r.brief.type)||"");
         return /招標|取得報價|徵求|公開評選/.test(t)&&!/決標|無法決標|流標|廢標/.test(t);});
       if(tenders.length>=30){rows=tenders;usedDate=ds;break;}
       if(tenders.length>rows.length){rows=tenders;usedDate=ds;}
     }
+    if(!rows.length&&staleSnap){rows=staleSnap.records;usedDate=staleSnap.usedDate;}
     if(!rows.length)throw new Error("近幾日查無招標公告");
     const seen=new Set();const mapped=[];
     rows.forEach((r,i)=>{const c=mapLiveCase(r,i);if(!c)return;
@@ -2997,7 +3004,10 @@ async function loadLiveCases(){
     document.getElementById("stat-pool").innerHTML=mapped.length+"<small> 件</small>";
     document.getElementById("stat-score").innerHTML=(mapped[0]?mapped[0].score:0)+"<small> 分</small>";
     document.getElementById("stat-urgent").innerHTML="—<small> 件</small>";
-    st.innerHTML="<b>今日公告已更新：</b>"+usedDate.slice(0,4)+"/"+usedDate.slice(4,6)+"/"+usedDate.slice(6,8)
+    const isToday=usedDate===todayStr;
+    if(!isToday){const hl=document.getElementById("hero-date-label");if(hl)hl.textContent=usedDate.slice(4,6)+"/"+usedDate.slice(6,8)+" 公告有";st.style.background="#fdf3d7";st.style.borderColor="#e8c85a";st.style.color="#6b5200";}
+    st.innerHTML=(isToday?"<b>今日公告已更新：</b>":"<b>公告資料日期：</b>")+usedDate.slice(0,4)+"/"+usedDate.slice(4,6)+"/"+usedDate.slice(6,8)
+      +(isToday?"":"（最新來源尚未更新，先顯示此日公告，非今日新公告）")
       +" 招標公告 <b>"+mapped.length+" 件</b>（政府電子採購網公開公告），依適合度排序；" +(TEST_PLAN?(planLevel()>=1?TEST_PLAN.label+"：全部適合案件已解鎖":"免費使用一個月：每日精選前 2 件完整內容，其餘案件鎖定"):trialActive()?"免費使用一個月每日精選前 2 件完整內容":"案件區看完整列表，註冊看配對排名")
       +(ADMIN?"":"")+"。截止日以原始公告為準。";
     render(); if(pendingMatch){pendingMatch=false;applyMatch();} enrichTopDetails(mapped.slice(0,3));
